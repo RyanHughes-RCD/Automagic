@@ -138,8 +138,22 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Summoner and mage armour (Gravewoven, Darkmoon) | 8 and 22 Armour | 5 and 9 Armour |
 | Gravewoven Robe | Summons +40% HP, +20% damage | +20% HP, +10% damage |
 | Tortoiseshell Aegis | 30 Armour, shields +50% | 22 Armour, shields +35% |
+| Fight length | 28 s target, with simulated fights at 10 to 21 s | Medium and Hard enemies have 40% more HP and deal damage divided by 1.4, the fix the doc suggests. Easy is unchanged so new players aren't punished |
+| Anger timer in normal rooms | 45 s | 60 s, to suit the longer fights |
 | Weapon spells | See the loot table | Ignite 130%, Ice Shard 190% and 40% slow, Miasma 65%, Chain Lightning 190%, Dirge 135%, Shovel Smack 230%, Barkskin 16, Groundslam 150%, Lunar Tide 100%, Moonbeam 150% or 220% |
 | Others | See the loot table | Last Rites 25%, Unearth at full HP, bees 18% of Power, Maul 14 Armour, Spade 25 Max HP, Rootstaff 10 Max HP |
+
+## Milestone 6: feel, sound and recap
+
+| Topic | Decision |
+| --- | --- |
+| Slow motion | Quarter speed for 1 second of real time when a hit leaves the wizard below 10% HP, a potion is drunk or a boss falls. Only at 1x and 2x. |
+| Reduced motion | Turns off slow motion and all menu animation. |
+| Sound | Made in code with Web Audio, so there is nothing to download. Starts after the first tap, as iOS requires. No music. |
+| Commentary | One line at a time, 2.5 seconds apart, and each kind of moment once per fight. Lines are in `data/commentary.json`. |
+| Auto-path | Off by default. Safe looks for healing, Rich looks for elites and chests. Gates always wait for the player. |
+| Run length | Three Medium iterations take a median of 13.5 minutes of fighting at 1x, plus time spent choosing. |
+| Final art | Not started. It spends the owner's PixelLab credits, so it waits for their go-ahead on style and cost. |
 
 ## Project
 

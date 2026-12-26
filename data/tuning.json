@@ -45,7 +45,7 @@
   },
   "healthPotionCooldownSeconds": 3,
   "stalemate": {
-    "afterSeconds": 45,
+    "afterSeconds": 60,
     "damagePerSecond": 0.1,
     "bossAfterSeconds": 120
   },
@@ -62,8 +62,8 @@
     },
     "medium": {
       "name": "Medium",
-      "hp": 1.5,
-      "damage": 1.6,
+      "hp": 2.1,
+      "damage": 1.14,
       "roomBudget": 12,
       "roomsPerStretch": 5,
       "rewards": 1.5,
@@ -72,8 +72,8 @@
     },
     "hard": {
       "name": "Hard",
-      "hp": 2.2,
-      "damage": 2.2,
+      "hp": 3.08,
+      "damage": 1.57,
       "roomBudget": 14,
       "roomsPerStretch": 6,
       "rewards": 2.25,

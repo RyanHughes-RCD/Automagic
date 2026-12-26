@@ -61,9 +61,9 @@ describe('critical hits', () => {
   });
 });
 
-it('enemies gain 10% damage a second after 45 seconds', () => {
+it('enemies gain 10% damage a second after 60 seconds', () => {
   const { fight } = arena('apprentice-wand', at(3, 8), [at(3, 0)]);
-  for (const [seconds, expected] of [[45, 1], [46, 1.1], [55, 2]]) {
+  for (const [seconds, expected] of [[60, 1], [61, 1.1], [70, 2]]) {
     fight.now = seconds * 1000;
     expect(fight.stalemateMultiplier()).toBeCloseTo(expected);
   }
