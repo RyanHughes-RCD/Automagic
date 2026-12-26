@@ -1,0 +1,23 @@
+{
+  "name": "Automagic",
+  "short_name": "Automagic",
+  "description": "A pixel-art extraction auto-battler",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10181a",
+  "theme_color": "#10181a",
+  "icons": [
+    {
+      "src": "sprites/app/icon_180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "sprites/app/icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

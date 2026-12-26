@@ -160,4 +160,4 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 - **Tools:** TypeScript, Vite, Canvas 2D and Vitest, because the repo was empty.
 - **Art:** `assets/` is copied to the site root, so the manifest's paths are relative to `assets/`. Art URLs carry a build ID so a new deploy never shows old sprites.
 - **Code-drawn visuals:** health bars, the shield ring, the lightning line and text. The doc already draws rarity frames in code.
-- **Deploy:** every push is tested. Only `main` deploys.
+- **Deploy:** GitHub Pages serves the committed `docs/` folder from a branch. Tests run locally before a push, because the owner is out of Actions minutes. The workflow only runs by hand.

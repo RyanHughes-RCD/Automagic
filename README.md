@@ -15,6 +15,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm test` | Runs the rules, determinism, data and art checks |
+| `npm run build:site` | Builds the site into `docs/`, which GitHub Pages serves |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run sim` | Plays 1,000 fights per weapon at full HP and again at 35% HP |
 | `npm run sim -- --runs` | Plays 1,000 full Easy Forest runs per weapon, always pushing |
@@ -38,4 +39,14 @@ To replace a placeholder, save the new sheet to the same path with the same fram
 
 ## Deploy
 
-Pushing to `main` tests, builds and deploys to GitHub Pages. This needs one setting first: **Settings > Pages > Source > GitHub Actions**.
+GitHub Pages serves the committed `docs/` folder, so no workflow is needed. After a change, run the tests, rebuild the site, then commit `docs/` with the rest and push:
+
+```bash
+npm test
+```
+
+```bash
+npm run build:site
+```
+
+In **Settings > Pages**, set **Source** to **Deploy from a branch** and pick the branch and `/docs`. Never edit `docs/` by hand: each build replaces it.

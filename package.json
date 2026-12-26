@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:site": "npm run build -- --outDir docs --emptyOutDir && touch docs/.nojekyll",
     "preview": "vite preview",
     "test": "vitest run",
     "sim": "tsx tools/simulate.ts",
