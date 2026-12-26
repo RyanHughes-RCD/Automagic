@@ -3,6 +3,8 @@ import { hazards, type Door, type DoorKind, type Run } from '../sim/run';
 import type { Art } from '../render/manifest';
 import { h, icon } from './dom';
 import { FightPanel } from './fight-panel';
+import { hpGraph, sources } from './recap';
+import { careful } from '../sim/autopath';
 import { gearDetails, gearRow, potionRow } from './gear';
 import { openSheet } from './sheet';
 import { xpBar } from './skills-screen';
@@ -27,9 +29,9 @@ export class RunScreen {
   private readonly panel: FightPanel;
   private readonly run: Run;
 
-  constructor(private readonly art: Art, private readonly game: { run: Run | null; settleXp?: Game['settleXp']; barSize?: Game['barSize'] }, private readonly done: () => void, private readonly onChange: () => void = () => {}) {
+  constructor(private readonly art: Art, private readonly game: { run: Run | null; settleXp?: Game['settleXp']; barSize?: Game['barSize']; save?: Game['save'] }, private readonly done: () => void, private readonly onChange: () => void = () => {}) {
     this.run = game.run!;
-    this.panel = new FightPanel(art);
+    this.panel = new FightPanel(art, game.save?.settings, onChange);
     this.root.append(this.panel.root, this.between);
     this.show();
   }
@@ -55,6 +57,18 @@ export class RunScreen {
     this.panel.stop();
     this.between.replaceChildren(...(run.phase === 'doors' ? this.doors() : run.phase === 'gate' ? this.gate() : this.recap()));
     this.between.scrollTop = 0;
+    this.autoPick();
+  }
+
+  /** With auto-path on, doors open by themselves after a moment. Gates always wait. */
+  private autoPick() {
+    const mode = this.game.save?.settings.autoPath;
+    if (!mode || mode === 'off' || this.run.phase !== 'doors') return;
+    const room = this.run.cleared;
+    setTimeout(() => {
+      if (!this.root.isConnected || this.run.phase !== 'doors' || this.run.cleared !== room || document.querySelector('.shade')) return;
+      this.choose({ door: careful(this.run, mode) });
+    }, 1200);
   }
 
   private result() {
@@ -187,17 +201,14 @@ export class RunScreen {
   private recap() {
     const { run } = this;
     const won = run.phase === 'extracted';
-    const maxHp = run.loadout.stats.maxHp;
-    return [
+        return [
       h('header', null, h('h1', null, won ? 'You made it out' : `Killed by ${run.killedBy}`),
-        h('p', { class: 'quiet' }, `${run.cleared} room${run.cleared === 1 ? '' : 's'} cleared`)),
+        h('p', { class: 'quiet' }, `${run.cleared} room${run.cleared === 1 ? '' : 's'} cleared`, !won && run.lastBlow && `. The last blow did ${Math.round(run.lastBlow.damage)}, and you had ${Math.max(1, Math.round(run.lastBlow.hp))} HP`)),
       h('p', { class: won ? 'last' : 'last bad' }, won ? `Kept ${this.lootText()}${run.contractBonus ? `, plus ${Math.round(run.contractBonus * 100)}% for the contract` : ''}` : `Lost the kit and ${this.lootText()}`),
       this.xpResult(won),
-      h('ol', { class: 'log' }, ...run.log.map((r) => {
-        const fill = h('i', null);
-        fill.style.width = `${Math.max(0, Math.min(100, (100 * r.hpAfter) / maxHp))}%`;
-        return h('li', null, h('b', null, `${r.room}. ${r.kind === 'mimic' ? 'Mimic' : DOORS[r.kind].name}`), h('span', { class: 'bar hp' }, fill, h('span', null, `${r.hpAfter > 0 ? Math.max(1, Math.round(r.hpAfter)) : 0} HP`)));
-      })),
+      h('h2', null, 'HP by room'), hpGraph(run) as HTMLElement,
+      sources('Damage dealt', run.tally.damage, 'dealt', 4), sources('Damage taken', run.tally.taken, 'hp', 2), sources('Healing', run.tally.healing, 'healed', 2),
+      h('p', { class: 'quiet' }, `${Math.round(run.tally.mana)} mana spent on spells`),
       h('button', { class: 'primary', onclick: this.done }, 'Done'),
     ].filter((n): n is Exclude<typeof n, null> => !!n);
   }

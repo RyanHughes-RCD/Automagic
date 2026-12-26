@@ -54,7 +54,7 @@ export function yardScreen(ctx: Context): Node[] {
 
 function watch(ctx: Context) {
   const root = document.querySelector<HTMLElement>('#app')!;
-  const panel = new FightPanel(ctx.art);
+  const panel = new FightPanel(ctx.art, ctx.game.save.settings);
   let seed = Math.floor(Math.random() * 1e6);
   const play = () => panel.start(yardFight(ctx.game.kit(), target, seed++), {
     caption: getEnemy(target).name, buttons: [{ text: 'Back to the yard', onclick: () => { panel.stop(); ctx.redraw(); } }, { text: 'Again', onclick: play }],

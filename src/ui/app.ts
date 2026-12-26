@@ -2,6 +2,7 @@ import { Game, newSave, type Save } from '../game/state';
 import { loadSave, parseSave, storeSave } from '../game/storage';
 import type { Art } from '../render/manifest';
 import type { StationId } from '../sim/content';
+import { play, setSound, unlockAudio } from './audio';
 import { baseScreen, stationScreen } from './base-screen';
 import { DebugApp } from './debug';
 import { h, icon } from './dom';
@@ -30,6 +31,8 @@ export class App {
     const { save, notice } = loadSave();
     this.start(save);
     setInterval(() => this.tick(), 20_000);
+    unlockAudio();
+    root.addEventListener('click', (event) => { if ((event.target as Element).closest('button')) play('tap'); });
     if (notice) openSheet('Heads up', [h('p', null, notice)]);
   }
 
@@ -41,6 +44,7 @@ export class App {
     });
     // First launch goes straight into the woods.
     if (!save.counts.runs) this.game.startRun({ map: 'forest', difficulty: 'easy', contract: 0 });
+    this.applySettings();
     this.draw();
     if (this.game.notice) openSheet('Run called off', [h('p', null, this.game.notice)]);
   }
@@ -74,10 +78,23 @@ export class App {
     root.querySelector('.menu')!.scrollTop = scroll;
   }
 
+  private applySettings() {
+    const { sound, reducedMotion } = this.game.save.settings;
+    setSound(sound);
+    document.documentElement.classList.toggle('still', reducedMotion);
+  }
+
   // --- Settings ---------------------------------------------------------------
 
   private settings() {
+    const { settings } = this.game.save;
+    const change = (edit: Partial<typeof settings>) => () => { Object.assign(settings, edit); this.game.commit(); this.applySettings(); closeSheets(); this.settings(); };
+    const toggle = (name: string, key: 'sound' | 'slowMotion' | 'reducedMotion') => h('button', { class: 'item', pressed: settings[key], onclick: change({ [key]: !settings[key] }) }, h('span', { class: 'words' }, name), settings[key] ? 'On' : 'Off');
+    const paths = { off: 'I choose', safe: 'Safe', rich: 'Rich' } as const;
     openSheet('Settings', [
+      h('div', { class: 'list' }, toggle('Sound', 'sound'), toggle('Slow motion at big moments', 'slowMotion'), toggle('Reduced motion', 'reducedMotion')),
+      h('div', null, h('p', null, 'Doors'), h('div', { class: 'row' }, ...(['off', 'safe', 'rich'] as const).map((id) => h('button', { pressed: settings.autoPath === id, onclick: change({ autoPath: id }) }, paths[id]))),
+        h('p', { class: 'quiet hint' }, 'Safe and Rich pick doors for you. Gates always wait.')),
       h('p', { class: 'quiet' }, 'Safari can clear a website’s data after a while. Export a save now and then to be safe.'),
       h('div', { class: 'list' },
         h('button', { onclick: () => this.exportSave() }, 'Export save'),

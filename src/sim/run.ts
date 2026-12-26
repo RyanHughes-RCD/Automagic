@@ -55,6 +55,8 @@ export class Run {
   cleared = 0;
   fight: Fight | null = null;
   killedBy: string | null = null;
+  /** The hit that ended the run, and the HP it had to get through. */
+  lastBlow: { damage: number; hp: number } | null = null;
   carry: Carry;
   private readonly rng: Rng;
   private room: Door | null = null;
@@ -164,6 +166,8 @@ export class Run {
     if (!result.won) {
       this.phase = 'dead';
       this.killedBy = result.killedBy;
+      const blow = fight.events.filter((e) => e.type === 'hit' && e.target === fight.wizard.id).at(-1);
+      if (blow?.type === 'hit') this.lastBlow = { damage: blow.hpLost + blow.absorbed, hp: blow.hpLost };
       this.log.push({ room: this.cleared + 1, kind, hpBefore: result.startHp, hpAfter: 0, seconds: result.seconds, note: `Killed by ${result.killedBy}` });
       return;
     }

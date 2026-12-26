@@ -1,11 +1,16 @@
-import { styles, TICK_MS } from '../sim/content';
+import { styles, TICK_MS, tuning } from '../sim/content';
 import { summarise, type Fight } from '../sim/fight';
 import { spellReady } from '../sim/wizard';
 import { ArenaView } from '../render/arena';
 import type { Art } from '../render/manifest';
+import { defaultSettings, type Settings } from '../game/state';
+import { playEvents } from './audio';
+import { Commentary } from './commentary';
 import { h, icon } from './dom';
 
 const SPEEDS = [1, 2, 4];
+/** Clutch moments play at this share of normal speed, for this long in real time. */
+const SLOW = 0.25, SLOW_MS = 1000;
 /** Lets the last hit finish drawing before the result covers it. */
 const SETTLE_MS = 700;
 
@@ -20,7 +25,12 @@ export class FightPanel {
   private readonly hud = h('div', { class: 'hud' });
   private readonly actions = h('div', { class: 'row' });
   private readonly speedRow = h('div', { class: 'row speeds' });
-  private speed = 1;
+  /** One line about the fight. */
+  private readonly talk = h('p', { class: 'talk' });
+  private commentary: Commentary | null = null;
+  private heard = 0;
+  private slowLeft = 0;
+  private speed: number;
   private paused = false;
   private over = false;
   private fight: Fight | null = null;
@@ -30,10 +40,12 @@ export class FightPanel {
   private last = 0;
   private updateHud: () => void = () => {};
 
-  constructor(private readonly art: Art) {
+  constructor(private readonly art: Art, private readonly settings: Settings = { ...defaultSettings }, private readonly onSpeed: () => void = () => {}) {
+    this.speed = settings.speed;
+    this.talk.setAttribute('aria-live', 'polite');
     const canvas = document.createElement('canvas');
     this.view = new ArenaView(canvas, art);
-    this.root.append(this.hud, h('div', { class: 'stage' }, canvas, this.overlay), h('div', { class: 'controls' }, this.speedRow, this.actions));
+    this.root.append(this.hud, h('div', { class: 'stage' }, canvas, this.overlay), this.talk, h('div', { class: 'controls' }, this.speedRow, this.actions));
     this.drawSpeeds();
     requestAnimationFrame((t) => this.frame(t));
   }
@@ -42,6 +54,9 @@ export class FightPanel {
     this.fight = fight;
     this.options = options;
     this.ahead = 0;
+    this.heard = this.slowLeft = 0;
+    this.commentary = new Commentary(fight);
+    this.talk.textContent = '';
     this.over = this.paused = false;
     this.overlay.replaceChildren();
     this.overlay.hidden = true;
@@ -59,7 +74,7 @@ export class FightPanel {
   private drawSpeeds() {
     this.speedRow.replaceChildren(
       h('button', { pressed: this.paused, onclick: () => { this.paused = !this.paused; this.drawSpeeds(); } }, this.paused ? 'Resume' : 'Pause'),
-      ...SPEEDS.map((s) => h('button', { pressed: s === this.speed, onclick: () => { this.speed = s; this.drawSpeeds(); } }, `${s}x`)),
+      ...SPEEDS.map((s) => h('button', { pressed: s === this.speed, onclick: () => { this.speed = this.settings.speed = s; this.onSpeed(); this.drawSpeeds(); } }, `${s}x`)),
     );
   }
 
@@ -110,14 +125,40 @@ export class FightPanel {
     this.overlay.hidden = false;
   }
 
+  /** A hit that leaves the wizard below 10% HP, a potion, or a falling boss. */
+  private isClutch(fight: Fight): boolean {
+    if (!this.settings.slowMotion || this.settings.reducedMotion || this.speed > 2) return false;
+    const { wizard } = fight;
+    for (let i = fight.events.length - 1; i >= 0 && fight.events[i].t === fight.now; i--) {
+      const e = fight.events[i];
+      if (e.type === 'potion' || (e.type === 'death' && fight.units[e.unit].boss)) return true;
+      if (e.type === 'hit' && e.target === wizard.id && e.hpLost > 0 && wizard.alive) {
+        const line = wizard.maxHp * tuning.clutchShare;
+        if (wizard.hp < line && wizard.hp + e.hpLost >= line) return true;
+      }
+    }
+    return false;
+  }
+
   private frame(time: number) {
     // Cap the gap, so returning from another app doesn't skip the fight.
     const elapsed = Math.min(100, time - this.last);
     this.last = time;
     const { fight } = this;
     if (fight) {
-      if (!this.paused) this.ahead += elapsed * this.speed;
-      while (!fight.outcome && this.ahead >= TICK_MS) { this.ahead -= TICK_MS; fight.tick(); }
+      if (!this.paused) {
+        this.ahead += elapsed * this.speed * (this.slowLeft > 0 ? SLOW : 1);
+        this.slowLeft -= elapsed;
+      }
+      while (!fight.outcome && this.ahead >= TICK_MS) {
+        this.ahead -= TICK_MS;
+        fight.tick();
+        if (this.isClutch(fight)) { this.slowLeft = SLOW_MS; break; }
+      }
+      playEvents(fight, this.heard);
+      this.heard = fight.events.length;
+      const line = this.commentary?.next();
+      if (line) this.talk.textContent = line;
       this.view.render(fight, fight.now + this.ahead);
       this.updateHud();
       if (fight.outcome && !this.over && this.ahead > SETTLE_MS) {

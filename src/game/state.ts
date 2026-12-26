@@ -14,6 +14,8 @@ export const MATERIALS: Material[] = ['timber', 'ore', 'crystal', 'herbs'];
 export const SHELF_SLOTS = 10;
 
 export interface Bank extends Record<Material, number> { dust: number; cores: number }
+export interface Settings { sound: boolean; slowMotion: boolean; reducedMotion: boolean; autoPath: 'off' | 'safe' | 'rich'; speed: number }
+export const defaultSettings: Settings = { sound: true, slowMotion: true, reducedMotion: false, autoPath: 'off', speed: 1 };
 export interface Build { name: string; nodes: string[]; learned: string | null }
 export interface Craft {
   target: Rarity; startedAt: number; endsAt: number;
@@ -49,6 +51,7 @@ export interface Save {
   /** Upgrades bought, from 0. */
   buildings: Record<BuildingId, number>;
   crafts: Partial<Record<StationId, Craft>>;
+  settings: Settings;
   counts: { runs: number; extractions: number; deaths: number };
 }
 
@@ -57,7 +60,7 @@ export const newSave = (luck: number): Save => ({
   worn: { weapon: null, armour: null, ring: null }, belt: [null, null],
   bank: { timber: 0, ore: 0, crystal: 0, herbs: 0, dust: 0, cores: 0 },
   run: null, unpack: null, deepest: {}, met: [], xp: { bar: 0, points: 0 }, builds: [{ name: 'Build 1', nodes: [], learned: null }], build: 0, respecs: 0,
-  stations: { foundry: 1, forge: 1, gemcrafter: 1, brewery: 1 }, buildings: { vault: 0, observatory: 0, yard: 0, grimoire: 0 }, crafts: {}, counts: { runs: 0, extractions: 0, deaths: 0 },
+  stations: { foundry: 1, forge: 1, gemcrafter: 1, brewery: 1 }, buildings: { vault: 0, observatory: 0, yard: 0, grimoire: 0 }, crafts: {}, settings: { ...defaultSettings }, counts: { runs: 0, extractions: 0, deaths: 0 },
 });
 
 export interface Setup { map: string; difficulty: Difficulty; contract: number }

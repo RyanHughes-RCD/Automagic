@@ -215,8 +215,8 @@ export class ArenaView {
         this.text(e.t, () => ({ x: e.at.x * TILE, y: e.at.y * TILE }), 'Crash!', '#e6b0ff', 0);
         break;
       case 'surface': this.text(e.t, () => this.at.get(e.unit), 'Surfaces!', '#ffd23e', -14); break;
-      case 'proc': this.text(e.t, () => this.at.get(e.unit), e.text, '#ffd23e', -28); break;
-      case 'heal': if (e.amount >= 1 && !fight.belt.some((b) => b.potion.name === e.by)) this.text(e.t, () => this.at.get(e.unit), `+${Math.round(e.amount)}`, '#7ddc6a', -6, 14); break;
+      case 'proc': this.text(e.t, () => this.at.get(e.unit), e.text.toUpperCase(), '#ffd23e', -28); break;
+      case 'heal': if (e.amount >= 1 && !fight.belt.some((b) => b.potion.name === e.by)) this.text(e.t, () => this.at.get(e.unit), `${e.by.toUpperCase()} +${Math.round(e.amount)}`, '#7ddc6a', -6); break;
       case 'charge':
         this.lastAttack.set(e.unit, e.t);
         this.text(e.t, () => this.at.get(e.unit), e.stunned ? 'Stunned!' : fight.units[e.unit].behaviour?.slam ? 'Slam!' : 'Charge!', '#ffd23e', -14);

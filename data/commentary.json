@@ -1,0 +1,22 @@
+{
+  "cooldownSeconds": 2.5,
+  "lines": {
+    "start-elite": ["That one looks different. Bigger. Angrier.", "An elite. Hope the kit is ready."],
+    "start-boss": ["The ground goes quiet.", "This is what the contract was about."],
+    "low-hp": ["That was nearly the end.", "One more hit like that...", "Breathing. Barely."],
+    "potion": ["The cork flies off by itself.", "Down it goes. Worth every herb."],
+    "no-mana": ["Out of mana. Just a stick now.", "The spells have run dry...", "No mana left. Swing, then."],
+    "no-mana-summoner": ["No mana for another servant...", "The dead will have to wait."],
+    "summon-died": ["A servant falls.", "Bones everywhere."],
+    "crit": ["Right between the eyes!", "That one hurt."],
+    "pit": ["Mind the gap.", "Gone. Straight down."],
+    "crystal": ["Who put crystals there?", "Everything explodes eventually."],
+    "undying": ["Dead. No, wait."],
+    "double-cast": ["Twice for the price of one."],
+    "multi-kill": ["Two at once!", "They fall like leaves."],
+    "last-enemy": ["Just one left.", "One to go."],
+    "boss-half": ["Halfway there. It noticed.", "Half its strength is gone."],
+    "stalemate": ["This has gone on too long. They’re getting angrier."],
+    "surrounded": ["Surrounded. Not ideal.", "A little crowded in here."]
+  }
+}

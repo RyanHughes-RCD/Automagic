@@ -175,5 +175,6 @@
     "barMost": 100,
     "dustPerExtraBar": 50
   },
-  "itemRatingPerPoint": 0.5
+  "itemRatingPerPoint": 0.5,
+  "clutchShare": 0.1
 }

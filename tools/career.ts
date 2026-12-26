@@ -4,7 +4,7 @@ import { Game, newSave, SLOTS } from '../src/game/state';
 import { baseRules, branches, getItem, getNode, lootRules, skillNodes, type Difficulty } from '../src/sim/content';
 import { buildLoadout } from '../src/sim/loadout';
 import { yardReport } from '../src/sim/yard';
-import { careful } from './run-report';
+import { careful } from '../src/sim/autopath';
 
 const { values } = parseArgs({ options: { players: { type: 'string', default: '20' }, runs: { type: 'string', default: '40' } } });
 const players = Number(values.players), runs = Number(values.runs);

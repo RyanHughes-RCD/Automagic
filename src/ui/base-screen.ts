@@ -2,6 +2,7 @@ import { baseRules, getItem, getPotion, lootRules, RARITIES, type Cost, type Sta
 import type { Rarity } from '../sim/types';
 import { MATERIALS, type Craft } from '../game/state';
 import type { Art } from '../render/manifest';
+import { play } from './audio';
 import { h, icon } from './dom';
 import { capital, gearDetails, gearIcon, rarityName } from './gear';
 import { amounts, type Context } from './menus';
@@ -87,6 +88,7 @@ function reveal(ctx: Context, id: StationId) {
   let timer = 0;
   const done = () => {
     clearInterval(timer);
+    play(RARITIES.indexOf(rarity) >= 3 ? 'prize' : 'win');
     shade.onclick = null;
     if (!result.gear) {
       const potion = getPotion(result.potion!.potion);
@@ -103,7 +105,7 @@ function reveal(ctx: Context, id: StationId) {
   };
   const close = () => h('button', { class: 'primary', onclick: () => { closeSheets(); ctx.redraw(); } }, 'Take it');
   let step = 0;
-  const climb = () => { if (step >= steps.length) { done(); return; } glow.className = `glow g-${steps[step++]}`; };
+  const climb = () => { if (step >= steps.length) { done(); return; } glow.className = `glow g-${steps[step++]}`; play('climb'); };
   climb();
   timer = window.setInterval(climb, STEP_MS);
   shade.onclick = () => { glow.className = `glow g-${rarity}`; done(); };
