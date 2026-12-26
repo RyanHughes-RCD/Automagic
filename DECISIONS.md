@@ -108,6 +108,39 @@ With the doc's numbers, the Spellsword and Skull cleared every Easy Forest run, 
 | Training yard | Averages 12 practice fights of up to 30 seconds. Mana "runs out" when no damage or summoning spell can be paid for. |
 | Root Snare | Skips enemies that can already hit the wizard, because roots don't stop attacks. |
 
+## Milestone 5: progression, base and contracts
+
+| Topic | Decision |
+| --- | --- |
+| Skill tree | 60 nodes, 10 per branch in 6 tiers. Every node costs 1 point. A tier opens once the build holds any node from the tier above it. |
+| Learned spells | 11 exist, 2 or 3 per combat branch. One is in use at a time, and swapping between known ones is free at the base. |
+| XP bar | The doc gives no size. It starts at 40 XP, grows by 5 per point and stops at 100. A Medium iteration pays about 35. |
+| New build slots | Start empty with every point free to spend. |
+| Shut gates | Under a boss contract the run goes straight on, with no gate screen. |
+| Loot quality | The contract's base bonus raises bump chance during the run. The 20% for each extra boss applies only to materials and dust. |
+| Modifiers | Six exist. Each boss gate shows the next one, and none repeats until all have been used. |
+| Craft storage | Potions in the brewery hold a shelf place, as gear holds a vault slot. |
+| Refills | Each charge costs a quarter of the herbs a craft at that rarity needs. |
+| Vault, Observatory and Yard prices | The doc names only the materials. Amounts are in `data/base.json`. |
+| Training yard | Free to use. The building raises how many enemies it can copy, from 2 to 8. |
+
+### Balance changes from the doc
+
+The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. These changes narrow the gap.
+
+| Number | Doc | Now |
+| --- | --- | --- |
+| Iteration scaling | 1.35 HP, 1.25 damage | 1.2 HP, 1.15 damage |
+| After a boss | Nothing | Restores 30% of Max HP |
+| Briar Archer | Always steps back | One step back per shot, so slow wizards can catch it |
+| Runeplate | 40 Armour, 0.6 s steps | 32 Armour, 0.5 s steps |
+| Light armour (Cinder, Oilskin, Frostweave, Butcher's, Wolfhide, Leechsilk) | 5 to 15 Armour | 20 to 32 Armour |
+| Summoner and mage armour (Gravewoven, Darkmoon) | 8 and 22 Armour | 5 and 9 Armour |
+| Gravewoven Robe | Summons +40% HP, +20% damage | +20% HP, +10% damage |
+| Tortoiseshell Aegis | 30 Armour, shields +50% | 22 Armour, shields +35% |
+| Weapon spells | See the loot table | Ignite 130%, Ice Shard 190% and 40% slow, Miasma 65%, Chain Lightning 190%, Dirge 135%, Shovel Smack 230%, Barkskin 16, Groundslam 150%, Lunar Tide 100%, Moonbeam 150% or 220% |
+| Others | See the loot table | Last Rites 25%, Unearth at full HP, bees 18% of Power, Maul 14 Armour, Spade 25 Max HP, Rootstaff 10 Max HP |
+
 ## Project
 
 - **Tools:** TypeScript, Vite, Canvas 2D and Vitest, because the repo was empty.

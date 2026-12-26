@@ -9,12 +9,14 @@ import roomsJson from '../../data/rooms.json';
 import effectsJson from '../../data/effects.json';
 import setsJson from '../../data/sets.json';
 import bonusesJson from '../../data/bonuses.json';
+import skillsJson from '../../data/skills.json';
+import baseJson from '../../data/base.json';
 import lootJson from '../../data/loot.json';
 import mapsJson from '../../data/maps.json';
 import modifiersJson from '../../data/modifiers.json';
 import boonsJson from '../../data/boons.json';
 import type {
-  BoonDef, EffectDef, EnemyDef, ItemDef, LayoutDef, MapDef, Material, ModifierDef, PotionDef, Slot, Rarity, SetDef, SpellDef, StatId, StyleDef, StyleId, SummonDef,
+  BoonDef, BranchDef, EffectDef, EnemyDef, ItemDef, LayoutDef, MapDef, Material, ModifierDef, PotionDef, Slot, Rarity, SetDef, SkillNode, SpellDef, StatId, StyleDef, StyleId, SummonDef,
 } from './types';
 
 export const tuning = tuningJson;
@@ -38,6 +40,17 @@ export const lootRules = lootJson as unknown as Omit<typeof lootJson, 'craft' | 
   slotMaterial: Record<Slot | 'potion', Material>;
   itemRating: Record<Rarity, number>;
 };
+export const branches: BranchDef[] = skillsJson.branches;
+export const skillNodes = skillsJson.nodes as unknown as SkillNode[];
+export type Cost = Partial<Record<Material | 'dust' | 'cores', number>>;
+export type StationId = 'foundry' | 'forge' | 'gemcrafter' | 'brewery';
+export type BuildingId = 'vault' | 'observatory' | 'yard' | 'grimoire';
+export const baseRules = baseJson as unknown as {
+  stations: { id: StationId; name: string; slot: Slot | 'potion' }[];
+  stationLevels: { cost: { main?: number; cores?: number }; bump: number; unlocks: Rarity[] }[];
+  refillShare: number;
+  buildings: { id: BuildingId; name: string; text: string; unit: string; values: number[]; costs: Cost[] }[];
+};
 export const RARITIES: Rarity[] = ['common', 'uncommon', 'rare', 'legendary', 'exotic', 'celestial'];
 export type Difficulty = keyof typeof tuningJson.difficulty;
 export const boons = boonsJson as BoonDef[];
@@ -58,6 +71,7 @@ export const getSpell = finder('spell', spells);
 export const getEnemy = finder('enemy', enemies);
 export const getSummon = finder('summon', summons);
 export const getEffect = finder('effect', effects);
+export const getNode = finder('skill', skillNodes);
 export const getMap = finder('map', maps);
 export const getModifier = finder('modifier', modifiers);
 export const getBoon = finder('boon', boons);

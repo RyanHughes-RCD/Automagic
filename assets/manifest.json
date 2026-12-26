@@ -3220,6 +3220,423 @@
         "color": "#e0566f",
         "shape": "square"
       }
+    },
+    {
+      "id": "spell.fireball",
+      "file": "sprites/icons/spells/fireball.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "roaring round fireball, spell icon, pixel art",
+      "placeholder": {
+        "label": "BALL",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.fireball",
+      "file": "sprites/vfx/fireball.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "roaring round fireball, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BALL",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.frost-nova",
+      "file": "sprites/icons/spells/frost_nova.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ring of ice spikes bursting outward, spell icon, pixel art",
+      "placeholder": {
+        "label": "NOVA",
+        "color": "#9fe3ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.frost-nova",
+      "file": "sprites/vfx/frost_nova.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "ring of ice spikes bursting outward, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "NOVA",
+        "color": "#9fe3ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.thunderstrike",
+      "file": "sprites/icons/spells/thunderstrike.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "single thick lightning bolt from above, spell icon, pixel art",
+      "placeholder": {
+        "label": "BOLT",
+        "color": "#7fd4ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.thunderstrike",
+      "file": "sprites/vfx/thunderstrike.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "single thick lightning bolt from above, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BOLT",
+        "color": "#7fd4ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.bone-spear",
+      "file": "sprites/icons/spells/bone_spear.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "long sharpened bone flying forward, spell icon, pixel art",
+      "placeholder": {
+        "label": "SPEAR",
+        "color": "#6fe3c1",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.bone-spear",
+      "file": "sprites/vfx/bone_spear.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "long sharpened bone flying forward, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SPEAR",
+        "color": "#6fe3c1",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.call-the-hound",
+      "file": "sprites/icons/spells/call_the_hound.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ghostly hound head howling, spell icon, pixel art",
+      "placeholder": {
+        "label": "HOUND",
+        "color": "#6fe3c1",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.call-the-hound",
+      "file": "sprites/vfx/call_the_hound.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "ghostly hound head howling, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "HOUND",
+        "color": "#6fe3c1",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.arcane-ward",
+      "file": "sprites/icons/spells/arcane_ward.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "hexagonal violet shield, spell icon, pixel art",
+      "placeholder": {
+        "label": "WARD",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.arcane-ward",
+      "file": "sprites/vfx/arcane_ward.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "hexagonal violet shield, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "WARD",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.retribution",
+      "file": "sprites/icons/spells/retribution.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "golden shockwave from a raised shield, spell icon, pixel art",
+      "placeholder": {
+        "label": "RETRIB",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.retribution",
+      "file": "sprites/vfx/retribution.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "golden shockwave from a raised shield, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "RETRIB",
+        "color": "#e8c15a",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.whirlwind",
+      "file": "sprites/icons/spells/whirlwind.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "spinning ring of blades, spell icon, pixel art",
+      "placeholder": {
+        "label": "WHIRL",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.whirlwind",
+      "file": "sprites/vfx/whirlwind.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "spinning ring of blades, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "WHIRL",
+        "color": "#a9b4c0",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.siphon-life",
+      "file": "sprites/icons/spells/siphon_life.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "red life thread pulled into a hand, spell icon, pixel art",
+      "placeholder": {
+        "label": "SIPHON",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.siphon-life",
+      "file": "sprites/vfx/siphon_life.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "red life thread pulled into a hand, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SIPHON",
+        "color": "#e0566f",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.arcane-barrage",
+      "file": "sprites/icons/spells/arcane_barrage.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "volley of violet arrows of light, spell icon, pixel art",
+      "placeholder": {
+        "label": "BARRAGE",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.arcane-barrage",
+      "file": "sprites/vfx/arcane_barrage.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "volley of violet arrows of light, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BARRAGE",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.mana-burst",
+      "file": "sprites/icons/spells/mana_burst.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "expanding ring of blue energy, spell icon, pixel art",
+      "placeholder": {
+        "label": "BURST",
+        "color": "#5b8dff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.mana-burst",
+      "file": "sprites/vfx/mana_burst.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "expanding ring of blue energy, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BURST",
+        "color": "#5b8dff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "summon.grave-hound.walk",
+      "file": "sprites/summons/grave_hound_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "lean ghostly hound of teal bone and mist, running, top-down pixel art",
+      "placeholder": {
+        "label": "HOUND",
+        "color": "#6fe3c1",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "summon.grave-hound.attack",
+      "file": "sprites/summons/grave_hound_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "lean ghostly hound of teal bone and mist, biting, top-down pixel art",
+      "placeholder": {
+        "label": "HOUND",
+        "color": "#6fe3c1",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "node.small",
+      "file": "sprites/icons/nodes/small.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "plain round rune stone, skill tree node icon, pixel art",
+      "placeholder": {
+        "label": "NODE",
+        "color": "#8b97a6",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "node.large",
+      "file": "sprites/icons/nodes/large.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "carved golden rune stone, skill tree node icon, pixel art",
+      "placeholder": {
+        "label": "MAJOR",
+        "color": "#e8c15a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "node.keystone",
+      "file": "sprites/icons/nodes/keystone.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "jagged red rune stone with a crown of light, skill tree node icon, pixel art",
+      "placeholder": {
+        "label": "KEY",
+        "color": "#ff5c6c",
+        "shape": "spiky"
+      }
     }
   ]
 }

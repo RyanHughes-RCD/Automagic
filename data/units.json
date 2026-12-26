@@ -221,7 +221,7 @@
       "id": "bee",
       "name": "Bee",
       "hp": 8,
-      "powerShare": 0.25,
+      "powerShare": 0.18,
       "attackSeconds": 1.5,
       "stepSeconds": 0.2,
       "range": 1,
@@ -238,6 +238,17 @@
       "range": 1,
       "armour": 0,
       "art": "summon.voidling"
+    },
+    {
+      "id": "grave-hound",
+      "name": "Grave Hound",
+      "hp": 30,
+      "powerShare": 0.45,
+      "attackSeconds": 1.6,
+      "stepSeconds": 0.25,
+      "range": 1,
+      "armour": 0,
+      "art": "summon.grave-hound"
     }
   ]
 }

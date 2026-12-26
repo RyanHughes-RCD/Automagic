@@ -6,7 +6,7 @@ import { Rng } from '../src/sim/rng';
 export type Policy = 'random' | 'careful';
 
 /** Safer rooms first when hurt, richer rooms first when healthy. Hidden doors rank in the middle. */
-function careful(run: Run): number {
+export function careful(run: Run): number {
   const health = run.carry.hp / run.loadout.stats.maxHp;
   const worth: Record<Door['kind'], number> = { heal: health < 0.8 ? 9 : 2, spring: 5, treasure: 7, shrine: 4, combat: 3, elite: health > 0.8 ? 3.5 : 0, boss: 0 };
   const score = (d: Door) => (d.hidden ? 3.2 : worth[d.kind]);

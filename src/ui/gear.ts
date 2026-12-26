@@ -69,7 +69,7 @@ export function spellRow(art: Art, id: string) {
 }
 
 /** What changes between two kits: stats, style and set bonuses. */
-export function comparison(from: Loadout, to: Loadout): Node {
+export function comparison(from: Loadout, to: Loadout, title: string): Node {
   const lines: Node[] = [];
   for (const stat of STATS) {
     const change = to.stats[stat] - from.stats[stat];
@@ -80,7 +80,7 @@ export function comparison(from: Loadout, to: Loadout): Node {
   const before = bonuses(from), after = bonuses(to);
   for (const text of after) if (!before.includes(text)) lines.push(h('li', { class: 'up' }, `Gains ${text}`));
   for (const text of before) if (!after.includes(text)) lines.push(h('li', { class: 'down' }, `Loses ${text}`));
-  return h('div', { class: 'compare' }, h('h3', null, 'If you equip this'),
+  return h('div', { class: 'compare' }, h('h3', null, title),
     lines.length ? h('ul', { class: 'lines' }, ...lines) : h('p', { class: 'quiet' }, 'No change to stats, style or sets'));
 }
-export const compareKits = (from: Kit, to: Kit) => comparison(buildLoadout(from), buildLoadout(to));
+export const compareKits = (from: Kit, to: Kit, title = 'If you equip this') => comparison(buildLoadout(from), buildLoadout(to), title);

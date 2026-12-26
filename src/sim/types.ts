@@ -10,6 +10,8 @@ export type Stats = Record<StatId, number>;
 export interface Perk {
   type: string; value: number;
   every?: number; max?: number; seconds?: number; above?: number; below?: number; min?: number; chance?: number; penalty?: number; stat?: StatId;
+  /** `stat-per`: gain `value` of `stat` for every `every` points of `from` above `over`. */
+  from?: StatId; over?: number;
 }
 export type Slot = 'weapon' | 'armour' | 'ring';
 export interface ItemDef {
@@ -35,7 +37,15 @@ export interface MapDef {
 /** A twist that lasts from one iteration to the end of the run. */
 export interface ModifierDef { id: string; name: string; text: string; perks: { type: string; value: number }[] }
 export interface PotionStack { uid: number; potion: string; charges: number }
-export interface Kit { weapon: Gear; armour: Gear; ring: Gear; potions: PotionStack[] }
+export interface Kit {
+  weapon: Gear; armour: Gear; ring: Gear; potions: PotionStack[];
+  /** Skill node IDs, and the one learned spell in use. */
+  skills?: string[]; learned?: string | null;
+}
+export interface BranchDef { id: string; name: string; text: string }
+export interface SkillNode {
+  id: string; branch: string; tier: number; name: string; kind: 'small' | 'large' | 'spell' | 'keystone'; text: string; perks: Perk[]; spell?: string;
+}
 
 export type SpellRole = 'damage' | 'control' | 'summon' | 'shield';
 export type SpellCondition =
@@ -74,6 +84,8 @@ export type SpellEffect =
   | { type: 'detonate'; summon: string; minEnemies: number; power: number };
 export interface SpellDef {
   id: string; name: string; mana: number; hp?: number; role: SpellRole;
+  /** Learned spells only. A weapon's spells follow the weapon. */
+  style?: StyleId;
   target: 'enemy-in-range' | 'adjacent-enemy' | 'none';
   when: SpellCondition | null; effects: SpellEffect[]; text: string; icon: string; vfx: string;
 }
@@ -164,6 +176,8 @@ export interface Unit {
   /** What a raised enemy used to be. */
   raisedFrom: string | null;
   /** A heavy attack being wound up. Stuns cancel it. */
+  /** `attacksMade` at its last retreat. */
+  retreatedAt: number;
   /** Tunnellers start underground. */
   buried: boolean;
   windup: { tiles: Vec[]; dir: Vec; at: number } | null;

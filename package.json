@@ -11,7 +11,8 @@
     "sim": "tsx tools/simulate.ts",
     "art:placeholders": "tsx tools/make-placeholders.ts",
     "art:list": "tsx tools/list-placeholders.ts",
-    "sim:matchups": "tsx tools/matchups.ts"
+    "sim:matchups": "sh tools/matchups.sh",
+    "sim:career": "tsx tools/career.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

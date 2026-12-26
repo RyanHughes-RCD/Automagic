@@ -40,10 +40,10 @@ export function makePotion(rng: Rng, rarity: Rarity): PotionStack {
 }
 
 /** What one cleared room drops, if anything. */
-export function rollDrops(rng: Rng, source: LootSource, bump: number): { gear: Gear[]; potions: PotionStack[] } {
+export function rollDrops(rng: Rng, source: LootSource, bump: number, extraChance = 0): { gear: Gear[]; potions: PotionStack[] } {
   const odds = lootRules.rarityOdds[source];
   // Every roll is made in the same order, so one result never shifts another.
-  const gear = rng.chance(lootRules.gearChance[source]) ? [makeGear(rng, rng.pick(SLOTS), rollRarity(rng, odds, bump))] : [];
+  const gear = rng.chance(lootRules.gearChance[source] * (1 + extraChance)) ? [makeGear(rng, rng.pick(SLOTS), rollRarity(rng, odds, bump))] : [];
   const drinks = rng.chance(lootRules.potionChance[source]) ? [makePotion(rng, rollRarity(rng, odds, bump))] : [];
   return { gear, potions: drinks };
 }

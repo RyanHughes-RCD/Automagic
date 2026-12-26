@@ -55,7 +55,7 @@ describe('spells', () => {
   it('Chain Lightning hits three enemies once each, within 2 tiles of each other', () => {
     const { fight, foes } = arena('storm-rod', at(3, 8), [at(3, 5), at(3, 4), at(4, 3), at(0, 0)]);
     castSpell(fight, getSpell('chain-lightning'), foes[0]);
-    expect(foes.map((f) => f.hp)).toEqual([26, 26, 26, 40]);
+    expect(foes.map((f) => f.hp)).toEqual([21, 21, 21, 40]);
   });
   it('Rune Strike damages and shields', () => {
     const { fight, wizard, foes } = arena('runed-spellsword', at(3, 8), [at(3, 7)]);

@@ -131,11 +131,11 @@ export class Run {
     let note = '';
     switch (door.kind) {
       case 'heal': {
-        this.carry.hp = Math.min(stats.maxHp, before + stats.maxHp * rules.healShare * (stats.healing / 100) * (1 + this.modifier('healing')));
+        this.carry.hp = Math.min(stats.maxHp, before + stats.maxHp * rules.healShare * (stats.healing / 100) * (1 + this.modifier('healing')) * (1 + this.perk('door-restore')));
         note = `Restored ${Math.round(this.carry.hp - before)} HP`;
         break;
       }
-      case 'spring': this.carry.mana = stats.maxMana; note = 'Mana refilled'; break;
+      case 'spring': this.carry.mana = Math.min(stats.maxMana, this.carry.mana + stats.maxMana * (1 + this.perk('door-restore'))); note = `Mana at ${Math.round(this.carry.mana)}`; break;
       case 'shrine': {
         const boon = allBoons.find((b) => b.id === door.boon)!;
         this.boons.push(boon);
@@ -175,11 +175,12 @@ export class Run {
   private modifier(type: string) {
     return this.modifiers.reduce((sum, m) => sum + m.perks.reduce((n, p) => (p.type === type ? n + p.value : n), 0), 0);
   }
-  private xpFor(kind: keyof typeof rules.xp) { return rules.xp[kind] * difficulty[this.difficulty].rewards; }
+  private xpFor(kind: keyof typeof rules.xp) { return rules.xp[kind] * difficulty[this.difficulty].rewards * (1 + this.perk('xp-share')); }
+  private perk(type: string) { return this.loadout.perks.reduce((sum, p) => sum + (p.type === type ? p.value : 0), 0); }
 
   private reward(kind: LootSource, seed: number): string {
     const gain = rules.rewards[kind];
-    const extra = this.loadout.perks.reduce((sum, p) => sum + (p.type === 'reward-share' ? p.value : 0), 0);
+    const extra = this.perk('reward-share');
     const scale = difficulty[this.difficulty].rewards * (1 + extra);
     const materials = Math.round(gain.materials * scale), dust = Math.round(gain.dust * scale);
     // An even mix of the map's two materials. The odd one alternates.
@@ -190,7 +191,7 @@ export class Run {
     this.loot.dust += dust;
     this.loot.cores += gain.cores;
     this.loot.xp += this.xpFor(kind);
-    const drops = rollDrops(new Rng(seed ^ 0x6c6f6f74), kind, this.bumpChance);
+    const drops = rollDrops(new Rng(seed ^ 0x6c6f6f74), kind, this.bumpChance, this.perk('drop-chance'));
     this.loot.gear.push(...drops.gear);
     this.loot.potions.push(...drops.potions);
     const found = [...drops.gear.map((g) => getItem(g.item).name), ...drops.potions.map((p) => getPotion(p.potion).name)];
@@ -221,6 +222,8 @@ export class Run {
     if (this.cleared % this.roomsPerStretch !== 0) { this.phase = 'doors'; return; }
     this.phase = 'gate';
     if (this.atBoss) {
+      // A breather, or nobody would ever see iteration 2.
+      this.carry.hp = Math.min(stats.maxHp, this.carry.hp + stats.maxHp * rules.bossHealShare * (stats.healing / 100) * (1 + this.modifier('healing')));
       const fresh = modifiers.filter((m) => !this.modifiers.includes(m));
       this.nextModifier = this.rng.pick(fresh.length ? fresh : modifiers);
     }

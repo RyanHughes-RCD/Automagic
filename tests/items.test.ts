@@ -192,13 +192,13 @@ describe('perks', () => {
 });
 
 describe('spells', () => {
-  it('Unearth raises the last enemy killed at half HP', () => {
+  it('Unearth raises the last enemy killed at full HP', () => {
     const { fight, foes, cast } = dressed({ weapon: 'gravediggers-spade' }, here, [far, beside]);
     expect(conditionMet(fight, { type: 'can-unearth' })).toBe(false);
     fight.kill(foes[0], 'test');
     cast('unearth', null);
     const [raised] = fight.summonsAlive('raised');
-    expect([raised.name, raised.hp]).toEqual(['Raised Thornling', 20]);
+    expect([raised.name, raised.hp]).toEqual(['Raised Thornling', 40]);
     expect(conditionMet(fight, { type: 'can-unearth' })).toBe(false);
   });
   it('bees vanish after 8 seconds', () => {
@@ -242,7 +242,7 @@ describe('potions', () => {
     expect(withPotion('stoneskin-tonic').fight.bonusArmour).toBe(0);
     expect(withPotion('stoneskin-tonic', 'elite').fight.bonusArmour).toBe(50);
   });
-  it('Full Restore heals to full at half HP', () => {
+  it('Full Restore heals to full at full HP', () => {
     const { fight, wizard, foes } = withPotion('full-restore');
     fight.hit(foes[0], wizard, 60, 'basic');
     expect(wizard.hp).toBe(wizard.maxHp);

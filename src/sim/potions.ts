@@ -11,7 +11,9 @@ function drink(fight: Fight, slot: BeltSlot) {
   const strength = 1 + fight.value('potion-strength');
   slot.charges--;
   let healed = 0;
+  const dry = fight.value('no-potion-healing') > 0;
   for (const effect of slot.potion.effects) {
+    if (dry && effect.type.startsWith('heal')) continue;
     switch (effect.type) {
       case 'heal': healed += fight.heal(effect.amount * strength, slot.potion.name); break;
       case 'heal-full': healed += fight.heal((fight.wizard.maxHp / (stats.healing / 100)) * strength, slot.potion.name); break;

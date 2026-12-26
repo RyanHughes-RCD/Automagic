@@ -1,18 +1,23 @@
 import { Game, newSave, type Save } from '../game/state';
 import { loadSave, parseSave, storeSave } from '../game/storage';
 import type { Art } from '../render/manifest';
+import type { StationId } from '../sim/content';
+import { baseScreen, stationScreen } from './base-screen';
 import { DebugApp } from './debug';
 import { h, icon } from './dom';
 import { mapScreen } from './map-screen';
 import { loadoutScreen, stashScreen, unpackScreen, type Context } from './menus';
+import { skillsScreen, xpBar } from './skills-screen';
 import { yardScreen } from './yard-screen';
 import { RunScreen } from './run-screen';
 import { closeSheets, confirm, openSheet } from './sheet';
 
 interface Tab { id: string; name: string; unlocked: (game: Game) => boolean; draw: (ctx: Context) => Node[] }
 const TABS: Tab[] = [
+  { id: 'base', name: 'Base', unlocked: ({ save }) => save.counts.extractions > 0, draw: baseScreen },
   { id: 'loadout', name: 'Loadout', unlocked: () => true, draw: loadoutScreen },
   { id: 'stash', name: 'Stash', unlocked: ({ save }) => save.gear.length + save.potions.length > 0, draw: stashScreen },
+  { id: 'skills', name: 'Skills', unlocked: ({ save }) => save.xp.points > 0, draw: skillsScreen },
 ];
 
 /** The whole game: an unfinished run first, then unpacking, then the tabs. */
@@ -24,6 +29,7 @@ export class App {
   constructor(private readonly root: HTMLElement, private readonly art: Art) {
     const { save, notice } = loadSave();
     this.start(save);
+    setInterval(() => this.tick(), 20_000);
     if (notice) openSheet('Heads up', [h('p', null, notice)]);
   }
 
@@ -39,24 +45,32 @@ export class App {
     if (this.game.notice) openSheet('Run called off', [h('p', null, this.game.notice)]);
   }
 
+  /** Craft timers move on while a base screen is open. */
+  private tick() {
+    if (!this.game.run && /^(base|station)/.test(this.screen) && !document.querySelector('.shade')) this.draw();
+  }
+
   private draw() {
     const { game, art, root } = this;
     if (game.run) {
-      const screen = new RunScreen(art, game.run, () => { game.finishRun(); this.screen = 'loadout'; closeSheets(); this.draw(); }, () => game.saveRun());
+      const screen = new RunScreen(art, game, () => { game.finishRun(); this.screen = 'loadout'; closeSheets(); this.draw(); }, () => game.saveRun());
       root.replaceChildren(screen.root);
       screen.show();
       return;
     }
     const scroll = root.querySelector('.menu')?.scrollTop ?? 0;
-    const ctx: Context = { game, art, redraw: () => this.draw(), go: (to) => { this.screen = to; this.draw(); root.querySelector('.menu')!.scrollTop = 0; } };
+    const ctx: Context = { game, art, riskLines: () => [h('p', { class: 'quiet' }, 'Dying also costs part of your XP bar:'), xpBar(game.save.xp.bar, game.barSize())], redraw: () => this.draw(), go: (to) => { this.screen = to; this.draw(); root.querySelector('.menu')!.scrollTop = 0; } };
     if (game.save.unpack) { root.replaceChildren(h('main', { class: 'menu' }, ...unpackScreen(ctx))); return; }
     const tabs = TABS.filter((t) => t.unlocked(game));
     const tab = tabs.find((t) => t.id === this.screen);
-    const content = this.screen === 'map' ? mapScreen(ctx) : this.screen === 'yard' ? yardScreen(ctx) : (tab ?? tabs[0]).draw(ctx);
+    const [screen, detail] = this.screen.split(':');
+    const content = screen === 'map' ? mapScreen(ctx) : screen === 'yard' ? yardScreen(ctx) : screen === 'station' ? stationScreen(ctx, detail as StationId)
+      : (tab ?? tabs.find((t) => t.id === 'loadout')!).draw(ctx);
+    const lit = ({ map: 'loadout', yard: 'loadout', station: 'base' } as Record<string, string>)[screen] ?? screen;
+    const badge = (id: string) => (id === 'skills' && game.pointsLeft > 0) || (id === 'base' && Object.keys(game.save.crafts).some((s) => game.isReady(s as StationId, Date.now())));
     root.replaceChildren(
-      h('button', { class: 'gear-button', label: 'Settings', onclick: () => this.settings() }, '⚙\uFE0E'),
-      h('main', { class: 'menu with-tabs' }, ...content),
-      h('nav', { class: 'tabs' }, ...tabs.map((t) => h('button', { pressed: t.id === (['map', 'yard'].includes(this.screen) ? 'loadout' : this.screen), onclick: () => ctx.go(t.id) }, icon(art, `tab.${t.id}`), t.name))));
+      h('main', { class: 'menu with-tabs' }, h('button', { class: 'gear-button', label: 'Settings', onclick: () => this.settings() }, '⚙\uFE0E'), ...content),
+      h('nav', { class: 'tabs' }, ...tabs.map((t) => h('button', { class: badge(t.id) ? 'has-news' : '', pressed: t.id === lit, onclick: () => ctx.go(t.id) }, icon(art, `tab.${t.id}`), t.name))));
     root.querySelector('.menu')!.scrollTop = scroll;
   }
 

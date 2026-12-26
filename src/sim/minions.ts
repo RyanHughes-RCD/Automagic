@@ -40,10 +40,11 @@ function strike(fight: Fight, unit: Unit, target: Unit) {
 }
 
 function stepBack(fight: Fight, unit: Unit, opponents: Unit[]) {
-  if (!opponents.some((o) => distance(o.pos, unit.pos) === 1)) return;
+  // One retreat per shot, so a slow wizard can still catch it.
+  if (unit.retreatedAt === unit.attacksMade || !opponents.some((o) => distance(o.pos, unit.pos) === 1)) return;
   const room = (v: Vec) => Math.min(...opponents.map((o) => distance(o.pos, v)));
   const away = DIRECTIONS.map((d) => add(unit.pos, d)).filter((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && room(v) > 1);
-  if (away.length) fight.step(unit, away.reduce((a, b) => (room(b) > room(a) ? b : a)));
+  if (away.length && fight.step(unit, away.reduce((a, b) => (room(b) > room(a) ? b : a)))) unit.retreatedAt = unit.attacksMade;
 }
 
 /** Leaps to a free tile beside the target, if one is close enough. */

@@ -1,0 +1,187 @@
+{
+  "stations": [
+    {
+      "id": "foundry",
+      "name": "Arcane Foundry",
+      "slot": "weapon"
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "slot": "armour"
+    },
+    {
+      "id": "gemcrafter",
+      "name": "Gemcrafter",
+      "slot": "ring"
+    },
+    {
+      "id": "brewery",
+      "name": "Mystic Brewery",
+      "slot": "potion"
+    }
+  ],
+  "stationLevels": [
+    {
+      "cost": {},
+      "bump": 0,
+      "unlocks": [
+        "common",
+        "uncommon"
+      ]
+    },
+    {
+      "cost": {
+        "main": 50
+      },
+      "bump": 0.03,
+      "unlocks": [
+        "rare"
+      ]
+    },
+    {
+      "cost": {
+        "main": 120,
+        "cores": 2
+      },
+      "bump": 0.06,
+      "unlocks": [
+        "legendary"
+      ]
+    },
+    {
+      "cost": {
+        "main": 250,
+        "cores": 5
+      },
+      "bump": 0.09,
+      "unlocks": [
+        "exotic"
+      ]
+    },
+    {
+      "cost": {
+        "main": 500,
+        "cores": 10
+      },
+      "bump": 0.12,
+      "unlocks": [
+        "celestial"
+      ]
+    }
+  ],
+  "refillShare": 0.25,
+  "buildings": [
+    {
+      "id": "vault",
+      "name": "Vault",
+      "text": "Stash slots",
+      "unit": "",
+      "values": [
+        12,
+        16,
+        20,
+        26,
+        33,
+        40
+      ],
+      "costs": [
+        {
+          "timber": 20,
+          "ore": 20
+        },
+        {
+          "timber": 40,
+          "ore": 40
+        },
+        {
+          "timber": 80,
+          "ore": 80
+        },
+        {
+          "timber": 140,
+          "ore": 140
+        },
+        {
+          "timber": 220,
+          "ore": 220
+        }
+      ]
+    },
+    {
+      "id": "observatory",
+      "name": "Observatory",
+      "text": "Rooms hidden on the map",
+      "unit": "%",
+      "values": [
+        30,
+        25,
+        20,
+        15,
+        10
+      ],
+      "costs": [
+        {
+          "crystal": 30,
+          "cores": 1
+        },
+        {
+          "crystal": 60,
+          "cores": 2
+        },
+        {
+          "crystal": 120,
+          "cores": 4
+        },
+        {
+          "crystal": 200,
+          "cores": 6
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "name": "Training yard",
+      "text": "Enemies the dummies can copy",
+      "unit": "",
+      "values": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "costs": [
+        {
+          "timber": 25
+        },
+        {
+          "timber": 50
+        },
+        {
+          "timber": 100
+        }
+      ]
+    },
+    {
+      "id": "grimoire",
+      "name": "Grimoire",
+      "text": "Saved skill builds",
+      "unit": "",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "costs": [
+        {
+          "dust": 200,
+          "cores": 5
+        },
+        {
+          "dust": 500,
+          "cores": 12
+        }
+      ]
+    }
+  ]
+}

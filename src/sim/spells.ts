@@ -30,7 +30,7 @@ export function conditionMet(fight: Fight, when: SpellCondition | null): boolean
     case 'no-shield': return wizard.shield <= 0;
     case 'own-hp-below': return wizard.hp < wizard.maxHp * when.share;
     case 'own-hp-above': return wizard.hp > wizard.maxHp * when.share;
-    case 'summons-below': return fight.summonsAlive(when.summon).length < when.count;
+    case 'summons-below': return fight.summonsAlive(when.summon).length < when.count + fight.value('summon-limit');
     case 'summons-at-least': return fight.summonsAlive(when.summon).length >= when.count && (fight.furyUntil[when.summon] ?? 0) <= fight.now;
     case 'summon-beside-enemies': return !!burstCandidate(fight, when.summon, when.min);
     case 'enemies-within': return enemiesWithin(fight, wizard.pos, when.radius).length >= when.min;

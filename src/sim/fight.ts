@@ -123,7 +123,7 @@ export class Fight {
     });
     this.wizard.hp = carry ? Math.min(stats.maxHp, carry.hp) : stats.maxHp * (config.startHpShare ?? 1);
     this.startHp = this.wizard.hp;
-    this.wizard.shield = Math.min(stats.maxHp * tuning.shieldCapOfMaxHp, carry?.shield ?? 0);
+    this.wizard.shield = carry?.shield ?? 0;
     for (const s of carry?.summons ?? []) {
       const at = this.freeTileNear(this.wizard.pos);
       if (!at) continue;
@@ -170,7 +170,7 @@ export class Fight {
       attackMs: u.attackSeconds * 1000, stepMs: u.stepSeconds * 1000,
       nextAttack: this.now, nextStep: this.now, stunnedUntil: 0, stunImmuneUntil: 0, frozenUntil: 0, rootedUntil: 0, alive: true,
       elite: false, boss: false, behaviour: null, attacksMade: 0, poison: null, burn: null, slow: null, slowedHits: 0,
-      windup: null, buried: false, calledHelp: false, spikedIn: -1, expires: null, raisedFrom: null,
+      windup: null, buried: false, retreatedAt: -1, calledHelp: false, spikedIn: -1, expires: null, raisedFrom: null,
     };
     this.units.push(unit);
     return unit;
@@ -231,8 +231,9 @@ export class Fight {
   }
 
   get power(): number {
-    const per = this.perk('power-per-armour');
-    return this.loadout.stats.power + (per ? per.value * Math.floor(this.armourOf(this.wizard) / per.every!) : 0);
+    let { power } = this.loadout.stats;
+    for (const p of this.loadout.perks) if (p.type === 'power-per-armour') power += p.value * Math.floor(this.armourOf(this.wizard) / p.every!);
+    return power;
   }
 
   armourOf(unit: Unit): number {
@@ -330,6 +331,7 @@ export class Fight {
     let ms = unit.attackMs * this.slowFactor(unit);
     if (unit === this.wizard) ms /= 1 + Math.min(tuning.wizard.hasteCap, this.loadout.stats.haste + this.bonusHaste) / 100;
     if (unit.kind === 'summon' && (this.furyUntil[unit.defId] ?? 0) > this.now) ms /= 2;
+    if (unit.kind === 'summon') ms /= 1 + this.value('summon-haste');
     return ms;
   }
   spendAttack(unit: Unit) { unit.nextAttack = this.readyAfter(unit.nextAttack, this.attackTime(unit)); }
@@ -375,8 +377,9 @@ export class Fight {
     this.emit({ type: 'attack', unit: unit.id, target: target.id });
     if (unit !== this.wizard) { this.hit(unit, target, unit.damage, 'basic'); this.shotThrough(unit.pos, target.pos); return; }
 
-    const damage = this.power * tuning.wizard.basicAttackPower;
-    this.hit(unit, target, damage, 'basic');
+    const damage = this.power * tuning.wizard.basicAttackPower * (1 + this.value('basic-damage'));
+    const dealt = this.hit(unit, target, damage, 'basic');
+    if (this.value('attack-leech')) this.heal(dealt * this.value('attack-leech'), 'Blood Frenzy');
     this.shotThrough(unit.pos, target.pos);
     this.gainMana(tuning.wizard.manaPerBasicHit + this.value('mana-per-hit'));
     const splash = this.value('melee-splash');
@@ -387,8 +390,7 @@ export class Fight {
     this.attacksMade++;
     const regular = this.perk('heal-per-attacks');
     if (regular && this.attacksMade % regular.every! === 0) this.heal(regular.value, 'perk');
-    const haste = this.perk('haste-per-attack');
-    if (haste) this.bonusHaste = Math.min(haste.max!, this.bonusHaste + haste.value);
+    this.bonusHaste = this.loadout.perks.reduce((sum, p) => (p.type === 'haste-per-attack' ? sum + Math.min(p.max!, p.value * this.attacksMade) : sum), 0);
     this.afterAction();
   }
 
@@ -582,6 +584,8 @@ export class Fight {
     if (unit.kind === 'summon') {
       this.gainMana(this.value('mana-per-fallen'));
       this.summonRage += this.value('summon-vengeance');
+      const blast = this.value('summon-explode');
+      if (blast && by !== 'time') for (const e of this.enemies()) if (!e.buried && this.gap(unit.pos, e) <= 1) this.hit(this.wizard, e, this.power * blast, 'Volatile Bones', { kind: 'spell' });
       return;
     }
     if (!unit.boss && unit.size === 1) this.lastFallen = { enemy: unit.defId, maxHp: unit.maxHp, damage: unit.damage };
@@ -628,7 +632,8 @@ export class Fight {
   addShield(unit: Unit, amount: number) {
     const before = unit.shield;
     const strength = unit === this.wizard ? 1 + this.value('shield-strength') : 1;
-    unit.shield = Math.min(unit.maxHp * tuning.shieldCapOfMaxHp, before + amount * strength);
+    const cap = tuning.shieldCapOfMaxHp + (unit === this.wizard ? this.value('shield-cap') : 0);
+    unit.shield = Math.min(unit.maxHp * cap, before + amount * strength);
     if (unit.shield > before) this.emit({ type: 'shield', unit: unit.id, amount: unit.shield - before });
   }
 
@@ -680,11 +685,11 @@ export class Fight {
   /** A new stack refreshes them all. */
   burn(unit: Unit, stacks: number) {
     if (!unit.alive || (unit === this.wizard && this.value('burn-immune'))) return;
-    const total = Math.min(tuning.status.burnMaxStacks, (unit.burn?.stacks ?? 0) + stacks);
+    const total = Math.min(tuning.status.burnMaxStacks + this.value('burn-cap'), (unit.burn?.stacks ?? 0) + stacks);
     unit.burn = { stacks: total, until: this.now + this.burnMs(), nextPulse: unit.burn?.nextPulse ?? this.now + 1000 };
     this.emit({ type: 'status', unit: unit.id, status: 'burn' });
   }
-  private burnPerSecond(unit: Unit) { return unit.burn!.stacks * tuning.status.burnSharePerStack * this.power; }
+  private burnPerSecond(unit: Unit) { return unit.burn!.stacks * tuning.status.burnSharePerStack * this.power * (1 + this.value('burn-damage')); }
   /** Deals everything the burn had left, at once. */
   combust(unit: Unit, by: string) {
     if (!unit.burn) return;

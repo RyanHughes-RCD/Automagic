@@ -47,7 +47,7 @@ export class DebugApp {
 
   private startRun() {
     const run = new Run({ seed: this.seed, kit: kitWith(this.weapon), map: 'forest' });
-    this.root.replaceChildren(new RunScreen(this.art, run, () => { this.seed = (this.seed % MAX_SEED) + 1; this.showSetup(); }).root);
+    this.root.replaceChildren(new RunScreen(this.art, { run }, () => { this.seed = (this.seed % MAX_SEED) + 1; this.showSetup(); }).root);
   }
 
   private testFight() {

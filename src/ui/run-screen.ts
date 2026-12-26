@@ -5,6 +5,8 @@ import { h, icon } from './dom';
 import { FightPanel } from './fight-panel';
 import { gearDetails, gearRow, potionRow } from './gear';
 import { openSheet } from './sheet';
+import { xpBar } from './skills-screen';
+import type { Game } from '../game/state';
 
 const DOORS: Record<DoorKind | 'unknown', { name: string; text: string }> = {
   combat: { name: 'Fight', text: 'An ordinary fight' },
@@ -23,8 +25,10 @@ export class RunScreen {
   readonly root = h('section', { class: 'run' });
   private readonly between = h('div', { class: 'between' });
   private readonly panel: FightPanel;
+  private readonly run: Run;
 
-  constructor(private readonly art: Art, private readonly run: Run, private readonly done: () => void, private readonly onChange: () => void = () => {}) {
+  constructor(private readonly art: Art, private readonly game: { run: Run | null; settleXp?: Game['settleXp']; barSize?: Game['barSize'] }, private readonly done: () => void, private readonly onChange: () => void = () => {}) {
+    this.run = game.run!;
     this.panel = new FightPanel(art);
     this.root.append(this.panel.root, this.between);
     this.show();
@@ -104,6 +108,15 @@ export class RunScreen {
       ...potions.map((p) => potionRow(this.art, p, () => openSheet(getPotion(p.potion).name, [h('p', null, getPotion(p.potion).text)]))))]) }, `Look in the bag (${gear.length + potions.length})`);
   }
 
+  /** The XP bar as it stands, with the slice a death would take. */
+  private xp() {
+    const { game, run } = this;
+    if (!game.settleXp || !game.barSize) return null;
+    const kept = game.settleXp(run.loot.xp, false, run.difficulty), dead = game.settleXp(run.loot.xp, true, run.difficulty);
+    const size = game.barSize(kept.points);
+    return h('div', null, xpBar(kept.bar, size, dead.lost), h('p', { class: 'quiet' }, `Dying costs ${Math.round((100 * dead.lost) / size)}% of the bar`));
+  }
+
   private lastRoom() {
     const last = this.run.log[this.run.log.length - 1];
     if (!last) return null;
@@ -152,13 +165,23 @@ export class RunScreen {
       h('div', { class: 'risk' }, h('h2', null, 'Lost if you die'),
         h('p', null, [weapon, armour, ring].map((i) => i.name).join(', ')),
         h('p', null, potions.map((p, i) => `${p.name} (${run.carry.charges[i]} left)`).join(', ')),
-        h('p', null, this.lootText()), this.bag()),
+        h('p', null, this.lootText()), this.xp(), this.bag()),
       run.nextModifier && h('p', { class: 'last bad' }, h('b', null, `${run.nextModifier.name}: `), `${run.nextModifier.text}.`),
       h('div', { class: 'ahead' }, h('h2', null, 'Next stretch'), this.map(run.stretch)),
       h('div', { class: 'decide' },
         h('button', { class: 'extract', onclick: () => this.choose('extract') }, h('b', null, 'Extract'), h('small', null, 'Go home and keep everything')),
         h('button', { class: 'primary', onclick: () => this.choose('push') }, h('b', null, 'Push on'), h('small', null, 'More loot, no way back'))),
     ].filter((n): n is HTMLElement => !!n);
+  }
+
+  private xpResult(won: boolean) {
+    const { game, run } = this;
+    if (!game.settleXp || !game.barSize) return null;
+    const before = game.settleXp(0, false, run.difficulty).points;
+    const after = game.settleXp(run.loot.xp, !won, run.difficulty);
+    const size = game.barSize(after.points), points = after.points - before;
+    return h('div', null, xpBar(after.bar, size), h('p', { class: points ? 'up' : 'quiet' },
+      points ? `${points} skill point${points > 1 ? 's' : ''} earned` : won ? 'XP kept' : `The death cost ${Math.round((100 * after.lost) / size)}% of the bar`));
   }
 
   private recap() {
@@ -169,12 +192,13 @@ export class RunScreen {
       h('header', null, h('h1', null, won ? 'You made it out' : `Killed by ${run.killedBy}`),
         h('p', { class: 'quiet' }, `${run.cleared} room${run.cleared === 1 ? '' : 's'} cleared`)),
       h('p', { class: won ? 'last' : 'last bad' }, won ? `Kept ${this.lootText()}${run.contractBonus ? `, plus ${Math.round(run.contractBonus * 100)}% for the contract` : ''}` : `Lost the kit and ${this.lootText()}`),
+      this.xpResult(won),
       h('ol', { class: 'log' }, ...run.log.map((r) => {
         const fill = h('i', null);
         fill.style.width = `${Math.max(0, Math.min(100, (100 * r.hpAfter) / maxHp))}%`;
         return h('li', null, h('b', null, `${r.room}. ${r.kind === 'mimic' ? 'Mimic' : DOORS[r.kind].name}`), h('span', { class: 'bar hp' }, fill, h('span', null, `${r.hpAfter > 0 ? Math.max(1, Math.round(r.hpAfter)) : 0} HP`)));
       })),
       h('button', { class: 'primary', onclick: this.done }, 'Done'),
-    ];
+    ].filter((n): n is Exclude<typeof n, null> => !!n);
   }
 }

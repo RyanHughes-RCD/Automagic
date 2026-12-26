@@ -136,7 +136,7 @@ describe('iterations and contracts', () => {
   });
   it('makes iteration 2 enemies stronger', () => {
     const r = play(new Run({ seed: 4, kit: strong(), map: 'forest' }), (x) => x.cleared >= 12 && x.phase === 'fight');
-    expect(r.fight!.threat).toEqual({ hp: 1.35, damage: 1.25 });
+    expect(r.fight!.threat).toEqual({ hp: 1.2, damage: 1.15 });
   });
   it('keeps gates shut until the contract is met', () => {
     const r = play(new Run({ seed: 4, kit: strong(), map: 'forest', contract: 2 }), (x) => x.phase === 'gate');
