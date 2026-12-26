@@ -1,0 +1,6 @@
+{
+  "armour": "apprentice-robe",
+  "ring": "copper-band",
+  "potions": ["minor-health-potion"],
+  "weapons": ["apprentice-wand", "runed-spellsword", "storm-rod", "necromancers-skull"]
+}

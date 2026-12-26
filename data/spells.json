@@ -1,0 +1,18 @@
+[
+  { "id": "magic-bolt", "name": "Magic Bolt", "mana": 15, "role": "damage", "target": "enemy-in-range", "when": null,
+    "effects": [{ "type": "damage", "to": "target", "power": 1.8 }], "text": "180% damage", "icon": "spell.magic-bolt", "vfx": "vfx.magic-bolt" },
+  { "id": "push", "name": "Push", "mana": 20, "role": "control", "target": "adjacent-enemy", "when": { "type": "adjacent-enemies", "min": 1 },
+    "effects": [{ "type": "push", "to": "target", "tiles": 2 }], "text": "Knocks an enemy back 2 tiles, when one is adjacent", "icon": "spell.push", "vfx": "vfx.push" },
+  { "id": "rune-strike", "name": "Rune Strike", "mana": 15, "role": "damage", "target": "enemy-in-range", "when": null,
+    "effects": [{ "type": "damage", "to": "target", "power": 1.6 }, { "type": "shield", "amount": 10 }], "text": "160% damage and a 10-point shield", "icon": "spell.rune-strike", "vfx": "vfx.rune-strike" },
+  { "id": "cleave", "name": "Cleave", "mana": 20, "role": "damage", "target": "adjacent-enemy", "when": { "type": "own-shield", "min": 20 },
+    "effects": [{ "type": "damage", "to": "adjacent", "power": 1.5, "spendShield": true }], "text": "150% damage to adjacent enemies, plus the shield it spends, when the shield is 20 or more", "icon": "spell.cleave", "vfx": "vfx.cleave" },
+  { "id": "chain-lightning", "name": "Chain Lightning", "mana": 25, "role": "damage", "target": "enemy-in-range", "when": null,
+    "effects": [{ "type": "damage", "to": "chain", "power": 1.4, "jumps": 2, "jumpRange": 2 }], "text": "140% damage, chains to 2 more enemies", "icon": "spell.chain-lightning", "vfx": "vfx.chain-lightning" },
+  { "id": "static-field", "name": "Static Field", "mana": 30, "role": "control", "target": "adjacent-enemy", "when": { "type": "adjacent-enemies", "min": 2 },
+    "effects": [{ "type": "stun", "to": "adjacent", "seconds": 1 }], "text": "Stuns adjacent enemies for 1 s, when 2 or more are adjacent", "icon": "spell.static-field", "vfx": "vfx.static-field" },
+  { "id": "raise-skeleton", "name": "Raise Skeleton", "mana": 25, "role": "summon", "target": "none", "when": { "type": "summons-below", "summon": "skeleton", "count": 3 },
+    "effects": [{ "type": "summon", "summon": "skeleton" }], "text": "Raises a skeleton, when fewer than 3 are alive", "icon": "spell.raise-skeleton", "vfx": "vfx.raise-skeleton" },
+  { "id": "corpse-burst", "name": "Corpse Burst", "mana": 30, "role": "damage", "target": "none", "when": { "type": "summon-beside-enemies", "summon": "skeleton", "min": 2 },
+    "effects": [{ "type": "detonate", "summon": "skeleton", "minEnemies": 2, "power": 2.0 }], "text": "Detonates the weakest skeleton for 200% damage, when 2 or more enemies are beside it", "icon": "spell.corpse-burst", "vfx": "vfx.corpse-burst" }
+]

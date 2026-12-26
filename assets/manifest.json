@@ -1,0 +1,603 @@
+{
+  "styleNote": {
+    "palette": "muted forest darks with saturated magic accents; keep enemies and floor low in saturation so spells read first",
+    "outline": "single-pixel dark outline, selective on lit edges",
+    "camera": "low top-down, characters facing the four directions",
+    "light": "soft light from the top left",
+    "background": "transparent, except floor tiles and app icons",
+    "layout": "PNG sheet: one column per frame, one row per direction, in the order listed. Paths are relative to assets/."
+  },
+  "assets": [
+    {
+      "id": "wizard.walk",
+      "file": "sprites/wizard/wizard_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "young apprentice wizard, oversized pointed hat, patched violet robe, bright determined eyes, walking, top-down pixel art",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.attack",
+      "file": "sprites/wizard/wizard_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "young apprentice wizard, oversized pointed hat, patched violet robe, bright determined eyes, casting a spell with raised hands, top-down pixel art",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "enemy.thornling.walk",
+      "file": "sprites/enemies/thornling_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "small angry bramble creature, thorny limbs, forest greens, walking, top-down pixel art",
+      "placeholder": {
+        "label": "THORN",
+        "color": "#5fa845",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "enemy.thornling.attack",
+      "file": "sprites/enemies/thornling_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "small angry bramble creature, thorny limbs, forest greens, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "THORN",
+        "color": "#5fa845",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "summon.skeleton.walk",
+      "file": "sprites/summons/skeleton_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "small loyal skeleton servant, bone white, glowing teal eyes, tattered cloth scraps, walking, top-down pixel art",
+      "placeholder": {
+        "label": "SKEL",
+        "color": "#d9d4bd",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "summon.skeleton.attack",
+      "file": "sprites/summons/skeleton_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "small loyal skeleton servant, bone white, glowing teal eyes, tattered cloth scraps, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "SKEL",
+        "color": "#d9d4bd",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tile.forest-floor",
+      "file": "sprites/tiles/forest_floor.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "forest clearing ground, moss and trodden earth, low contrast so characters stand out, seamless top-down tile, 4 variations",
+      "placeholder": {
+        "label": "FLOOR",
+        "color": "#24382c",
+        "shape": "tile"
+      }
+    },
+    {
+      "id": "projectile.arcane",
+      "file": "sprites/projectiles/arcane.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small violet arcane bolt, glowing core, pixel art",
+      "placeholder": {
+        "label": "ARC",
+        "color": "#b79bff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.storm",
+      "file": "sprites/projectiles/storm.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small crackling blue-white spark ball, pixel art",
+      "placeholder": {
+        "label": "ZAP",
+        "color": "#7fd4ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.soul",
+      "file": "sprites/projectiles/soul.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small teal ghost flame, pixel art",
+      "placeholder": {
+        "label": "SOU",
+        "color": "#6fe3c1",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "vfx.magic-bolt",
+      "file": "sprites/vfx/magic_bolt.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "burst of violet arcane light, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BOLT",
+        "color": "#b79bff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.magic-bolt",
+      "file": "sprites/icons/spells/magic_bolt.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "violet arcane bolt streaking forward, spell icon, pixel art",
+      "placeholder": {
+        "label": "BOLT",
+        "color": "#b79bff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.push",
+      "file": "sprites/vfx/push.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "pale shockwave ring bursting outward, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "PUSH",
+        "color": "#e8e2ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.push",
+      "file": "sprites/icons/spells/push.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "open palm releasing a pale shockwave, spell icon, pixel art",
+      "placeholder": {
+        "label": "PUSH",
+        "color": "#e8e2ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.rune-strike",
+      "file": "sprites/vfx/rune_strike.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "glowing amber rune slash, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "RUNE",
+        "color": "#ffb454",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.rune-strike",
+      "file": "sprites/icons/spells/rune_strike.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "sword edge lit by an amber rune, spell icon, pixel art",
+      "placeholder": {
+        "label": "RUNE",
+        "color": "#ffb454",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.cleave",
+      "file": "sprites/vfx/cleave.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "wide orange sword arc breaking a shield into shards, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "CLEAVE",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.cleave",
+      "file": "sprites/icons/spells/cleave.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "wide sword arc with shattering shield, spell icon, pixel art",
+      "placeholder": {
+        "label": "CLEAVE",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.chain-lightning",
+      "file": "sprites/vfx/chain_lightning.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "forked blue lightning impact, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "CHAIN",
+        "color": "#7fd4ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.chain-lightning",
+      "file": "sprites/icons/spells/chain_lightning.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "lightning bolt forking between three points, spell icon, pixel art",
+      "placeholder": {
+        "label": "CHAIN",
+        "color": "#7fd4ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.static-field",
+      "file": "sprites/vfx/static_field.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "ring of yellow static sparks, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "STATIC",
+        "color": "#ffe45e",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.static-field",
+      "file": "sprites/icons/spells/static_field.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ring of static electricity around a figure, spell icon, pixel art",
+      "placeholder": {
+        "label": "STATIC",
+        "color": "#ffe45e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.raise-skeleton",
+      "file": "sprites/vfx/raise_skeleton.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "teal grave light with a bony hand rising, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "RAISE",
+        "color": "#6fe3c1",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.raise-skeleton",
+      "file": "sprites/icons/spells/raise_skeleton.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "skeletal hand rising from a grave, teal glow, spell icon, pixel art",
+      "placeholder": {
+        "label": "RAISE",
+        "color": "#6fe3c1",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.corpse-burst",
+      "file": "sprites/vfx/corpse_burst.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "explosion of bone shards and crimson-teal light, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BURST",
+        "color": "#e0567a",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.corpse-burst",
+      "file": "sprites/icons/spells/corpse_burst.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "skull exploding into bone shards, spell icon, pixel art",
+      "placeholder": {
+        "label": "BURST",
+        "color": "#e0567a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.apprentice-wand",
+      "file": "sprites/icons/items/apprentice_wand.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "plain ash wand with a small violet crystal tip, inventory icon, pixel art",
+      "placeholder": {
+        "label": "WAND",
+        "color": "#b79bff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.runed-spellsword",
+      "file": "sprites/icons/items/runed_spellsword.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "short steel sword etched with glowing amber runes, inventory icon, pixel art",
+      "placeholder": {
+        "label": "SWORD",
+        "color": "#ffb454",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.storm-rod",
+      "file": "sprites/icons/items/storm_rod.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "copper rod with coiled wire and a crackling blue orb, inventory icon, pixel art",
+      "placeholder": {
+        "label": "ROD",
+        "color": "#7fd4ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.necromancers-skull",
+      "file": "sprites/icons/items/necromancers_skull.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "cracked human skull with teal flame in its eyes, inventory icon, pixel art",
+      "placeholder": {
+        "label": "SKULL",
+        "color": "#6fe3c1",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.apprentice-robe",
+      "file": "sprites/icons/items/apprentice_robe.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "patched violet apprentice robe, folded, inventory icon, pixel art",
+      "placeholder": {
+        "label": "ROBE",
+        "color": "#8b6ff0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.copper-band",
+      "file": "sprites/icons/items/copper_band.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "plain worn copper ring, inventory icon, pixel art",
+      "placeholder": {
+        "label": "BAND",
+        "color": "#cf8250",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "potion.minor-health",
+      "file": "sprites/icons/potions/minor_health.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "small round corked bottle of red liquid, inventory icon, pixel art",
+      "placeholder": {
+        "label": "POT",
+        "color": "#e34f4f",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.stun",
+      "file": "sprites/icons/status/stun.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small spinning yellow stars, status icon, pixel art",
+      "placeholder": {
+        "label": "STN",
+        "color": "#ffe45e",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.shield",
+      "file": "sprites/icons/status/shield.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small pale blue shield, status icon, pixel art",
+      "placeholder": {
+        "label": "SHD",
+        "color": "#8fc7ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "app.icon-180",
+      "file": "sprites/app/icon_180.png",
+      "status": "placeholder",
+      "type": "app-icon",
+      "frameWidth": 180,
+      "frameHeight": 180,
+      "frames": 1,
+      "prompt": "wizard hat glowing with violet magic over a dark forest, bold simple shape, app icon, pixel art",
+      "placeholder": {
+        "label": "AUTO",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "app.icon-512",
+      "file": "sprites/app/icon_512.png",
+      "status": "placeholder",
+      "type": "app-icon",
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 1,
+      "prompt": "wizard hat glowing with violet magic over a dark forest, bold simple shape, app icon, pixel art",
+      "placeholder": {
+        "label": "AUTO",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    }
+  ]
+}

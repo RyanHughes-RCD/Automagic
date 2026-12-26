@@ -1,0 +1,8 @@
+[
+  { "id": "apprentice-wand", "name": "Apprentice Wand", "slot": "weapon", "from": "common", "style": "cautious", "tags": [], "stats": {}, "range": 4, "spells": ["magic-bolt", "push"], "projectile": "projectile.arcane", "icon": "item.apprentice-wand" },
+  { "id": "runed-spellsword", "name": "Runed Spellsword", "slot": "weapon", "from": "uncommon", "style": "aggressive", "tags": ["melee", "ward"], "stats": { "armour": 10 }, "range": 1, "spells": ["rune-strike", "cleave"], "projectile": null, "icon": "item.runed-spellsword" },
+  { "id": "storm-rod", "name": "Storm Rod", "slot": "weapon", "from": "common", "style": "cautious", "tags": ["storm"], "stats": { "haste": 5 }, "range": 5, "spells": ["chain-lightning", "static-field"], "projectile": "projectile.storm", "icon": "item.storm-rod" },
+  { "id": "necromancers-skull", "name": "Necromancer’s Skull", "slot": "weapon", "from": "uncommon", "style": "commander", "tags": ["summon"], "stats": { "summonPower": 15 }, "range": 4, "spells": ["raise-skeleton", "corpse-burst"], "projectile": "projectile.soul", "icon": "item.necromancers-skull" },
+  { "id": "apprentice-robe", "name": "Apprentice Robe", "slot": "armour", "from": "common", "style": null, "tags": [], "stats": { "armour": 5 }, "icon": "item.apprentice-robe" },
+  { "id": "copper-band", "name": "Copper Band", "slot": "ring", "from": "common", "style": null, "tags": [], "stats": { "maxHp": 5 }, "icon": "item.copper-band" }
+]

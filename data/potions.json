@@ -1,0 +1,3 @@
+[
+  { "id": "minor-health-potion", "name": "Minor Health Potion", "rarity": "common", "trigger": { "type": "hp-at-or-below", "share": 0.3 }, "heal": 30, "charges": 1, "icon": "potion.minor-health" }
+]

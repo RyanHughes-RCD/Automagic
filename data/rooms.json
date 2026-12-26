@@ -1,0 +1,14 @@
+{
+  "layouts": [
+    {
+      "id": "open-clearing",
+      "wizard": [3, 8],
+      "tiles": [".......", ".......", ".......", ".......", ".......", ".......", ".......", ".......", "......."],
+      "formations": [
+        { "id": "arrowhead", "enemies": [["thornling", 3, 2], ["thornling", 2, 1], ["thornling", 4, 1], ["thornling", 1, 0], ["thornling", 5, 0]] },
+        { "id": "two-flanks", "enemies": [["thornling", 0, 2], ["thornling", 0, 0], ["thornling", 6, 2], ["thornling", 6, 0], ["thornling", 3, 0]] },
+        { "id": "knot", "enemies": [["thornling", 4, 0], ["thornling", 5, 0], ["thornling", 4, 1], ["thornling", 5, 1], ["thornling", 1, 1]] }
+      ]
+    }
+  ]
+}
