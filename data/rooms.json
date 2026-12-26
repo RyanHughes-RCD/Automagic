@@ -2,12 +2,387 @@
   "layouts": [
     {
       "id": "open-clearing",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 2,
       "wizard": [3, 8],
-      "tiles": [".......", ".......", ".......", ".......", ".......", ".......", ".......", ".......", "......."],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
       "formations": [
-        { "id": "arrowhead", "enemies": [["thornling", 3, 2], ["thornling", 2, 1], ["thornling", 4, 1], ["thornling", 1, 0], ["thornling", 5, 0]] },
-        { "id": "two-flanks", "enemies": [["thornling", 0, 2], ["thornling", 0, 0], ["thornling", 6, 2], ["thornling", 6, 0], ["thornling", 3, 0]] },
-        { "id": "knot", "enemies": [["thornling", 4, 0], ["thornling", 5, 0], ["thornling", 4, 1], ["thornling", 5, 1], ["thornling", 1, 1]] }
+        {
+          "id": "arrowhead",
+          "enemies": [
+            ["thornling", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "two-flanks",
+          "enemies": [
+            ["thornling", 0, 2],
+            ["thornling", 6, 2],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0],
+            ["thornling", 4, 0]
+          ]
+        },
+        {
+          "id": "knot",
+          "enemies": [
+            ["thornling", 4, 0],
+            ["thornling", 5, 0],
+            ["thornling", 4, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 1],
+            ["thornling", 2, 0],
+            ["thornling", 1, 0]
+          ]
+        },
+        {
+          "id": "firing-line",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "toads-and-kin",
+          "enemies": [
+            ["spore-toad", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pillared-hall",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".#...#.",
+        ".......",
+        ".#...#.",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "ambush",
+          "enemies": [
+            ["briar-archer", 0, 2],
+            ["briar-archer", 6, 2],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0]
+          ]
+        },
+        {
+          "id": "mixed-guard",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        },
+        {
+          "id": "swarm",
+          "enemies": [
+            ["thornling", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spike-lane",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".#...#.",
+        "...^...",
+        "O..^..O",
+        "...^...",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "bog-walkers",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["spore-toad", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        },
+        {
+          "id": "snipers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pit-row",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".O...O.",
+        ".......",
+        "O..O..O",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "wide-rush",
+          "enemies": [
+            ["thornling", 0, 2],
+            ["thornling", 6, 2],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0],
+            ["thornling", 4, 0]
+          ]
+        },
+        {
+          "id": "toads-and-kin",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["thornling", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bramble-thicket",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".~~.~~.",
+        ".......",
+        "~~#.#~~",
+        ".......",
+        "..~~~..",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "bog",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["spore-toad", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        },
+        {
+          "id": "hidden-archers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        },
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 1],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broken-bridge",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        "OO.^.OO",
+        ".......",
+        "..#.#..",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "over-the-bridge",
+          "enemies": [
+            ["spore-toad", 3, 2],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "covering-fire",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 4, 0],
+            ["thornling", 5, 0],
+            ["thornling", 4, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 1],
+            ["thornling", 2, 0],
+            ["thornling", 1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stag-glade",
+      "kind": "boss",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".#...#.",
+        ".......",
+        "...#...",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "elder-stag",
+          "enemies": [
+            ["elder-stag", 3, 1]
+          ]
+        }
       ]
     }
   ]

@@ -1,6 +1,7 @@
 import { styles } from './content';
 import type { Fight } from './fight';
 import { add, DIRECTIONS, directionTo, distance } from './grid';
+import { spikes } from './terrain';
 import { adjacentEnemies, castSpell, conditionMet } from './spells';
 import type { SpellDef, StyleBehaviour, Unit, Vec } from './types';
 
@@ -20,7 +21,7 @@ function pickTarget(fight: Fight, style: StyleBehaviour, list: Unit[]): Unit | u
 }
 
 const enemiesInRange = (fight: Fight) =>
-  fight.enemies().filter((e) => distance(e.pos, fight.wizard.pos) <= fight.wizard.range);
+  fight.enemies().filter((e) => fight.canHit(fight.wizard.pos, e.pos, fight.wizard.range));
 
 /** Style decides which kind of spell goes first. Within a kind, situational spells beat ones that are always ready. */
 export function spellOrder(spells: SpellDef[], style: StyleBehaviour): SpellDef[] {
@@ -37,6 +38,7 @@ export function spellReady(fight: Fight, spell: SpellDef): boolean {
   if (fight.mana - spell.mana < reserve) return false;
   if (!conditionMet(fight, spell.when)) return false;
   if (spell.target === 'enemy-in-range') return enemiesInRange(fight).length > 0;
+  if (spell.effects.every((e) => e.type === 'push')) return adjacentEnemies(fight, fight.wizard.pos).some((e) => !e.boss);
   if (spell.target === 'adjacent-enemy') return adjacentEnemies(fight, fight.wizard.pos).length > 0;
   return true;
 }
@@ -47,7 +49,8 @@ function attack(fight: Fight, style: StyleBehaviour) {
   const spell = spellOrder(fight.loadout.spells, style).find((s) => spellReady(fight, s));
   if (spell) {
     const pool = spell.target === 'none' ? [] : spell.target === 'adjacent-enemy' ? adjacentEnemies(fight, wizard.pos) : inRange;
-    const target = pool.length ? pickTarget(fight, style, pool)! : null;
+    const pushes = spell.effects.some((e) => e.type === 'push');
+    const target = pool.length ? (pushes ? pickPushTarget(fight, style, pool) : pickTarget(fight, style, pool)!) : null;
     if (target) wizard.facing = directionTo(wizard.pos, target.pos);
     castSpell(fight, spell, target);
   } else if (inRange.length) {
@@ -55,8 +58,24 @@ function attack(fight: Fight, style: StyleBehaviour) {
   }
 }
 
+/** Prefers an enemy that would land in a pit or on spikes. Bosses can't be pushed. */
+function pickPushTarget(fight: Fight, style: StyleBehaviour, pool: Unit[]): Unit {
+  const movable = pool.filter((u) => !u.boss);
+  const doomed = movable.filter((u) => {
+    const dir = directionTo(fight.wizard.pos, u.pos);
+    const first = add(u.pos, dir), second = add(first, dir);
+    const land = fight.isFree(first) ? second : first;
+    return fight.terrain.at(land) === 'O' || (fight.terrain.at(land) === '^' && spikes(fight.now).state !== 'down');
+  });
+  return pickTarget(fight, style, doomed.length ? doomed : movable.length ? movable : pool)!;
+}
+
 function move(fight: Fight, style: StyleBehaviour) {
   const { wizard } = fight;
+  if (fight.terrain.at(wizard.pos) === '^' && spikes(fight.now).state === 'warning') {
+    const off = DIRECTIONS.map((dir) => add(wizard.pos, dir)).find((v) => fight.isFree(v) && fight.terrain.at(v) !== '^');
+    if (off) { fight.step(wizard, off); return; }
+  }
   const enemies = fight.enemies();
   const nearest = fight.nearest(wizard.pos, enemies);
   if (!nearest) return;
@@ -69,14 +88,30 @@ function move(fight: Fight, style: StyleBehaviour) {
     }
     return;
   }
-  if (enemiesInRange(fight).length) return;
+  if (enemiesInRange(fight).length) {
+    if (style.usesCover) takeCover(fight, enemies);
+    return;
+  }
 
   if (style.movement === 'behind-summons' && !mayAdvance(fight, nearest)) return;
-  fight.stepToward(wizard, style.movement === 'close' ? pickTarget(fight, style, enemies)! : nearest);
+  fight.stepToward(wizard, style.movement === 'close' ? pickTarget(fight, style, enemies)! : nearest, style.movement !== 'close');
+}
+
+/** Between attacks, steps out of ranged enemies' sight if a pillar is close enough to get back in time. */
+function takeCover(fight: Fight, enemies: Unit[]) {
+  const { wizard } = fight;
+  if (wizard.nextAttack - fight.now < wizard.stepMs) return;
+  const shooters = enemies.filter((e) => e.range > 1);
+  const exposed = (v: Vec) => shooters.some((e) => fight.canHit(e.pos, v, e.range));
+  if (!exposed(wizard.pos)) return;
+  const cover = DIRECTIONS.map((dir) => add(wizard.pos, dir))
+    .find((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && !exposed(v) && enemies.every((e) => distance(e.pos, v) > 1));
+  if (cover) fight.step(wizard, cover);
 }
 
 /** Advance only behind a summon, or when there is no way left to raise one. */
 function mayAdvance(fight: Fight, target: Unit): boolean {
+  if (fight.outOfPatience(fight.wizard)) return true;
   const summons = fight.summonsAlive();
   if (summons.length) {
     const own = distance(fight.wizard.pos, target.pos);
@@ -90,7 +125,7 @@ function retreatTile(fight: Fight, enemies: Unit[]): Vec | null {
   const closest = (v: Vec) => Math.min(...enemies.map((e) => distance(v, e.pos)));
   const total = (v: Vec) => enemies.reduce((sum, e) => sum + distance(v, e.pos), 0);
   const here = closest(fight.wizard.pos);
-  const options = DIRECTIONS.map((dir) => add(fight.wizard.pos, dir)).filter((v) => fight.isFree(v) && closest(v) > here);
+  const options = DIRECTIONS.map((dir) => add(fight.wizard.pos, dir)).filter((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && closest(v) > here);
   if (!options.length) return null;
   return options.reduce((a, b) => (closest(b) - closest(a) || total(b) - total(a)) > 0 ? b : a);
 }

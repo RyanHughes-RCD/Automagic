@@ -1,6 +1,6 @@
 import { getSummon } from './content';
 import type { Fight } from './fight';
-import { add, DIRECTIONS, distance } from './grid';
+import { distance } from './grid';
 import type { SpellCondition, SpellDef, SpellEffect, Unit, Vec } from './types';
 
 export const adjacentEnemies = (fight: Fight, at: Vec): Unit[] =>
@@ -95,26 +95,7 @@ function chain(fight: Fight, first: Unit, jumps: number, jumpRange: number): Uni
   return hit;
 }
 
-/** The free tile closest to the wizard, leaning toward the nearest enemy. */
 function summonTile(fight: Fight): Vec | null {
   const { wizard } = fight;
-  const threat = fight.nearest(wizard.pos, fight.enemies());
-  let ring: Vec[] = [wizard.pos];
-  const seen = new Set([`${wizard.pos.x},${wizard.pos.y}`]);
-  while (ring.length) {
-    const next: Vec[] = [];
-    for (const at of ring) for (const dir of DIRECTIONS) {
-      const to = add(at, dir);
-      const key = `${to.x},${to.y}`;
-      if (seen.has(key) || !fight.isFloor(to)) continue;
-      seen.add(key);
-      next.push(to);
-    }
-    const free = next.filter((v) => fight.isFree(v));
-    if (free.length) {
-      return threat ? free.reduce((a, b) => (distance(b, threat.pos) < distance(a, threat.pos) ? b : a)) : free[0];
-    }
-    ring = next;
-  }
-  return null;
+  return fight.freeTileNear(wizard.pos, fight.nearest(wizard.pos, fight.enemies())?.pos);
 }

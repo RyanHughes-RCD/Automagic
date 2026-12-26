@@ -79,6 +79,16 @@ function drawFrame(sheet: Sheet, ox: number, oy: number, e: ArtEntry, frame: num
     sheet.rect(ox + w - 3, oy, 3, 3, MAGENTA);
     return;
   }
+  if (p.shape === 'spikes') {
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) {
+      const height = [2, 5, 11][frame], left = ox + 6 + x * 14, base = oy + 15 + y * 13;
+      sheet.rect(left, base, 8, 2, INK);
+      for (let k = 0; k < height; k++) sheet.rect(left + 1 + Math.floor((k * 3) / height), base - k, Math.max(1, 6 - Math.floor((k * 6) / height)), 1, frame === 1 ? [255, 140, 90] : color);
+    }
+    sheet.text(ox + 12, oy + h - 6, p.label, 1, color);
+    sheet.rect(ox, oy, corner, corner, MAGENTA);
+    return;
+  }
   if (p.shape === 'burst') {
     const reach = (w / 2 - 3) * ((frame + 2) / (e.frames + 1));
     for (let a = 0; a < 12; a++) for (let r = reach * 0.45; r <= reach; r++) {

@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { kits, getItem, styles } from '../src/sim/content';
 import { runFight, type FightResult } from '../src/sim/fight';
 import { buildLoadout, kitWith } from '../src/sim/loadout';
+import { runReport } from './run-report';
 
 const { values } = parseArgs({
   options: {
@@ -9,6 +10,8 @@ const { values } = parseArgs({
     seed: { type: 'string', default: '1' },
     hp: { type: 'string' },
     weapon: { type: 'string' },
+    runs: { type: 'boolean', default: false },
+    path: { type: 'string', default: 'random' },
     json: { type: 'boolean', default: false },
     help: { type: 'boolean', short: 'h', default: false },
   },
@@ -19,6 +22,8 @@ if (values.help) {
   --seed <n>       first seed; fights use n, n+1, n+2... (default 1)
   --hp <percent>   starting HP. Without it, runs both 100 and 35
   --weapon <id>    one of: ${kits.weapons.join(', ')} (default all)
+  --runs           play whole Easy Forest runs, always pushing, instead of single rooms
+  --path <policy>  how --runs picks doors: random, or careful (default random)
   --json           print raw numbers`);
   process.exit(0);
 }
@@ -39,6 +44,14 @@ if (values.weapon && !kits.weapons.includes(values.weapon)) {
 }
 const weapons = values.weapon ? [values.weapon] : kits.weapons;
 
+const percent = (n: number) => `${(n * 100).toFixed(1)}%`;
+function printTable(rows: string[][]) {
+  const widths = rows[0].map((_, c) => Math.max(...rows.map((row) => row[c].length)));
+  rows.forEach((row, i) => {
+    console.log(row.map((cell, c) => cell.padEnd(widths[c])).join('  ').trimEnd());
+    if (i === 0) console.log(widths.map((w) => '-'.repeat(w)).join('  '));
+  });
+}
 const mean = (list: number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
 const percentile = (list: number[], p: number) => [...list].sort((a, b) => a - b)[Math.min(list.length - 1, Math.floor(list.length * p))];
 
@@ -63,11 +76,25 @@ function report(weapon: string, hp: number) {
   };
 }
 
+if (values.runs) {
+  if (values.path !== 'random' && values.path !== 'careful') { console.error('--path must be random or careful'); process.exit(1); }
+  const started = weapons.map((w) => runReport(w, values.path as 'random' | 'careful', fights, firstSeed));
+  if (values.json) console.log(JSON.stringify(started, null, 2));
+  else {
+    console.log(`\nEasy Forest, ${fights} runs per weapon, always pushing, ${values.path} doors`);
+    printTable([['Weapon', 'Gate 1', 'Gate 2', 'Boss', 'HP lost per fight', 'Fight length', 'Killed by'], ...started.map((r) => [
+      getItem(r.weapon).name, percent(r.gate1), percent(r.gate2), percent(r.boss), r.hpLostPerFight.toFixed(1), `${r.secondsPerFight.toFixed(1)} s`,
+      Object.entries(r.killedBy).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([by, n]) => `${by} ${percent(n / fights)}`).join(', '),
+    ])]);
+  }
+  process.exit(0);
+}
+
 const reports = hpLevels.flatMap((hp) => weapons.map((w) => report(w, hp)));
 if (values.json) {
   console.log(JSON.stringify(reports, null, 2));
 } else {
-  const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+  const pct = percent;
   for (const hp of hpLevels) {
     console.log(`\nEasy Forest, one combat room, starting at ${hp}% HP (${fights} fights per weapon, seeds ${firstSeed}-${firstSeed + fights - 1})`);
     const rows = [['Weapon', 'Style', 'Win rate', 'HP lost', 'Worst 10%', 'Length', 'Potion used', 'Cause of death']];
@@ -79,11 +106,7 @@ if (values.json) {
         deaths ? `${deaths} (${r.averageAttackersAtDeath.toFixed(1)} attackers, ${pct(r.deathsWithoutMana)} out of mana)` : 'none',
       ]);
     }
-    const widths = rows[0].map((_, c) => Math.max(...rows.map((row) => row[c].length)));
-    rows.forEach((row, i) => {
-      console.log(row.map((cell, c) => cell.padEnd(widths[c])).join('  ').trimEnd());
-      if (i === 0) console.log(widths.map((w) => '-'.repeat(w)).join('  '));
-    });
+    printTable(rows);
   }
   console.log();
 }

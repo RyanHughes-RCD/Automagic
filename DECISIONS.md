@@ -16,7 +16,8 @@ Where the design doc was silent, unclear or contradicted itself, this records wh
 | Critical hits | Only the wizard's basic attacks and spells. Not summons, enemies or push collisions. | Crit Chance is a wizard stat. |
 | Push | Straight away from the wizard. Only the pushed enemy takes collision damage. | The doc doesn't say who is hurt. |
 | Stun | Pauses both timers. The 2 s immunity starts when the stun ends. | "Immune for 2 s afterwards." |
-| Enemy targets | The nearest unit by steps. Ties go to the wizard. | The doc doesn't define targeting. |
+| Enemy targets | Most enemies go for the wizard, and hit a summon only when it blocks the way. Spore Toads hit whatever is nearest. | "Rushes the wizard." When everything hit the nearest unit, skeletons made the Skull unbeatable. |
+| Patience | A unit that has been ready to attack for 3 s without reaching anyone goes for the nearest target. | Otherwise the Stag and skeletons could circle forever. |
 | "Adjacent" | The four tiles one step away. | Range is counted in steps. |
 | Stalemate | From 45 s, enemy damage gains 10% of its base each full second, added not compounded. | Simplest reading. |
 
@@ -24,7 +25,7 @@ Where the design doc was silent, unclear or contradicted itself, this records wh
 
 | Topic | Decision |
 | --- | --- |
-| Skeletons | One attack a second, 0.4 s steps, range 1, no armour. The doc gives only HP and damage. |
+| Skeletons | 0.4 s steps, range 1, no armour, one attack every 2.5 s. The doc gives only HP and damage. |
 | Raised position | The free tile beside the wizard that is closest to an enemy. |
 | Chain Lightning | Each jump goes to the nearest unhit enemy within 2 tiles, at full damage. |
 | Cleave | Spends the whole shield, and adds it to the damage before critical hits and armour. |
@@ -48,6 +49,32 @@ Where the design doc was silent, unclear or contradicted itself, this records wh
 - **Set bonuses:** not built. No kit here has two items sharing a tag.
 - **Spells:** two per wizard. The learned spell needs the skill tree.
 - **Low HP option:** the simulator and debug screen can start at 35% HP. A full-HP wizard never needs a potion in one Easy room.
+
+## Milestone 2: Easy Forest
+
+| Topic | Decision |
+| --- | --- |
+| Doors | Every door in a room leads on to the same next room, so the map is a list of rooms, not a web. |
+| Two fights on every route | Two rooms in each stretch offer only fights. |
+| Hidden rooms | A "?" stays hidden on the door too. The mimic chance is never shown. |
+| Shrines | The boon applies on entry. A run has only two kinds of choice, so there is no accept screen. |
+| Formations | Each is a list spent from the front until the budget runs out. One list serves Easy, Medium and Hard. |
+| Spikes | All traps in a room share one clock. A unit is hurt once per rise, after armour. Enemies cross lowered spikes. |
+| Spore poison | 1 damage a second. Armour applies, shields don't. The doc gives no number. |
+| Elder Stag charge | Needs a straight line to its target. It hits everyone on the marked line. Wizards don't dodge. |
+| Cover | Cautious and Commander wizards step behind a pillar between attacks if they can get back in time. |
+| Replays | A run is stored as seed, kit and choices. Replaying them rebuilds it exactly. |
+
+### Numbers changed from the doc
+
+With the doc's numbers, the Spellsword and Skull cleared every Easy Forest run, so no gate was a gamble.
+
+| Number | Doc | Now |
+| --- | --- | --- |
+| Rune Strike cost | 15 mana | 25 mana |
+| Raise Skeleton cost | 25 mana | 35 mana |
+| Skeleton HP and damage | 30 HP, 60% of Power | 20 HP, 40% of Power |
+| Corpse Burst damage | 200% | 150% |
 
 ## Project
 

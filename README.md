@@ -1,6 +1,6 @@
 # Automagic
 
-A pixel-art extraction auto-battler for iPhone 14. This is milestone 1: one test arena, four weapons and a headless simulator.
+A pixel-art extraction auto-battler for iPhone 14. Milestones 1 and 2 are built: the combat simulation, and full Easy Forest runs with doors, gates and a boss.
 
 ## Run it
 
@@ -17,7 +17,8 @@ npm run dev
 | `npm test` | Runs the rules, determinism, data and art checks |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run sim` | Plays 1,000 fights per weapon at full HP and again at 35% HP |
-| `npm run sim -- --help` | Lists simulator options: `--fights`, `--seed`, `--hp`, `--weapon`, `--json` |
+| `npm run sim -- --runs` | Plays 1,000 full Easy Forest runs per weapon, always pushing |
+| `npm run sim -- --help` | Lists simulator options: `--fights`, `--seed`, `--hp`, `--weapon`, `--path`, `--json` |
 | `npm run art:list` | Lists every asset still marked as a placeholder |
 | `npm run art:placeholders` | Redraws placeholders. Never touches final art |
 

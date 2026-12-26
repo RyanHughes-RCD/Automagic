@@ -60,7 +60,7 @@ describe('spells', () => {
   it('Rune Strike damages and shields', () => {
     const { fight, wizard, foes } = arena('runed-spellsword', at(3, 8), [at(3, 7)]);
     castSpell(fight, getSpell('rune-strike'), foes[0]);
-    expect([foes[0].hp, wizard.shield, fight.mana]).toEqual([24, 10, 85]);
+    expect([foes[0].hp, wizard.shield, fight.mana]).toEqual([24, 10, 75]);
   });
   it('Cleave needs 20 shield, then spends it all as damage', () => {
     const { fight, wizard, foes } = arena('runed-spellsword', at(3, 7), [at(3, 6), at(2, 7), at(3, 5)]);
@@ -90,8 +90,8 @@ describe('summons', () => {
     fight.mana = 100;
     expect(spellReady(fight, raise)).toBe(false);
     const skeleton = fight.summonsAlive()[0];
-    expect(skeleton.hp).toBeCloseTo(30 * 1.17);
-    expect(skeleton.damage).toBeCloseTo(6 * 1.17);
+    expect(skeleton.hp).toBeCloseTo(20 * 1.17);
+    expect(skeleton.damage).toBeCloseTo(4 * 1.17);
     expect(distance(skeleton.pos, wizard.pos)).toBe(1);
   });
   it('Corpse Burst spends the weakest skeleton that has two enemies beside it', () => {
@@ -101,7 +101,7 @@ describe('summons', () => {
     far.hp = 1;
     castSpell(fight, getSpell('corpse-burst'), null);
     expect([near.alive, far.alive]).toEqual([false, true]);
-    expect(foes.map((f) => f.hp)).toEqual([20, 20]);
+    expect(foes.map((f) => f.hp)).toEqual([25, 25]);
   });
 });
 

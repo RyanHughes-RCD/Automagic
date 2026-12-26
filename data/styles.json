@@ -1,18 +1,55 @@
 {
   "aggressive": {
-    "name": "Aggressive", "description": "Closes in, targets the weakest enemy and casts as soon as it can.",
-    "behaviour": { "movement": "close", "targeting": "weakest", "priority": ["damage", "summon", "control"], "manaReserve": 0, "retreatWithin": 0 }
+    "name": "Aggressive",
+    "description": "Closes in, targets the weakest enemy and casts as soon as it can.",
+    "behaviour": {
+      "movement": "close",
+      "targeting": "weakest",
+      "priority": [
+        "damage",
+        "summon",
+        "control"
+      ],
+      "manaReserve": 0,
+      "retreatWithin": 0,
+      "usesCover": false
+    }
   },
   "cautious": {
-    "name": "Cautious", "description": "Keeps its distance, backs away and saves mana for control spells.",
-    "behaviour": { "movement": "kite", "targeting": "nearest", "priority": ["control", "damage", "summon"], "manaReserve": 0.3, "retreatWithin": 2 }
+    "name": "Cautious",
+    "description": "Keeps its distance, backs away and saves mana for control spells.",
+    "behaviour": {
+      "movement": "kite",
+      "targeting": "nearest",
+      "priority": [
+        "control",
+        "damage",
+        "summon"
+      ],
+      "manaReserve": 0.3,
+      "retreatWithin": 2,
+      "usesCover": true
+    }
   },
   "commander": {
-    "name": "Commander", "description": "Stays behind its summons and replaces the fallen before attacking.",
-    "behaviour": { "movement": "behind-summons", "targeting": "nearest", "priority": ["summon", "control", "damage"], "manaReserve": 0, "retreatWithin": 2 }
+    "name": "Commander",
+    "description": "Stays behind its summons and replaces the fallen before attacking.",
+    "behaviour": {
+      "movement": "behind-summons",
+      "targeting": "nearest",
+      "priority": [
+        "summon",
+        "control",
+        "damage"
+      ],
+      "manaReserve": 0,
+      "retreatWithin": 2,
+      "usesCover": true
+    }
   },
   "guardian": {
-    "name": "Guardian", "description": "Holds its ground and raises shields before attacking.",
+    "name": "Guardian",
+    "description": "Holds its ground and raises shields before attacking.",
     "behaviour": null
   }
 }

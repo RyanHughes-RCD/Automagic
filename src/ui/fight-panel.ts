@@ -1,0 +1,130 @@
+import { styles, TICK_MS } from '../sim/content';
+import { summarise, type Fight } from '../sim/fight';
+import { spellReady } from '../sim/wizard';
+import { ArenaView } from '../render/arena';
+import type { Art } from '../render/manifest';
+import { h, icon } from './dom';
+
+const SPEEDS = [1, 2, 4];
+/** Lets the last hit finish drawing before the result covers it. */
+const SETTLE_MS = 700;
+
+export interface FightOptions { caption: string; buttons: { text: string; onclick: () => void }[]; onOver?: () => void }
+
+/** Plays one fight: HUD, arena and speed controls. Runs and test fights share it. */
+export class FightPanel {
+  readonly root = h('section', { class: 'play' });
+  /** Covers the arena. Runs put doors and gates here. */
+  readonly overlay = h('div', { class: 'overlay' });
+  private readonly view: ArenaView;
+  private readonly hud = h('div', { class: 'hud' });
+  private readonly actions = h('div', { class: 'row' });
+  private readonly speedRow = h('div', { class: 'row speeds' });
+  private speed = 1;
+  private paused = false;
+  private over = false;
+  private fight: Fight | null = null;
+  private options: FightOptions | null = null;
+  /** Fight time not yet simulated, in ms. */
+  private ahead = 0;
+  private last = 0;
+  private updateHud: () => void = () => {};
+
+  constructor(private readonly art: Art) {
+    const canvas = document.createElement('canvas');
+    this.view = new ArenaView(canvas, art);
+    this.root.append(this.hud, h('div', { class: 'stage' }, canvas, this.overlay), h('div', { class: 'controls' }, this.speedRow, this.actions));
+    this.drawSpeeds();
+    requestAnimationFrame((t) => this.frame(t));
+  }
+
+  start(fight: Fight, options: FightOptions) {
+    this.fight = fight;
+    this.options = options;
+    this.ahead = 0;
+    this.over = this.paused = false;
+    this.overlay.replaceChildren();
+    this.overlay.hidden = true;
+    this.view.reset();
+    this.drawSpeeds();
+    this.buildHud(fight, options.caption);
+    this.actions.replaceChildren(...options.buttons.map((b) => h('button', { onclick: b.onclick }, b.text)));
+    this.actions.hidden = !options.buttons.length;
+    this.view.alignToPixels();
+  }
+
+  stop() { this.fight = null; }
+
+  private drawSpeeds() {
+    this.speedRow.replaceChildren(
+      h('button', { pressed: this.paused, onclick: () => { this.paused = !this.paused; this.drawSpeeds(); } }, this.paused ? 'Resume' : 'Pause'),
+      ...SPEEDS.map((s) => h('button', { pressed: s === this.speed, onclick: () => { this.speed = s; this.drawSpeeds(); } }, `${s}x`)),
+    );
+  }
+
+  private buildHud(fight: Fight, caption: string) {
+    const { stats, spells, style } = fight.loadout;
+    const meter = (parent: string) => {
+      const fill = h('i', null), text = h('span', null);
+      return { box: h('div', { class: parent }, fill, text), fill, text };
+    };
+    const slot = (id: string) => {
+      const fill = h('i', null), text = h('span', null);
+      return { box: h('div', { class: 'slot' }, icon(this.art, id), fill, text), fill, text };
+    };
+    const hp = meter('bar hp'), mana = meter('bar mana');
+    const spellSlots = spells.map((spell) => ({ spell, ...slot(spell.icon) }));
+    const potionSlots = fight.belt.map((belt) => ({ belt, ...slot(belt.potion.icon) }));
+    this.hud.replaceChildren(
+      h('div', { class: 'bars' }, hp.box, mana.box, h('p', { class: 'quiet' }, `${caption} · ${styles[style].name}`)),
+      h('div', { class: 'slots' }, ...spellSlots.map((s) => s.box), ...potionSlots.map((p) => p.box)),
+    );
+    this.updateHud = () => {
+      const { wizard } = fight;
+      // Never show 0 HP while the wizard is alive.
+      const shown = wizard.alive ? Math.max(1, Math.round(wizard.hp)) : 0;
+      hp.fill.style.width = `${(100 * wizard.hp) / wizard.maxHp}%`;
+      hp.text.textContent = `HP ${shown} / ${wizard.maxHp}${wizard.shield > 0 ? `  +${Math.round(wizard.shield)} shield` : ''}`;
+      mana.fill.style.width = `${(100 * fight.mana) / stats.maxMana}%`;
+      mana.text.textContent = `Mana ${Math.floor(fight.mana)} / ${stats.maxMana}`;
+      for (const s of spellSlots) {
+        s.fill.style.height = `${100 - Math.min(100, (100 * fight.mana) / s.spell.mana)}%`;
+        s.text.textContent = String(s.spell.mana);
+        s.box.classList.toggle('ready', spellReady(fight, s.spell));
+      }
+      for (const p of potionSlots) {
+        p.fill.style.height = p.belt.charges ? '0%' : '100%';
+        p.text.textContent = `x${p.belt.charges}`;
+        p.box.classList.toggle('ready', p.belt.charges > 0);
+      }
+    };
+    this.updateHud();
+  }
+
+  private showResult(fight: Fight) {
+    const r = summarise(fight);
+    this.overlay.replaceChildren(h('div', { class: `banner ${r.won ? 'won' : 'lost'}` },
+      h('b', null, r.won ? 'Room cleared' : `Killed by ${r.killedBy}`),
+      h('span', null, `${r.seconds.toFixed(1)} s · lost ${Math.round(r.hpLost)} HP · ${Math.floor(r.manaAtEnd)} mana left`)));
+    this.overlay.hidden = false;
+  }
+
+  private frame(time: number) {
+    // Cap the gap, so returning from another app doesn't skip the fight.
+    const elapsed = Math.min(100, time - this.last);
+    this.last = time;
+    const { fight } = this;
+    if (fight) {
+      if (!this.paused) this.ahead += elapsed * this.speed;
+      while (!fight.outcome && this.ahead >= TICK_MS) { this.ahead -= TICK_MS; fight.tick(); }
+      this.view.render(fight, fight.now + this.ahead);
+      this.updateHud();
+      if (fight.outcome && !this.over && this.ahead > SETTLE_MS) {
+        this.over = true;
+        if (this.options?.onOver) this.options.onOver();
+        else this.showResult(fight);
+      }
+    }
+    requestAnimationFrame((t) => this.frame(t));
+  }
+}

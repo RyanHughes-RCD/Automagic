@@ -6,8 +6,9 @@ import potionsJson from '../../data/potions.json';
 import stylesJson from '../../data/styles.json';
 import kitsJson from '../../data/kits.json';
 import roomsJson from '../../data/rooms.json';
+import boonsJson from '../../data/boons.json';
 import type {
-  EnemyDef, ItemDef, LayoutDef, PotionDef, SpellDef, StyleDef, StyleId, SummonDef,
+  BoonDef, EnemyDef, ItemDef, LayoutDef, PotionDef, SpellDef, StyleDef, StyleId, SummonDef,
 } from './types';
 
 export const tuning = tuningJson;
@@ -18,6 +19,7 @@ export const summons = unitsJson.summons as SummonDef[];
 export const potions = potionsJson as PotionDef[];
 export const styles = stylesJson as Record<StyleId, StyleDef>;
 export const kits = kitsJson;
+export const boons = boonsJson as BoonDef[];
 export const layouts = roomsJson.layouts as unknown as LayoutDef[];
 
 export const TICK_MS = 1000 / tuning.ticksPerSecond;
@@ -34,4 +36,6 @@ export const getItem = finder('item', items);
 export const getSpell = finder('spell', spells);
 export const getEnemy = finder('enemy', enemies);
 export const getSummon = finder('summon', summons);
+export const getBoon = finder('boon', boons);
+export const getLayout = finder('layout', layouts);
 export const getPotion = finder('potion', potions);

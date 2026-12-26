@@ -598,6 +598,459 @@
         "color": "#8b6ff0",
         "shape": "hat"
       }
+    },
+    {
+      "id": "enemy.spore-toad.walk",
+      "file": "sprites/enemies/spore_toad_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "fat warty toad covered in glowing yellow-green spores, walking, top-down pixel art",
+      "placeholder": {
+        "label": "TOAD",
+        "color": "#a2a83c",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "enemy.spore-toad.attack",
+      "file": "sprites/enemies/spore_toad_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "fat warty toad covered in glowing yellow-green spores, attacking, top-down pixel art",
+      "placeholder": {
+        "label": "TOAD",
+        "color": "#a2a83c",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "enemy.briar-archer.walk",
+      "file": "sprites/enemies/briar_archer_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "lanky bark-skinned archer with a thorn bow, walking, top-down pixel art",
+      "placeholder": {
+        "label": "ARCHER",
+        "color": "#c08a4a",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "enemy.briar-archer.attack",
+      "file": "sprites/enemies/briar_archer_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "lanky bark-skinned archer with a thorn bow, attacking, top-down pixel art",
+      "placeholder": {
+        "label": "ARCHER",
+        "color": "#c08a4a",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "enemy.mimic.walk",
+      "file": "sprites/enemies/mimic_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "wooden treasure chest with teeth and a long tongue, walking, top-down pixel art",
+      "placeholder": {
+        "label": "MIMIC",
+        "color": "#b5702e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "enemy.mimic.attack",
+      "file": "sprites/enemies/mimic_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "wooden treasure chest with teeth and a long tongue, attacking, top-down pixel art",
+      "placeholder": {
+        "label": "MIMIC",
+        "color": "#b5702e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "enemy.elder-stag.walk",
+      "file": "sprites/enemies/elder_stag_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "ancient forest stag with huge mossy glowing antlers, imposing, walking, top-down pixel art",
+      "placeholder": {
+        "label": "STAG",
+        "color": "#d8b26a",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "enemy.elder-stag.attack",
+      "file": "sprites/enemies/elder_stag_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "ancient forest stag with huge mossy glowing antlers, imposing, attacking, top-down pixel art",
+      "placeholder": {
+        "label": "STAG",
+        "color": "#d8b26a",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "projectile.thorn",
+      "file": "sprites/projectiles/thorn.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "long brown thorn arrow, pixel art",
+      "placeholder": {
+        "label": "THN",
+        "color": "#d9a066",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "tile.pillar",
+      "file": "sprites/tiles/pillar.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "mossy broken stone pillar filling the tile, top-down pixel art",
+      "placeholder": {
+        "label": "PILLAR",
+        "color": "#7d8a86",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tile.spikes",
+      "file": "sprites/tiles/spikes.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 3,
+      "prompt": "floor spike trap: retracted, tips showing as a warning, fully raised, top-down pixel art",
+      "placeholder": {
+        "label": "SPIKES",
+        "color": "#c9d3d8",
+        "shape": "spikes"
+      }
+    },
+    {
+      "id": "tile.pit",
+      "file": "sprites/tiles/pit.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "bottomless dark pit with crumbling earth edges, top-down pixel art",
+      "placeholder": {
+        "label": "PIT",
+        "color": "#05080a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tile.bramble",
+      "file": "sprites/tiles/bramble.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "low tangled bramble patch that can be waded through, top-down pixel art",
+      "placeholder": {
+        "label": "BRAMBLE",
+        "color": "#4d7a35",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "tile.poison",
+      "file": "sprites/tiles/poison.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "bubbling puddle of green poison, transparent edges, top-down pixel art",
+      "placeholder": {
+        "label": "POISON",
+        "color": "#9bc53d",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "door.combat",
+      "file": "sprites/icons/doors/combat.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "two crossed swords, door icon, pixel art",
+      "placeholder": {
+        "label": "FIGHT",
+        "color": "#e3574f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.elite",
+      "file": "sprites/icons/doors/elite.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "horned skull with crossed swords, door icon, pixel art",
+      "placeholder": {
+        "label": "ELITE",
+        "color": "#ff9b3d",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.treasure",
+      "file": "sprites/icons/doors/treasure.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "closed treasure chest, door icon, pixel art",
+      "placeholder": {
+        "label": "CHEST",
+        "color": "#ffd23e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.heal",
+      "file": "sprites/icons/doors/heal.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "glowing green healing fountain, door icon, pixel art",
+      "placeholder": {
+        "label": "HEAL",
+        "color": "#7ddc6a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.spring",
+      "file": "sprites/icons/doors/spring.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "glowing blue mana spring, door icon, pixel art",
+      "placeholder": {
+        "label": "MANA",
+        "color": "#5aa2ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.shrine",
+      "file": "sprites/icons/doors/shrine.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "small stone shrine with violet flame, door icon, pixel art",
+      "placeholder": {
+        "label": "SHRINE",
+        "color": "#c98bff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.boss",
+      "file": "sprites/icons/doors/boss.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "crowned antlered skull, door icon, pixel art",
+      "placeholder": {
+        "label": "BOSS",
+        "color": "#ff3b5c",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "door.unknown",
+      "file": "sprites/icons/doors/unknown.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "glowing question mark in fog, door icon, pixel art",
+      "placeholder": {
+        "label": "UNKNWN",
+        "color": "#6d7f80",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "hazard.pillar",
+      "file": "sprites/icons/hazards/pillar.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "stone pillar, tiny hazard icon, pixel art",
+      "placeholder": {
+        "label": "PIL",
+        "color": "#7d8a86",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "hazard.spikes",
+      "file": "sprites/icons/hazards/spikes.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "metal spikes, tiny hazard icon, pixel art",
+      "placeholder": {
+        "label": "SPK",
+        "color": "#c9d3d8",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "hazard.pit",
+      "file": "sprites/icons/hazards/pit.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "dark pit, tiny hazard icon, pixel art",
+      "placeholder": {
+        "label": "PIT",
+        "color": "#3a4650",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "hazard.bramble",
+      "file": "sprites/icons/hazards/bramble.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "thorny bramble, tiny hazard icon, pixel art",
+      "placeholder": {
+        "label": "BRM",
+        "color": "#4d7a35",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "status.poison",
+      "file": "sprites/icons/status/poison.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "green poison droplet, status icon, pixel art",
+      "placeholder": {
+        "label": "PSN",
+        "color": "#9bc53d",
+        "shape": "circle"
+      }
     }
   ]
 }

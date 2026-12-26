@@ -1,4 +1,5 @@
-import { getItem, tuning } from '../sim/content';
+import { getEnemy, getItem, tuning } from '../sim/content';
+import { spikes } from '../sim/terrain';
 import type { Fight } from '../sim/fight';
 import { spells as allSpells } from '../sim/content';
 import type { FightEvent, Unit, Vec } from '../sim/types';
@@ -8,6 +9,8 @@ export const TILE = 48;
 const WIDTH = tuning.arena.width * TILE, HEIGHT = tuning.arena.height * TILE;
 const PROJECTILE_MS = 160, VFX_MS = 420, TEXT_MS = 800, LUNGE_MS = 180, CORPSE_MS = 250;
 const spellById = new Map(allSpells.map((s) => [s.id, s]));
+
+const FEATURES: Record<string, string> = { '#': 'tile.pillar', '^': 'tile.spikes', O: 'tile.pit', '~': 'tile.bramble' };
 
 interface Effect { start: number; length: number; draw: (progress: number) => void }
 
@@ -67,7 +70,11 @@ export class ArenaView {
     const { ctx, art } = this;
     for (let y = 0; y < tuning.arena.height; y++) for (let x = 0; x < tuning.arena.width; x++) {
       art.draw(ctx, 'tile.forest-floor', x * TILE, y * TILE, (x * 7 + y * 5 + x * y) % 4);
+      const feature = FEATURES[fight.terrain.at({ x, y })];
+      if (feature) art.draw(ctx, feature, x * TILE, y * TILE, feature === 'tile.spikes' ? ['down', 'warning', 'up'].indexOf(spikes(time).state) : 0);
     }
+    for (const p of fight.poisonTiles) art.draw(ctx, 'tile.poison', p.at.x * TILE, p.at.y * TILE);
+    this.drawWarnings(fight, time);
     const visible = fight.units.filter((u) => u.alive || time - (this.died.get(u.id) ?? 0) < CORPSE_MS);
     for (const unit of visible) this.at.set(unit.id, this.position(unit, time));
     visible.sort((a, b) => this.at.get(a.id)!.y - this.at.get(b.id)!.y || a.id - b.id);
@@ -75,6 +82,16 @@ export class ArenaView {
     for (const unit of visible) if (unit.alive) this.drawBars(unit, fight, time);
     this.effects = this.effects.filter((e) => time < e.start + e.length);
     for (const e of this.effects) if (time >= e.start) e.draw((time - e.start) / e.length);
+  }
+
+  /** Marks the tiles a heavy attack is about to hit. */
+  private drawWarnings(fight: Fight, time: number) {
+    const { ctx } = this;
+    for (const unit of fight.units) {
+      if (!unit.alive || !unit.windup) continue;
+      ctx.fillStyle = `rgba(255, 70, 60, ${0.3 + 0.2 * Math.abs(Math.sin(time / 90))})`;
+      for (const t of unit.windup.tiles) ctx.fillRect(t.x * TILE + 2, t.y * TILE + 2, TILE - 4, TILE - 4);
+    }
   }
 
   private position(unit: Unit, time: number): Vec {
@@ -98,6 +115,13 @@ export class ArenaView {
     const attacking = since < 320;
     const walking = time < unit.stepEnd;
     const frame = attacking ? Math.floor(since / 80) : walking ? Math.floor(time / 100) : 0;
+    if (unit.elite || unit.boss) {
+      ctx.strokeStyle = unit.boss ? '#ff3b5c' : '#ff9b3d';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(x + TILE / 2, y + TILE - 9, 20, 8, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     ctx.save();
     if (!unit.alive) ctx.globalAlpha = Math.max(0, 1 - (time - this.died.get(unit.id)!) / CORPSE_MS);
     else if (time - (this.lastHit.get(unit.id) ?? -Infinity) < 90) ctx.globalAlpha = 0.45;
@@ -127,6 +151,7 @@ export class ArenaView {
     const icons: string[] = [];
     if (unit.shield > 0) icons.push('status.shield');
     if (unit.stunnedUntil > Math.max(time, fight.now)) icons.push('status.stun');
+    if (unit.poison) icons.push('status.poison');
     icons.forEach((id, i) => this.art.draw(ctx, id, this.snap(x + TILE / 2 - icons.length * 8 + i * 16), Math.max(0, y - 16)));
   }
 
@@ -142,6 +167,7 @@ export class ArenaView {
       case 'attack':
         this.lastAttack.set(e.unit, e.t);
         if (e.unit === wizard.id) this.projectile(fight, e.t, e.target);
+        else if (fight.units[e.unit].kind === 'enemy') this.projectile(fight, e.t, e.target, e.unit);
         break;
       case 'cast': {
         this.lastAttack.set(wizard.id, e.t);
@@ -163,16 +189,22 @@ export class ArenaView {
         }
         break;
       case 'death': this.died.set(e.unit, e.t); break;
+      case 'pit': this.text(e.t, () => ({ x: e.at.x * TILE, y: e.at.y * TILE }), 'Pit!', '#ffd23e', 0); break;
+      case 'charge':
+        this.lastAttack.set(e.unit, e.t);
+        this.text(e.t, () => this.at.get(e.unit), e.stunned ? 'Stunned!' : 'Charge!', '#ffd23e', -14);
+        break;
       case 'potion': this.text(e.t, () => this.at.get(wizard.id), `Potion +${Math.round(e.healed)}`, '#7ddc6a', -28); break;
       default: break;
     }
   }
 
-  private projectile(fight: Fight, start: number, target: number) {
-    const id = getItem(fight.loadout.weapon.id).projectile;
+  private projectile(fight: Fight, start: number, target: number, source = fight.wizard.id) {
+    const unit = fight.units[source];
+    const id = unit.kind === 'enemy' ? getEnemy(unit.defId).behaviour.projectile : getItem(fight.loadout.weapon.id).projectile;
     if (!id) return;
     this.effects.push({ start, length: PROJECTILE_MS, draw: (p) => {
-      const a = this.at.get(fight.wizard.id), b = this.at.get(target);
+      const a = this.at.get(source), b = this.at.get(target);
       if (a && b) this.art.draw(this.ctx, id, this.snap(a.x + (b.x - a.x) * p + 16), this.snap(a.y + (b.y - a.y) * p + 14));
     } });
   }

@@ -16,7 +16,7 @@ h1 { font-size: 22px; line-height: 1.2; }
 h2 { font-size: 16px; }
 .quiet { color: var(--quiet); font-size: 13px; }
 .mana { color: #86b8ff; font-size: 13px; }
-img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; display: block; }
+img { image-rendering: pixelated; flex: none; display: block; }
 
 button, input { font: inherit; color: inherit; }
 button {
@@ -69,3 +69,28 @@ canvas { display: block; image-rendering: pixelated; }
 .banner b { font-size: 19px; }
 .controls { display: grid; gap: 6px; }
 .controls button { padding: 0 4px; }
+.overlay { position: absolute; inset: 0; }
+.banner .primary { margin-top: 8px; }
+.run { height: 100%; }
+.between { height: 100%; padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.vitals { display: flex; gap: 10px; align-items: center; }
+.charge { display: flex; align-items: center; gap: 3px; font-weight: 700; }
+.charge.empty { opacity: 0.4; }
+.last { padding: 8px 10px; border-radius: 8px; background: #21392a; }
+.last.bad { background: #452423; }
+.doors { display: grid; gap: 8px; }
+.doors .card { min-height: 60px; }
+.words { flex: 1; }
+.hazards { display: flex; gap: 4px; }
+.map { display: grid; gap: 4px; margin-top: 6px; }
+.map > div { display: flex; gap: 8px; justify-content: center; padding: 4px; border-radius: 6px; background: #070b0c; }
+.risk { border: 1px solid #a94a45; border-radius: 8px; padding: 8px 12px; }
+.decide { display: flex; gap: 8px; margin-top: auto; }
+.decide button { flex: 1; min-height: 60px; }
+.decide b, .decide small { display: block; }
+.decide small { font-weight: 500; font-size: 12px; }
+.log { list-style: none; padding: 0; display: grid; gap: 4px; }
+.log li { display: flex; gap: 10px; align-items: center; }
+.log b { width: 118px; font-size: 13px; }
+.log .bar { flex: 1; }
+.between > .primary { margin-top: auto; flex: none; }

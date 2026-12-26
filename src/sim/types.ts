@@ -37,7 +37,24 @@ export interface SpellDef {
 export interface EnemyDef {
   id: string; name: string; map: string; hp: number; damage: number;
   attackSeconds: number; stepSeconds: number; range: number; armour: number; cost: number; art: string;
+  behaviour: EnemyBehaviour;
 }
+export interface EnemyBehaviour {
+  targeting: 'nearest' | 'wizard';
+  /** Backs away when an opponent is adjacent. */
+  stepsBack?: boolean;
+  projectile?: string;
+  /** Hits poison the target's tile. */
+  poisonTile?: { damagePerSecond: number; seconds: number };
+  /** Tiles it may leap to make its first attack. */
+  lunge?: number;
+  boss?: boolean;
+  /** Every Nth attack is a charge down a line. */
+  charge?: { every: number; power: number; windupSeconds: number; pillarStunSeconds: number };
+  callsAtHalf?: { enemy: string; count: number };
+}
+export type RoomKind = 'combat' | 'elite' | 'mimic' | 'boss';
+export interface BoonDef { id: string; name: string; text: string; damage: number; maxHpShare: number; stats: Partial<Stats> }
 export interface SummonDef {
   id: string; name: string; hp: number; powerShare: number;
   attackSeconds: number; stepSeconds: number; range: number; armour: number; art: string;
@@ -54,10 +71,14 @@ export interface StyleBehaviour {
   /** Share of Max Mana that damage spells must leave for control spells. */
   manaReserve: number;
   retreatWithin: number;
+  usesCover: boolean;
 }
 export interface StyleDef { name: string; description: string; behaviour: StyleBehaviour | null }
 export interface FormationDef { id: string; enemies: [string, number, number][] }
-export interface LayoutDef { id: string; wizard: [number, number]; tiles: string[]; formations: FormationDef[] }
+export interface LayoutDef {
+  id: string; kind: 'room' | 'boss'; maps: string[]; weight: number;
+  wizard: [number, number]; tiles: string[]; formations: FormationDef[];
+}
 
 export interface Unit {
   id: number; kind: 'wizard' | 'summon' | 'enemy'; defId: string; name: string; art: string;
@@ -71,18 +92,29 @@ export interface Unit {
   nextAttack: number; nextStep: number;
   stunnedUntil: number; stunImmuneUntil: number;
   alive: boolean;
+  elite: boolean; boss: boolean; behaviour: EnemyBehaviour | null;
+  attacksMade: number;
+  poison: { damagePerSecond: number; until: number; nextPulse: number } | null;
+  /** A heavy attack being wound up. Stuns cancel it. */
+  windup: { tiles: Vec[]; dir: Vec; at: number } | null;
+  calledHelp: boolean;
+  /** Last spike cycle that hurt this unit. */
+  spikedIn: number;
 }
 
 export type FightEvent = { t: number } & (
   | { type: 'step'; unit: number; to: Vec }
   | { type: 'attack'; unit: number; target: number }
   | { type: 'cast'; spell: string; targets: number[]; at: Vec }
-  | { type: 'hit'; source: number; target: number; by: string; hpLost: number; absorbed: number; crit: boolean }
+  | { type: 'hit'; source: number | null; target: number; by: string; hpLost: number; absorbed: number; crit: boolean }
   | { type: 'shield'; unit: number; amount: number }
   | { type: 'push'; unit: number; from: Vec; to: Vec; collided: boolean }
   | { type: 'stun'; unit: number; until: number }
   | { type: 'summon'; unit: number; at: Vec }
   | { type: 'death'; unit: number; by: string }
+  | { type: 'windup'; unit: number; tiles: Vec[]; until: number }
+  | { type: 'charge'; unit: number; tiles: Vec[]; stunned: boolean }
+  | { type: 'pit'; unit: number; at: Vec }
   | { type: 'potion'; potion: string; healed: number }
   | { type: 'end'; won: boolean }
 );

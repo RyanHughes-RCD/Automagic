@@ -1,9 +1,11 @@
 import { getItem, getPotion, getSpell, kits, styles, tuning } from './content';
-import type { ItemDef, PotionDef, SpellDef, StatId, Stats, StyleId } from './types';
+import type { BoonDef, ItemDef, PotionDef, SpellDef, StatId, Stats, StyleId } from './types';
 
 export interface Kit { weapon: string; armour: string; ring: string; potions: string[] }
 export interface Loadout {
   weapon: ItemDef; armour: ItemDef; ring: ItemDef;
+  /** Added to every hit the wizard and summons deal: 0.2 is +20%. */
+  damageBonus: number;
   spells: SpellDef[]; potions: PotionDef[]; stats: Stats;
   style: StyleId; stylePoints: Record<StyleId, number>;
 }
@@ -24,7 +26,7 @@ export function scoreStyle(weapon: ItemDef, armour: ItemDef, ring: ItemDef) {
   return { style, points };
 }
 
-export function buildLoadout(kit: Kit): Loadout {
+export function buildLoadout(kit: Kit, boons: BoonDef[] = []): Loadout {
   const [weapon, armour, ring] = [kit.weapon, kit.armour, kit.ring].map(getItem);
   const stats: Stats = { ...tuning.wizard.stats };
   for (const item of [weapon, armour, ring]) {
@@ -35,6 +37,10 @@ export function buildLoadout(kit: Kit): Loadout {
       stats[stat as StatId] += Math.round(value * multiplier + 1e-9);
     }
   }
+  for (const boon of boons) {
+    for (const [stat, value] of Object.entries(boon.stats)) stats[stat as StatId] += value;
+  }
+  stats.maxHp = Math.max(1, Math.round(stats.maxHp * boons.reduce((m, b) => m * (1 + b.maxHpShare), 1)));
   stats.haste = Math.min(stats.haste, tuning.wizard.hasteCap);
   stats.critChance = Math.min(stats.critChance, tuning.wizard.critCap);
   const { style, points } = scoreStyle(weapon, armour, ring);
@@ -42,6 +48,7 @@ export function buildLoadout(kit: Kit): Loadout {
     throw new Error(`The ${styles[style].name} style has no behaviour yet (due with Runeplate, milestone 3)`);
   }
   return {
+    damageBonus: boons.reduce((sum, b) => sum + b.damage, 0),
     weapon, armour, ring, stats, style, stylePoints: points,
     spells: (weapon.spells ?? []).map(getSpell), potions: kit.potions.map(getPotion),
   };

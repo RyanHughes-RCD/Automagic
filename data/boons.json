@@ -1,0 +1,42 @@
+[
+  {
+    "id": "blood-offering",
+    "name": "Blood Offering",
+    "text": "+20% damage, -15% Max HP",
+    "damage": 0.2,
+    "maxHpShare": -0.15,
+    "stats": {}
+  },
+  {
+    "id": "stone-oath",
+    "name": "Stone Oath",
+    "text": "+25 Armour, -15% Haste",
+    "damage": 0,
+    "maxHpShare": 0,
+    "stats": {
+      "armour": 25,
+      "haste": -15
+    }
+  },
+  {
+    "id": "quicksilver-pact",
+    "name": "Quicksilver Pact",
+    "text": "+20% Haste, -20 Max Mana",
+    "damage": 0,
+    "maxHpShare": 0,
+    "stats": {
+      "haste": 20,
+      "maxMana": -20
+    }
+  },
+  {
+    "id": "hunters-vow",
+    "name": "Hunter’s Vow",
+    "text": "+15% Crit Chance, -10% Max HP",
+    "damage": 0,
+    "maxHpShare": -0.1,
+    "stats": {
+      "critChance": 15
+    }
+  }
+]
