@@ -6,30 +6,74 @@ export type StatId =
   | 'haste' | 'critChance' | 'healing' | 'summonPower';
 export type Stats = Record<StatId, number>;
 
+/** One rule-changing effect. `type` is matched in the simulation, and the numbers come from data. */
+export interface Perk {
+  type: string; value: number;
+  every?: number; max?: number; seconds?: number; above?: number; below?: number; min?: number; chance?: number; penalty?: number; stat?: StatId;
+}
+export type Slot = 'weapon' | 'armour' | 'ring';
 export interface ItemDef {
-  id: string; name: string; slot: 'weapon' | 'armour' | 'ring'; from: Rarity;
-  style: StyleId | null; tags: string[]; stats: Partial<Stats>; icon: string;
+  id: string; name: string; slot: Slot; from: Rarity;
+  style: StyleId | null; tags: string[]; stats: Partial<Stats>; perks: Perk[]; perkText: string; icon: string;
+  /** Free gear. It never drops and can't be scrapped. */
+  starter?: boolean;
   /** Weapons only. */
   range?: number; spells?: string[]; projectile?: string | null;
 }
+export interface EffectDef { id: string; slot: Slot; name: string; text: string; perks: Perk[] }
+export interface SetDef { name: string; two: { text: string; perks: Perk[] }; three: { text: string; perks: Perk[] } }
+/** One owned item. Everything else about it comes from its definition. */
+export interface Gear {
+  uid: number; item: string; rarity: Rarity;
+  bonuses: { stat: StatId; value: number }[]; effects: string[]; locked?: boolean;
+}
+export type Material = 'timber' | 'ore' | 'crystal' | 'herbs';
+export interface MapDef {
+  id: string; name: string; text: string; favours: string; punishes: string; materials: [Material, Material];
+  threat: Record<'easy' | 'medium' | 'hard', number>; floor: string;
+}
+/** A twist that lasts from one iteration to the end of the run. */
+export interface ModifierDef { id: string; name: string; text: string; perks: { type: string; value: number }[] }
+export interface PotionStack { uid: number; potion: string; charges: number }
+export interface Kit { weapon: Gear; armour: Gear; ring: Gear; potions: PotionStack[] }
 
-export type SpellRole = 'damage' | 'control' | 'summon';
+export type SpellRole = 'damage' | 'control' | 'summon' | 'shield';
 export type SpellCondition =
   | { type: 'adjacent-enemies'; min: number }
   | { type: 'own-shield'; min: number }
+  | { type: 'no-shield' }
+  | { type: 'own-hp-below' | 'own-hp-above'; share: number }
   | { type: 'summons-below'; summon: string; count: number }
-  | { type: 'summon-beside-enemies'; summon: string; min: number };
+  | { type: 'summons-at-least'; summon: string; count: number }
+  | { type: 'summon-beside-enemies'; summon: string; min: number }
+  | { type: 'enemies-within'; radius: number; min: number }
+  | { type: 'enemies-alive' | 'enemies-poisoned'; min: number }
+  | { type: 'can-unearth' }
+  | { type: 'can-devour'; share: number }
+  // These pick out which enemies may be targeted.
+  | { type: 'target-burn'; min: number }
+  | { type: 'target-hp-below'; share: number }
+  | { type: 'target-not-rooted' | 'target-not-poisoned' };
+/** Who an effect reaches. `area` is 3x3 around the target. */
+export type Reach = 'target' | 'adjacent' | 'chain' | 'within' | 'all' | 'line' | 'area';
 export type SpellEffect =
-  | { type: 'damage'; to: 'target'; power: number }
-  | { type: 'damage'; to: 'adjacent'; power: number; spendShield?: boolean }
-  | { type: 'damage'; to: 'chain'; power: number; jumps: number; jumpRange: number }
+  | { type: 'damage'; to: Reach; power: number; powerAboveHalfMana?: number; healShare?: number; spendShield?: boolean; jumps?: number; jumpRange?: number; radius?: number; tiles?: number }
   | { type: 'shield'; amount: number }
-  | { type: 'push'; to: 'target'; tiles: number }
-  | { type: 'stun'; to: 'adjacent'; seconds: number }
-  | { type: 'summon'; summon: string }
+  | { type: 'push'; to: Reach; tiles: number }
+  | { type: 'stun' | 'freeze' | 'root'; to: Reach; seconds: number; radius?: number }
+  | { type: 'burn'; to: Reach; stacks: number }
+  | { type: 'slow'; to: Reach; percent: number }
+  | { type: 'combust'; to: 'target' }
+  | { type: 'cloud'; power: number; seconds: number }
+  | { type: 'contagion' }
+  | { type: 'summon'; summon: string; count?: number; seconds?: number }
+  | { type: 'summon-frenzy'; summon: string; seconds: number }
+  | { type: 'unearth'; hpShare: number }
+  | { type: 'stoneform'; seconds: number }
+  | { type: 'devour'; share: number; heal: number }
   | { type: 'detonate'; summon: string; minEnemies: number; power: number };
 export interface SpellDef {
-  id: string; name: string; mana: number; role: SpellRole;
+  id: string; name: string; mana: number; hp?: number; role: SpellRole;
   target: 'enemy-in-range' | 'adjacent-enemy' | 'none';
   when: SpellCondition | null; effects: SpellEffect[]; text: string; icon: string; vfx: string;
 }
@@ -38,6 +82,7 @@ export interface EnemyDef {
   id: string; name: string; map: string; hp: number; damage: number;
   attackSeconds: number; stepSeconds: number; range: number; armour: number; cost: number; art: string;
   behaviour: EnemyBehaviour;
+  size?: number;
 }
 export interface EnemyBehaviour {
   targeting: 'nearest' | 'wizard';
@@ -51,6 +96,13 @@ export interface EnemyBehaviour {
   boss?: boolean;
   /** Every Nth attack is a charge down a line. */
   charge?: { every: number; power: number; windupSeconds: number; pillarStunSeconds: number };
+  /** Seconds spent underground before it surfaces beside the wizard. */
+  burrows?: number;
+  /** Every Nth action shields an ally instead. */
+  shieldsAlly?: { every: number; amount: number };
+  /** Every Nth attack slams every tile within `radius`. */
+  slam?: { every: number; power: number; windupSeconds: number; radius: number };
+  armourFallsWithHp?: boolean;
   callsAtHalf?: { enemy: string; count: number };
 }
 export type RoomKind = 'combat' | 'elite' | 'mimic' | 'boss';
@@ -59,13 +111,14 @@ export interface SummonDef {
   id: string; name: string; hp: number; powerShare: number;
   attackSeconds: number; stepSeconds: number; range: number; armour: number; art: string;
 }
+export type PotionTrigger = { type: 'hp-at-or-below'; share: number } | { type: 'no-spell-affordable' } | { type: 'tough-room-starts' };
+export type PotionEffect =
+  | { type: 'heal' | 'mana' | 'armour'; amount: number } | { type: 'heal-full' | 'mana-full' } | { type: 'block'; seconds: number };
 export interface PotionDef {
-  id: string; name: string; rarity: Rarity;
-  trigger: { type: 'hp-at-or-below'; share: number };
-  heal: number; charges: number; icon: string;
+  id: string; name: string; rarity: Rarity; trigger: PotionTrigger; effects: PotionEffect[]; charges: number; text: string; icon: string;
 }
 export interface StyleBehaviour {
-  movement: 'close' | 'kite' | 'behind-summons';
+  movement: 'close' | 'kite' | 'behind-summons' | 'hold';
   targeting: 'weakest' | 'nearest';
   priority: SpellRole[];
   /** Share of Max Mana that damage spells must leave for control spells. */
@@ -94,7 +147,18 @@ export interface Unit {
   alive: boolean;
   elite: boolean; boss: boolean; behaviour: EnemyBehaviour | null;
   attacksMade: number;
-  poison: { damagePerSecond: number; until: number; nextPulse: number } | null;
+  poison: { damagePerSecond: number; until: number; nextPulse: number; mine: boolean; /** Contagion can double one poison twice. */ doublings: number } | null;
+  burn: { stacks: number; until: number; nextPulse: number } | null;
+  slow: { percent: number; until: number } | null;
+  frozenUntil: number; rootedUntil: number;
+  /** Hits taken while slowed. */
+  slowedHits: number;
+  /** Timed summons vanish at this time. */
+  expires: number | null;
+  /** Side length in tiles. `pos` is the top left one. */
+  size: number;
+  /** What a raised enemy used to be. */
+  raisedFrom: string | null;
   /** A heavy attack being wound up. Stuns cancel it. */
   windup: { tiles: Vec[]; dir: Vec; at: number } | null;
   calledHelp: boolean;
@@ -116,6 +180,9 @@ export type FightEvent = { t: number } & (
   | { type: 'charge'; unit: number; tiles: Vec[]; stunned: boolean }
   | { type: 'pit'; unit: number; at: Vec }
   | { type: 'potion'; potion: string; healed: number }
+  | { type: 'heal'; unit: number; amount: number; by: string }
+  | { type: 'status'; unit: number; status: 'burn' | 'slow' | 'freeze' | 'root' | 'poison' }
+  | { type: 'proc'; unit: number; text: string }
   | { type: 'end'; won: boolean }
 );
 /** Omit that keeps each member of the union separate. */

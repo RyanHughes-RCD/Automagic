@@ -1,0 +1,172 @@
+{
+  "rarityOdds": {
+    "combat": [
+      60,
+      30,
+      8.5,
+      1.4,
+      0.1,
+      0
+    ],
+    "treasure": [
+      45,
+      37,
+      15,
+      2.7,
+      0.28,
+      0.02
+    ],
+    "elite": [
+      0,
+      72,
+      23,
+      4.4,
+      0.55,
+      0.05
+    ],
+    "mimic": [
+      0,
+      60,
+      32,
+      7,
+      0.9,
+      0.1
+    ],
+    "boss": [
+      0,
+      40,
+      45,
+      13,
+      1.8,
+      0.2
+    ]
+  },
+  "gearChance": {
+    "combat": 0.08,
+    "treasure": 0.35,
+    "elite": 1,
+    "mimic": 1,
+    "boss": 1
+  },
+  "potionChance": {
+    "combat": 0.04,
+    "treasure": 0.25,
+    "elite": 0,
+    "mimic": 0,
+    "boss": 0.25
+  },
+  "bumpPerStretch": 0.02,
+  "bumpFromContract": 0.2,
+  "bumpCap": 0.4,
+  "contracts": {
+    "bonus": [
+      0,
+      0.25,
+      0.6,
+      1.1
+    ],
+    "perIterationBeyond": 0.6,
+    "perBossPastContract": 0.2
+  },
+  "craft": {
+    "common": {
+      "material": 10,
+      "dust": 10,
+      "cores": 0,
+      "minutes": 5,
+      "odds": [
+        75,
+        19,
+        4.8,
+        1,
+        0.17,
+        0.03
+      ]
+    },
+    "uncommon": {
+      "material": 20,
+      "dust": 25,
+      "cores": 0,
+      "minutes": 20,
+      "odds": [
+        15,
+        70,
+        12,
+        2.4,
+        0.5,
+        0.1
+      ]
+    },
+    "rare": {
+      "material": 40,
+      "dust": 60,
+      "cores": 0,
+      "minutes": 60,
+      "odds": [
+        8,
+        17,
+        65,
+        8,
+        1.6,
+        0.4
+      ]
+    },
+    "legendary": {
+      "material": 80,
+      "dust": 200,
+      "cores": 2,
+      "minutes": 180,
+      "odds": [
+        5,
+        10,
+        17,
+        60,
+        7,
+        1
+      ]
+    },
+    "exotic": {
+      "material": 115,
+      "dust": 450,
+      "cores": 4,
+      "minutes": 360,
+      "odds": [
+        4,
+        8,
+        13,
+        17,
+        55,
+        3
+      ]
+    },
+    "celestial": {
+      "material": 150,
+      "dust": 1000,
+      "cores": 8,
+      "minutes": 720,
+      "odds": [
+        3,
+        6,
+        10,
+        13,
+        18,
+        50
+      ]
+    }
+  },
+  "scrapShare": 0.25,
+  "slotMaterial": {
+    "weapon": "timber",
+    "armour": "ore",
+    "ring": "crystal",
+    "potion": "herbs"
+  },
+  "itemRating": {
+    "common": 3,
+    "uncommon": 5,
+    "rare": 8,
+    "legendary": 11,
+    "exotic": 14,
+    "celestial": 18
+  }
+}

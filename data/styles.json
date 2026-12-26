@@ -7,6 +7,7 @@
       "targeting": "weakest",
       "priority": [
         "damage",
+        "shield",
         "summon",
         "control"
       ],
@@ -23,6 +24,7 @@
       "targeting": "nearest",
       "priority": [
         "control",
+        "shield",
         "damage",
         "summon"
       ],
@@ -39,6 +41,7 @@
       "targeting": "nearest",
       "priority": [
         "summon",
+        "shield",
         "control",
         "damage"
       ],
@@ -50,6 +53,18 @@
   "guardian": {
     "name": "Guardian",
     "description": "Holds its ground and raises shields before attacking.",
-    "behaviour": null
+    "behaviour": {
+      "movement": "hold",
+      "targeting": "nearest",
+      "priority": [
+        "shield",
+        "control",
+        "damage",
+        "summon"
+      ],
+      "manaReserve": 0,
+      "retreatWithin": 0,
+      "usesCover": false
+    }
   }
 }

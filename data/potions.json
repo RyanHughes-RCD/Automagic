@@ -1,3 +1,9 @@
 [
-  { "id": "minor-health-potion", "name": "Minor Health Potion", "rarity": "common", "trigger": { "type": "hp-at-or-below", "share": 0.3 }, "heal": 30, "charges": 1, "icon": "potion.minor-health" }
+  {"id": "minor-health", "name": "Minor Health Potion", "rarity": "common", "trigger": {"type": "hp-at-or-below", "share": 0.3}, "effects": [{"type": "heal", "amount": 30}], "charges": 1, "text": "At 30% HP: heals 30 HP", "icon": "potion.minor-health"},
+  {"id": "mana-phial", "name": "Mana Phial", "rarity": "uncommon", "trigger": {"type": "no-spell-affordable"}, "effects": [{"type": "mana", "amount": 50}], "charges": 2, "text": "When no spell is affordable: restores 50 mana", "icon": "potion.mana-phial"},
+  {"id": "stoneskin-tonic", "name": "Stoneskin Tonic", "rarity": "uncommon", "trigger": {"type": "tough-room-starts"}, "effects": [{"type": "armour", "amount": 50}], "charges": 1, "text": "When an elite or boss fight starts: +50 Armour for that fight", "icon": "potion.stoneskin-tonic"},
+  {"id": "triple-flask", "name": "Triple Flask", "rarity": "rare", "trigger": {"type": "hp-at-or-below", "share": 0.3}, "effects": [{"type": "heal", "amount": 40}], "charges": 3, "text": "At 30% HP: heals 40 HP", "icon": "potion.triple-flask"},
+  {"id": "full-restore", "name": "Full Restore", "rarity": "legendary", "trigger": {"type": "hp-at-or-below", "share": 0.5}, "effects": [{"type": "heal-full"}], "charges": 1, "text": "At 50% HP: heals to full", "icon": "potion.full-restore"},
+  {"id": "last-gasp-vial", "name": "Last Gasp Vial", "rarity": "exotic", "trigger": {"type": "hp-at-or-below", "share": 0.15}, "effects": [{"type": "heal", "amount": 60}, {"type": "block", "seconds": 2}], "charges": 1, "text": "At 15% HP: heals 60 HP and blocks all damage for 2 s", "icon": "potion.last-gasp-vial"},
+  {"id": "celestial-draught", "name": "Celestial Draught", "rarity": "celestial", "trigger": {"type": "hp-at-or-below", "share": 0.4}, "effects": [{"type": "heal-full"}, {"type": "mana-full"}], "charges": 2, "text": "At 40% HP: heals to full and refills all mana", "icon": "potion.celestial-draught"}
 ]

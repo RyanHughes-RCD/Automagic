@@ -110,6 +110,28 @@
       "range": 1,
       "armour": 0,
       "art": "summon.skeleton"
+    },
+    {
+      "id": "bee",
+      "name": "Bee",
+      "hp": 8,
+      "powerShare": 0.25,
+      "attackSeconds": 1.5,
+      "stepSeconds": 0.2,
+      "range": 1,
+      "armour": 0,
+      "art": "summon.bee"
+    },
+    {
+      "id": "voidling",
+      "name": "Voidling",
+      "hp": 80,
+      "powerShare": 1.2,
+      "attackSeconds": 2.0,
+      "stepSeconds": 0.35,
+      "range": 1,
+      "armour": 0,
+      "art": "summon.voidling"
     }
   ]
 }

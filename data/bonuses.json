@@ -1,0 +1,52 @@
+{
+  "count": {
+    "common": 0,
+    "uncommon": 1,
+    "rare": 2,
+    "legendary": 3,
+    "exotic": 3,
+    "celestial": 4
+  },
+  "effects": {
+    "exotic": 1,
+    "celestial": 2
+  },
+  "rolls": {
+    "maxHp": [
+      8,
+      15
+    ],
+    "maxMana": [
+      10,
+      20
+    ],
+    "manaRecovery": [
+      3,
+      6
+    ],
+    "power": [
+      1,
+      2
+    ],
+    "armour": [
+      5,
+      12
+    ],
+    "haste": [
+      3,
+      6
+    ],
+    "critChance": [
+      2,
+      5
+    ],
+    "healing": [
+      5,
+      12
+    ],
+    "summonPower": [
+      6,
+      12
+    ]
+  }
+}

@@ -10,13 +10,13 @@ import { RunScreen } from './run-screen';
 
 const MAX_SEED = 999_999;
 
-/** Setup screen for playtests. Milestone 3's menus sit in front of it. */
+/** Test fights and seeded runs with a chosen weapon. Never touches the save. */
 export class DebugApp {
   private weapon = kits.weapons[0];
   private seed = 1;
   private lowHp = false;
 
-  constructor(private readonly root: HTMLElement, private readonly art: Art) { this.showSetup(); }
+  constructor(private readonly root: HTMLElement, private readonly art: Art, private readonly leave: () => void) { this.showSetup(); }
 
   private showSetup() {
     const redraw = () => this.showSetup();
@@ -27,7 +27,7 @@ export class DebugApp {
     const points = (Object.entries(loadout.stylePoints) as [StyleId, number][]).filter(([, n]) => n > 0).map(([id, n]) => `${styles[id].name} ${n}`).join(', ');
 
     this.root.replaceChildren(h('section', { class: 'setup' },
-      h('header', null, h('h1', null, 'Automagic'), h('p', { class: 'quiet' }, 'Playtest build · Easy Forest')),
+      h('header', { class: 'with-back' }, h('button', { label: 'Back', onclick: this.leave }, '‹'), h('h1', null, 'Playtest tools')),
       h('div', { class: 'weapons' }, ...kits.weapons.map((id) => {
         const item = getItem(id);
         return h('button', { class: `card rarity-${item.from}`, pressed: id === this.weapon, onclick: () => { this.weapon = id; redraw(); } },

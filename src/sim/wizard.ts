@@ -1,8 +1,9 @@
 import { styles } from './content';
 import type { Fight } from './fight';
-import { add, DIRECTIONS, directionTo, distance } from './grid';
+import { add, DIRECTIONS, directionTo } from './grid';
+import { checkManaPotions } from './potions';
 import { spikes } from './terrain';
-import { adjacentEnemies, castSpell, conditionMet } from './spells';
+import { adjacentEnemies, castSpell, conditionMet, hpCost, targetAllowed } from './spells';
 import type { SpellDef, StyleBehaviour, Unit, Vec } from './types';
 
 /** One tick of the wizard: act if the attack timer is ready, then move if there is time. */
@@ -10,7 +11,10 @@ export function actWizard(fight: Fight) {
   const { wizard } = fight;
   if (!fight.canStep(wizard)) return;
   const style = styles[fight.loadout.style].behaviour!;
-  if (fight.canAttack(wizard)) attack(fight, style);
+  if (fight.canAttack(wizard)) {
+    checkManaPotions(fight);
+    attack(fight, style);
+  }
   if (!fight.outcome) move(fight, style);
 }
 
@@ -21,7 +25,11 @@ function pickTarget(fight: Fight, style: StyleBehaviour, list: Unit[]): Unit | u
 }
 
 const enemiesInRange = (fight: Fight) =>
-  fight.enemies().filter((e) => fight.canHit(fight.wizard.pos, e.pos, fight.wizard.range));
+  fight.opponentsOf(fight.wizard).filter((e) => fight.canHit(fight.wizard.pos, e, fight.wizard.range));
+
+/** Enemies a spell could be aimed at right now. */
+const targetsFor = (fight: Fight, spell: SpellDef) =>
+  (spell.target === 'adjacent-enemy' ? adjacentEnemies(fight, fight.wizard.pos) : enemiesInRange(fight)).filter((e) => targetAllowed(fight, spell, e));
 
 /** Style decides which kind of spell goes first. Within a kind, situational spells beat ones that are always ready. */
 export function spellOrder(spells: SpellDef[], style: StyleBehaviour): SpellDef[] {
@@ -31,16 +39,15 @@ export function spellOrder(spells: SpellDef[], style: StyleBehaviour): SpellDef[
 
 /** Whether mana and the cast rule allow a spell right now. The screen uses this too. */
 export function spellReady(fight: Fight, spell: SpellDef): boolean {
-  if (spell.mana > fight.mana) return false;
+  const cost = fight.spellCost(spell);
+  if (cost > fight.mana || hpCost(fight, spell) >= fight.wizard.hp) return false;
   const style = styles[fight.loadout.style].behaviour!;
   const savesMana = spell.role === 'damage' && fight.loadout.spells.some((s) => s.role === 'control');
   const reserve = savesMana ? style.manaReserve * fight.loadout.stats.maxMana : 0;
-  if (fight.mana - spell.mana < reserve) return false;
+  if (cost > 0 && fight.mana - cost < reserve) return false;
   if (!conditionMet(fight, spell.when)) return false;
-  if (spell.target === 'enemy-in-range') return enemiesInRange(fight).length > 0;
   if (spell.effects.every((e) => e.type === 'push')) return adjacentEnemies(fight, fight.wizard.pos).some((e) => !e.boss);
-  if (spell.target === 'adjacent-enemy') return adjacentEnemies(fight, fight.wizard.pos).length > 0;
-  return true;
+  return spell.target === 'none' || targetsFor(fight, spell).length > 0;
 }
 
 function attack(fight: Fight, style: StyleBehaviour) {
@@ -48,7 +55,7 @@ function attack(fight: Fight, style: StyleBehaviour) {
   const inRange = enemiesInRange(fight);
   const spell = spellOrder(fight.loadout.spells, style).find((s) => spellReady(fight, s));
   if (spell) {
-    const pool = spell.target === 'none' ? [] : spell.target === 'adjacent-enemy' ? adjacentEnemies(fight, wizard.pos) : inRange;
+    const pool = spell.target === 'none' ? [] : targetsFor(fight, spell);
     const pushes = spell.effects.some((e) => e.type === 'push');
     const target = pool.length ? (pushes ? pickPushTarget(fight, style, pool) : pickTarget(fight, style, pool)!) : null;
     if (target) wizard.facing = directionTo(wizard.pos, target.pos);
@@ -76,11 +83,12 @@ function move(fight: Fight, style: StyleBehaviour) {
     const off = DIRECTIONS.map((dir) => add(wizard.pos, dir)).find((v) => fight.isFree(v) && fight.terrain.at(v) !== '^');
     if (off) { fight.step(wizard, off); return; }
   }
-  const enemies = fight.enemies();
+  const enemies = fight.opponentsOf(wizard);
   const nearest = fight.nearest(wizard.pos, enemies);
   if (!nearest) return;
 
-  if (distance(wizard.pos, nearest.pos) <= style.retreatWithin) {
+  if (style.movement === 'hold' && holdGround(fight)) return;
+  if (fight.gap(wizard.pos, nearest) <= style.retreatWithin) {
     // Never let a retreat delay the next attack.
     if (wizard.nextAttack - fight.now >= wizard.stepMs) {
       const to = retreatTile(fight, enemies);
@@ -97,15 +105,27 @@ function move(fight: Fight, style: StyleBehaviour) {
   fight.stepToward(wizard, style.movement === 'close' ? pickTarget(fight, style, enemies)! : nearest, style.movement !== 'close');
 }
 
+/** Guardians look for a nearby tile that few enemies can reach at once, then wait there. Returns false to give up and advance. */
+function holdGround(fight: Fight): boolean {
+  const { wizard } = fight;
+  if (fight.outOfPatience(wizard)) return false;
+  const openSides = (v: Vec) => fight.terrain.neighbours(v).length;
+  const better = fight.terrain.neighbours(wizard.pos)
+    .filter((v) => fight.isFree(v) && fight.terrain.at(v) === '.' && openSides(v) < openSides(wizard.pos))
+    .sort((a, b) => openSides(a) - openSides(b))[0];
+  if (better && fight.opponentsOf(wizard).every((e) => fight.gap(better, e) > 2)) fight.step(wizard, better);
+  return true;
+}
+
 /** Between attacks, steps out of ranged enemies' sight if a pillar is close enough to get back in time. */
 function takeCover(fight: Fight, enemies: Unit[]) {
   const { wizard } = fight;
   if (wizard.nextAttack - fight.now < wizard.stepMs) return;
   const shooters = enemies.filter((e) => e.range > 1);
-  const exposed = (v: Vec) => shooters.some((e) => fight.canHit(e.pos, v, e.range));
+  const exposed = (v: Vec) => shooters.some((e) => e.range > 0 && fight.gap(v, e) <= e.range && fight.terrain.clearShot(e.pos, v));
   if (!exposed(wizard.pos)) return;
   const cover = DIRECTIONS.map((dir) => add(wizard.pos, dir))
-    .find((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && !exposed(v) && enemies.every((e) => distance(e.pos, v) > 1));
+    .find((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && !exposed(v) && enemies.every((e) => fight.gap(v, e) > 1));
   if (cover) fight.step(wizard, cover);
 }
 
@@ -114,16 +134,16 @@ function mayAdvance(fight: Fight, target: Unit): boolean {
   if (fight.outOfPatience(fight.wizard)) return true;
   const summons = fight.summonsAlive();
   if (summons.length) {
-    const own = distance(fight.wizard.pos, target.pos);
-    return summons.some((s) => distance(s.pos, target.pos) < own - 1);
+    const own = fight.gap(fight.wizard.pos, target);
+    return summons.some((s) => fight.gap(s.pos, target) < own - 1);
   }
-  return !fight.loadout.spells.some((s) => s.role === 'summon' && s.mana <= fight.mana);
+  return !fight.loadout.spells.some((s) => s.role === 'summon' && fight.spellCost(s) <= fight.mana);
 }
 
 /** The free neighbouring tile furthest from trouble, but only if it gets away from the closest enemy. */
 function retreatTile(fight: Fight, enemies: Unit[]): Vec | null {
-  const closest = (v: Vec) => Math.min(...enemies.map((e) => distance(v, e.pos)));
-  const total = (v: Vec) => enemies.reduce((sum, e) => sum + distance(v, e.pos), 0);
+  const closest = (v: Vec) => Math.min(...enemies.map((e) => fight.gap(v, e)));
+  const total = (v: Vec) => enemies.reduce((sum, e) => sum + fight.gap(v, e), 0);
   const here = closest(fight.wizard.pos);
   const options = DIRECTIONS.map((dir) => add(fight.wizard.pos, dir)).filter((v) => fight.isFree(v) && fight.terrain.at(v) !== '^' && closest(v) > here);
   if (!options.length) return null;

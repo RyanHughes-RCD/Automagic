@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { kits } from '../src/sim/content';
 import { runFight } from '../src/sim/fight';
 import { kitWith } from '../src/sim/loadout';
-import { checkPotions } from '../src/sim/potions';
+import { checkHealthPotions } from '../src/sim/potions';
 import { arena, at } from './helpers';
 
 function setup(hp: number) {
@@ -33,7 +33,7 @@ describe('Minor Health Potion', () => {
     const { fight, wizard, strike } = setup(36.75);
     strike(36.75);
     expect([wizard.hp, wizard.alive, fight.outcome, drinks(fight)]).toEqual([0, false, 'loss', 0]);
-    checkPotions(fight);
+    checkHealthPotions(fight);
     expect([wizard.hp, drinks(fight), fight.belt[0].charges]).toEqual([0, 0, 1]);
   });
   it('never fires on an overkill hit', () => {

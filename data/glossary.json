@@ -1,0 +1,23 @@
+{
+  "stats": {
+    "maxHp": { "name": "Max HP", "short": "Max HP", "unit": "", "text": "Damage carries through the whole run. Every run starts at full HP." },
+    "maxMana": { "name": "Max Mana", "short": "Max Mana", "unit": "", "text": "Pays for spells. Runs start full, and basic attacks that hit restore 6." },
+    "manaRecovery": { "name": "Mana Recovery", "short": "Recovery", "unit": "%", "text": "Share of Max Mana restored between rooms." },
+    "power": { "name": "Power", "short": "Power", "unit": "", "text": "Scales attacks, spells and summons." },
+    "armour": { "name": "Armour", "short": "Armour", "unit": "", "text": "Reduces damage taken. 100 Armour halves it." },
+    "haste": { "name": "Haste", "short": "Haste", "unit": "%", "text": "Speeds up attacks and spells. Capped at 75%." },
+    "critChance": { "name": "Crit Chance", "short": "Crit", "unit": "%", "text": "Critical hits deal 150% damage. Capped at 75%." },
+    "healing": { "name": "Healing", "short": "Healing", "unit": "%", "text": "Multiplies every heal, including potions." },
+    "summonPower": { "name": "Summon Power", "short": "Summons", "unit": "%", "text": "Multiplies the HP and damage of summons." }
+  },
+  "effects": {
+    "Burn": "Each stack deals 15% of Power a second and ignores Armour. Lasts 4 s, up to 10 stacks.",
+    "Poison": "Deals its listed damage every second and ignores shields. Lasts 4 s after its source ends.",
+    "Slow": "Moves and attacks slower for 3 s. Only the strongest slow counts, up to 60%.",
+    "Freeze": "Stops movement and attacks. On bosses it becomes a 30% slow.",
+    "Stun": "Stops movement and attacks, and cancels a charging heavy attack. Half as long on bosses.",
+    "Root": "Stops movement, but not attacks.",
+    "Shield": "Absorbs damage after Armour and before HP, until the room ends. Capped at half of Max HP.",
+    "Push": "Moves a unit away. Hitting a wall, pillar or unit deals 50% of Power, and a pit kills ordinary enemies."
+  }
+}

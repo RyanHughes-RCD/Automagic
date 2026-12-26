@@ -46,14 +46,36 @@
   "healthPotionCooldownSeconds": 3,
   "stalemate": {
     "afterSeconds": 45,
-    "damagePerSecond": 0.1
+    "damagePerSecond": 0.1,
+    "bossAfterSeconds": 120
   },
   "difficulty": {
     "easy": {
+      "name": "Easy",
       "hp": 1.0,
       "damage": 1.0,
       "roomBudget": 10,
-      "roomsPerStretch": 4
+      "roomsPerStretch": 4,
+      "rewards": 1,
+      "bump": 0
+    },
+    "medium": {
+      "name": "Medium",
+      "hp": 1.5,
+      "damage": 1.6,
+      "roomBudget": 12,
+      "roomsPerStretch": 5,
+      "rewards": 1.5,
+      "bump": 0.05
+    },
+    "hard": {
+      "name": "Hard",
+      "hp": 2.2,
+      "damage": 2.2,
+      "roomBudget": 14,
+      "roomsPerStretch": 6,
+      "rewards": 2.25,
+      "bump": 0.1
     }
   },
   "terrain": {
@@ -117,7 +139,37 @@
         "dust": 25,
         "cores": 1
       }
+    },
+    "xp": {
+      "combat": 1.5,
+      "elite": 3,
+      "treasure": 1,
+      "mimic": 3,
+      "boss": 6,
+      "other": 0.5
     }
   },
-  "patienceSeconds": 3
+  "patienceSeconds": 3,
+  "status": {
+    "burnSharePerStack": 0.15,
+    "burnSeconds": 4,
+    "burnMaxStacks": 10,
+    "slowSeconds": 3,
+    "slowCap": 60,
+    "bossFreezeSlow": 30
+  },
+  "iteration": {
+    "hp": 1.35,
+    "damage": 1.25
+  },
+  "base": {
+    "vaultSlots": [
+      12,
+      16,
+      20,
+      26,
+      33,
+      40
+    ]
+  }
 }

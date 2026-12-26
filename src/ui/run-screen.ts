@@ -1,7 +1,10 @@
-import { hazards, Run, type Door, type DoorKind } from '../sim/run';
+import { getItem, getPotion } from '../sim/content';
+import { hazards, type Door, type DoorKind, type Run } from '../sim/run';
 import type { Art } from '../render/manifest';
 import { h, icon } from './dom';
 import { FightPanel } from './fight-panel';
+import { gearDetails, gearRow, potionRow } from './gear';
+import { openSheet } from './sheet';
 
 const DOORS: Record<DoorKind | 'unknown', { name: string; text: string }> = {
   combat: { name: 'Fight', text: 'An ordinary fight' },
@@ -35,7 +38,7 @@ export class RunScreen {
     this.between.hidden = fighting;
     if (fighting) {
       this.panel.start(run.fight!, {
-        caption: `Room ${run.cleared + 1} of ${run.totalRooms}`, buttons: [],
+        caption: this.where(), buttons: [],
         onOver: () => {
           const { won, text } = this.result();
           this.panel.overlay.replaceChildren(h('div', { class: `banner ${won ? 'won' : 'lost'}` }, h('b', null, won ? 'Room cleared' : 'You died'), h('span', null, text),
@@ -77,8 +80,28 @@ export class RunScreen {
   }
 
   private lootText() {
-    const { materials, dust, cores } = this.run.loot;
-    return `${materials} materials, ${dust} dust${cores ? `, ${cores} boss core${cores > 1 ? 's' : ''}` : ''}`;
+    const { materials, dust, cores, gear, potions } = this.run.loot;
+    const parts = [...Object.entries(materials).filter(([, n]) => n).map(([name, n]) => `${n} ${name}`), `${dust} dust`];
+    if (cores) parts.push(`${cores} boss core${cores > 1 ? 's' : ''}`);
+    const found = gear.length + potions.length;
+    if (found) parts.push(`${found} item${found > 1 ? 's' : ''}`);
+    return parts.join(', ');
+  }
+
+  /** Room number within the iteration, and the iteration once there is more than one. */
+  private where() {
+    const { run } = this;
+    const iteration = Math.floor(run.cleared / run.totalRooms) + 1;
+    return `Room ${(run.cleared % run.totalRooms) + 1} of ${run.totalRooms}${iteration > 1 ? ` · Iteration ${iteration}` : ''}`;
+  }
+
+  /** Found gear can be read during a run, but not worn. */
+  private bag() {
+    const { gear, potions } = this.run.loot;
+    if (!gear.length && !potions.length) return null;
+    return h('button', { onclick: () => openSheet('Run bag', [h('p', { class: 'quiet' }, 'You can use these once you extract.'), h('div', { class: 'list' },
+      ...gear.map((g) => gearRow(this.art, g, () => openSheet(h('span', { class: g.rarity }, getItem(g.item).name), gearDetails(this.art, g)))),
+      ...potions.map((p) => potionRow(this.art, p, () => openSheet(getPotion(p.potion).name, [h('p', null, getPotion(p.potion).text)]))))]) }, `Look in the bag (${gear.length + potions.length})`);
   }
 
   private lastRoom() {
@@ -101,7 +124,7 @@ export class RunScreen {
     const left = run.roomsPerStretch - step;
     return [
       h('header', null, h('h1', null, run.nextIsBoss ? 'The boss is next' : 'Choose a door'),
-        h('p', { class: 'quiet' }, `Room ${run.cleared + 1} of ${run.totalRooms} · ${left === 1 ? 'last room before' : `${left} rooms to`} the ${run.cleared + left === run.totalRooms ? 'end' : 'gate'}`)),
+        h('p', { class: 'quiet' }, `${this.where()} · ${left === 1 ? 'last room before' : `${left} rooms to`} the ${(run.cleared + left) % run.totalRooms ? 'gate' : 'end'}`)),
       this.vitals(), this.lastRoom(),
       h('div', { class: 'doors' }, ...run.doors.map((door, i) => {
         const info = DOORS[door.hidden ? 'unknown' : door.kind];
@@ -110,7 +133,7 @@ export class RunScreen {
           h('span', { class: 'hazards' }, ...this.hazardIcons(door)));
       })),
       step + 1 < run.roomsPerStretch && h('div', { class: 'ahead' }, h('h2', null, 'After this room'), this.map(run.stretch.slice(step + 1))),
-      h('p', { class: 'quiet' }, `At risk: ${this.lootText()}`),
+      h('p', { class: 'quiet' }, `At risk: ${this.lootText()}`), this.bag(),
     ].filter((n): n is HTMLElement => !!n);
   }
 
@@ -123,17 +146,18 @@ export class RunScreen {
     const { run } = this;
     const { potions, weapon, armour, ring } = run.loadout;
     return [
-      h('header', null, h('h1', null, run.atBoss ? 'The boss has fallen' : `Gate ${run.cleared / run.roomsPerStretch} is open`),
-        h('p', { class: 'quiet' }, run.atBoss ? 'Nothing left here can stop you.' : `Push, and there’s no way out for ${run.roomsPerStretch} rooms.`)),
+      h('header', null, h('h1', null, run.atBoss ? 'The boss has fallen' : `Gate ${(run.cleared % run.totalRooms) / run.roomsPerStretch} is open`),
+        h('p', { class: 'quiet' }, run.atBoss ? `Push into iteration ${run.bossesBeaten + 1}, and everything hits harder.` : `Push, and there’s no way out for ${run.roomsPerStretch} rooms.`)),
       this.vitals(), this.lastRoom(),
       h('div', { class: 'risk' }, h('h2', null, 'Lost if you die'),
         h('p', null, [weapon, armour, ring].map((i) => i.name).join(', ')),
         h('p', null, potions.map((p, i) => `${p.name} (${run.carry.charges[i]} left)`).join(', ')),
-        h('p', null, this.lootText())),
-      !run.atBoss && h('div', { class: 'ahead' }, h('h2', null, 'Next stretch'), this.map(run.stretch)),
+        h('p', null, this.lootText()), this.bag()),
+      run.nextModifier && h('p', { class: 'last bad' }, h('b', null, `${run.nextModifier.name}: `), `${run.nextModifier.text}.`),
+      h('div', { class: 'ahead' }, h('h2', null, 'Next stretch'), this.map(run.stretch)),
       h('div', { class: 'decide' },
-        h('button', { class: run.atBoss ? 'primary' : 'extract', onclick: () => this.choose('extract') }, h('b', null, 'Extract'), h('small', null, 'Go home and keep everything')),
-        !run.atBoss && h('button', { class: 'primary', onclick: () => this.choose('push') }, h('b', null, 'Push on'), h('small', null, 'More loot, no way back'))),
+        h('button', { class: 'extract', onclick: () => this.choose('extract') }, h('b', null, 'Extract'), h('small', null, 'Go home and keep everything')),
+        h('button', { class: 'primary', onclick: () => this.choose('push') }, h('b', null, 'Push on'), h('small', null, 'More loot, no way back'))),
     ].filter((n): n is HTMLElement => !!n);
   }
 
@@ -143,8 +167,8 @@ export class RunScreen {
     const maxHp = run.loadout.stats.maxHp;
     return [
       h('header', null, h('h1', null, won ? 'You made it out' : `Killed by ${run.killedBy}`),
-        h('p', { class: 'quiet' }, `${run.cleared} of ${run.totalRooms} rooms cleared · seed ${run.config.seed}`)),
-      h('p', { class: won ? 'last' : 'last bad' }, won ? `Kept ${this.lootText()}` : `Lost the kit and ${this.lootText()}`),
+        h('p', { class: 'quiet' }, `${run.cleared} room${run.cleared === 1 ? '' : 's'} cleared`)),
+      h('p', { class: won ? 'last' : 'last bad' }, won ? `Kept ${this.lootText()}${run.contractBonus ? `, plus ${Math.round(run.contractBonus * 100)}% for the contract` : ''}` : `Lost the kit and ${this.lootText()}`),
       h('ol', { class: 'log' }, ...run.log.map((r) => {
         const fill = h('i', null);
         fill.style.width = `${Math.max(0, Math.min(100, (100 * r.hpAfter) / maxHp))}%`;

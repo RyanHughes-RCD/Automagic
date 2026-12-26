@@ -40,7 +40,7 @@ Where the design doc was silent, unclear or contradicted itself, this records wh
 | Cautious mana reserve | Damage spells must leave 30% of Max Mana, but only if the kit has a control spell. |
 | Cautious movement | Attacks when ready and retreats only between attacks. Thornlings are faster than the wizard, so constant retreat would mean never attacking. |
 | Commander movement | Backs away like Cautious. Advances only behind a summon, or when it can't afford to raise one. |
-| Guardian | Its points are counted, but no kit here can win with it. Building one throws an error until its behaviour arrives with Runeplate. |
+| Guardian | Shields first. Before enemies arrive it steps to a nearby tile with fewer open sides, then waits there. It walks to enemies that never come. |
 
 ## Scope of milestone 1
 
@@ -75,6 +75,25 @@ With the doc's numbers, the Spellsword and Skull cleared every Easy Forest run, 
 | Raise Skeleton cost | 25 mana | 35 mana |
 | Skeleton HP and damage | 30 HP, 60% of Power | 20 HP, 40% of Power |
 | Corpse Burst damage | 200% | 150% |
+
+## Milestone 3: menus, loot and saves
+
+| Topic | Decision |
+| --- | --- |
+| Item engine | All 48 items, 30 unique effects, 9 sets and 7 potions were built together, so one set of rules covers them. |
+| Damage bonuses | Every bonus adds up, then multiplies once. +20% and +30% make +50%. |
+| Vault | Worn gear counts toward the 12 slots. Starter gear is free and never stored. |
+| Belt | The first slot falls back to the free Minor Health Potion. The second stays empty until filled. |
+| Full vault | Drops wait on the Unpack screen until each is kept or scrapped. |
+| Scrapping | A station's own material is returned: timber for weapons, ore for armour, crystal for rings. Potions return nothing. |
+| Potion drops | They use the odds of the room they come from, and a potion's fixed rarity decides which one it is. |
+| Kills by burn, poison, thorns and pushes | Count as the wizard's own. |
+| Unearth | Can't raise bosses. A raised enemy keeps its own damage, and Summon Power doesn't change it. |
+| Execute, Soul Tether, Thornmail | Execute triggers only on the wizard's hits. Reflected damage can't be reflected again. |
+| Random seeds | The save holds one number that every run seed comes from, so reloading can't reroll a run. |
+| Unfinished runs | Stored as seed, kit and choices. If an update changes how that run plays out, the run is called off and the kit is returned. |
+| Unreadable saves | Set aside under a second key, never overwritten. |
+| Third slot, mid-run equipping | Ring, and not allowed. Both are the doc's defaults. |
 
 ## Project
 

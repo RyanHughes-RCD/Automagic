@@ -39,7 +39,6 @@ describe('runs', () => {
         if (r.fight) { r.fight.enemies().forEach((e) => { e.behaviour = null; r.fight!.kill(e, 'test'); }); r.finishFight(); }
       }
       expect([gates, r.phase, r.atBoss]).toEqual([[4, 8], 'gate', true]);
-      expect(() => r.choose('push')).toThrow();
       r.choose('extract');
       expect(r.phase).toBe('extracted');
     }
@@ -120,5 +119,34 @@ describe('terrain', () => {
     fight.stun(stag, 1);
     expect(stag.windup).toBeNull();
     expect(fight.wizard.hp).toBe(fight.wizard.maxHp);
+  });
+});
+
+describe('iterations and contracts', () => {
+  const strong = () => { const kit = kitWith('runed-spellsword'); kit.weapon.bonuses = [{ stat: 'power', value: 500 }, { stat: 'maxHp', value: 90000 }]; return kit; };
+  const play = (r: Run, stop: (r: Run) => boolean) => {
+    while (!stop(r)) { if (r.phase === 'fight') r.finishFight(); else if (r.phase === 'gate') r.choose('push'); else r.choose({ door: 0 }); }
+    return r;
+  };
+  it('adds a new modifier each time a boss is passed', () => {
+    const r = play(new Run({ seed: 4, kit: strong(), map: 'forest' }), (x) => x.cleared === 24 && x.phase === 'gate');
+    expect([r.modifiers.length, r.bossesBeaten, r.iteration]).toEqual([1, 2, 2]);
+    r.choose('push');
+    expect([new Set(r.modifiers).size, r.iteration, r.nextModifier]).toEqual([2, 3, null]);
+  });
+  it('makes iteration 2 enemies stronger', () => {
+    const r = play(new Run({ seed: 4, kit: strong(), map: 'forest' }), (x) => x.cleared >= 12 && x.phase === 'fight');
+    expect(r.fight!.threat).toEqual({ hp: 1.35, damage: 1.25 });
+  });
+  it('keeps gates shut until the contract is met', () => {
+    const r = play(new Run({ seed: 4, kit: strong(), map: 'forest', contract: 2 }), (x) => x.phase === 'gate');
+    expect([r.cleared, r.contractBonus]).toEqual([24, 0.6]);
+    play((r.choose('push'), r), (x) => x.phase === 'gate');
+    expect(r.cleared).toBe(36);
+    expect(r.contractBonus).toBeCloseTo(0.8);
+  });
+  it.each([['easy', 4], ['medium', 5], ['hard', 6]] as const)('%s has %i rooms in a stretch', (difficulty, rooms) => {
+    const r = play(new Run({ seed: 4, kit: strong(), map: 'forest', difficulty }), (x) => x.phase === 'gate');
+    expect(r.cleared).toBe(rooms);
   });
 });

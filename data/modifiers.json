@@ -1,0 +1,68 @@
+[
+  {
+    "id": "volatile",
+    "name": "Volatile",
+    "text": "Enemies explode on death, dealing 6 damage to anyone beside them",
+    "perks": [
+      {
+        "type": "enemy-explode",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "withered",
+    "name": "Withered",
+    "text": "Healing is halved",
+    "perks": [
+      {
+        "type": "healing",
+        "value": -0.5
+      }
+    ]
+  },
+  {
+    "id": "warded",
+    "name": "Warded",
+    "text": "Enemies start with a shield worth 15% of their HP",
+    "perks": [
+      {
+        "type": "enemy-shield",
+        "value": 0.15
+      }
+    ]
+  },
+  {
+    "id": "frenzied",
+    "name": "Frenzied",
+    "text": "Enemies attack 15% faster",
+    "perks": [
+      {
+        "type": "enemy-haste",
+        "value": 0.15
+      }
+    ]
+  },
+  {
+    "id": "parched",
+    "name": "Parched",
+    "text": "Mana recovery between rooms is halved",
+    "perks": [
+      {
+        "type": "recovery",
+        "value": -0.5
+      }
+    ]
+  },
+  {
+    "id": "ironbound",
+    "name": "Ironbound",
+    "text": "Enemies gain 30 Armour",
+    "perks": [
+      {
+        "type": "enemy-armour",
+        "value": 30
+      }
+    ]
+  }
+]

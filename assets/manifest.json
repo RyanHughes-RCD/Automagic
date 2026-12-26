@@ -1051,6 +1051,2175 @@
         "color": "#9bc53d",
         "shape": "circle"
       }
+    },
+    {
+      "id": "item.gnarled-rootstaff",
+      "file": "sprites/icons/items/gnarled_rootstaff.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "twisted root staff with a few living leaves, inventory icon, pixel art",
+      "placeholder": {
+        "label": "ROOT",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.ember-staff",
+      "file": "sprites/icons/items/ember_staff.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "charred wooden staff with a glowing ember at its tip, inventory icon, pixel art",
+      "placeholder": {
+        "label": "EMBER",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.frostbitten-sceptre",
+      "file": "sprites/icons/items/frostbitten_sceptre.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "short sceptre of cracked blue ice wrapped in cloth, inventory icon, pixel art",
+      "placeholder": {
+        "label": "FROST",
+        "color": "#9fe3ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.tome-of-last-rites",
+      "file": "sprites/icons/items/tome_of_last_rites.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "heavy black prayer book with a red ribbon and a skull clasp, inventory icon, pixel art",
+      "placeholder": {
+        "label": "TOME",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.moonglass-orb",
+      "file": "sprites/icons/items/moonglass_orb.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "pale glass orb holding a tiny crescent moon, inventory icon, pixel art",
+      "placeholder": {
+        "label": "ORB",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.plaguebearers-censer",
+      "file": "sprites/icons/items/plaguebearers_censer.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "hanging brass incense burner leaking sickly green smoke, inventory icon, pixel art",
+      "placeholder": {
+        "label": "CENSER",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.beekeepers-crook",
+      "file": "sprites/icons/items/beekeepers_crook.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "shepherd's crook with a small honeycomb and bees at its curl, inventory icon, pixel art",
+      "placeholder": {
+        "label": "CROOK",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.gravediggers-spade",
+      "file": "sprites/icons/items/gravediggers_spade.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "worn spade with grave dirt and a rag tied to its handle, inventory icon, pixel art",
+      "placeholder": {
+        "label": "SPADE",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.mountainheart-maul",
+      "file": "sprites/icons/items/mountainheart_maul.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "huge stone hammer with a glowing vein of ore, inventory icon, pixel art",
+      "placeholder": {
+        "label": "MAUL",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.sanguine-grimoire",
+      "file": "sprites/icons/items/sanguine_grimoire.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "spell book bound in dark red leather, dripping red light, inventory icon, pixel art",
+      "placeholder": {
+        "label": "GRIM",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.staff-of-the-dying-sun",
+      "file": "sprites/icons/items/staff_of_the_dying_sun.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "golden staff topped by a cracked, burning red sun, inventory icon, pixel art",
+      "placeholder": {
+        "label": "SUN",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.voidcallers-eye",
+      "file": "sprites/icons/items/voidcallers_eye.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "floating purple eye in a ring of black metal, inventory icon, pixel art",
+      "placeholder": {
+        "label": "EYE",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "item.cinder-cloak",
+      "file": "sprites/icons/items/cinder_cloak.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dark cloak with a smouldering orange hem, inventory icon, pixel art",
+      "placeholder": {
+        "label": "CINDER",
+        "color": "#ff7a45",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.hedge-knights-hauberk",
+      "file": "sprites/icons/items/hedge_knights_hauberk.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dented chainmail with a leafy green tabard, inventory icon, pixel art",
+      "placeholder": {
+        "label": "HEDGE",
+        "color": "#a9b4c0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.stormchasers-oilskin",
+      "file": "sprites/icons/items/stormchasers_oilskin.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "long waxed yellow raincoat with a lightning-bolt clasp, inventory icon, pixel art",
+      "placeholder": {
+        "label": "OIL",
+        "color": "#7fd4ff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.frostweave-mantle",
+      "file": "sprites/icons/items/frostweave_mantle.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "pale blue woven mantle edged with frost, inventory icon, pixel art",
+      "placeholder": {
+        "label": "MANTLE",
+        "color": "#9fe3ff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.gravewoven-robe",
+      "file": "sprites/icons/items/gravewoven_robe.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "tattered grey-green burial robe with bone buttons, inventory icon, pixel art",
+      "placeholder": {
+        "label": "GRAVE",
+        "color": "#6fe3c1",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.runeplate",
+      "file": "sprites/icons/items/runeplate.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "heavy steel breastplate with glowing blue runes, inventory icon, pixel art",
+      "placeholder": {
+        "label": "RUNE",
+        "color": "#a9b4c0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.darkmoon-mageplate",
+      "file": "sprites/icons/items/darkmoon_mageplate.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dark violet plate armour with a silver crescent moon, inventory icon, pixel art",
+      "placeholder": {
+        "label": "MOON",
+        "color": "#b48cff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.butchers-apron",
+      "file": "sprites/icons/items/butchers_apron.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "stained leather apron with a cleaver in its pocket, inventory icon, pixel art",
+      "placeholder": {
+        "label": "APRON",
+        "color": "#e0566f",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.wolfhide-wrap",
+      "file": "sprites/icons/items/wolfhide_wrap.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "grey wolf pelt worn as a wrap, with the hood still showing ears, inventory icon, pixel art",
+      "placeholder": {
+        "label": "WOLF",
+        "color": "#a9b4c0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.choirmasters-vestments",
+      "file": "sprites/icons/items/choirmasters_vestments.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "white and gold choir robe with a high collar, inventory icon, pixel art",
+      "placeholder": {
+        "label": "CHOIR",
+        "color": "#e8c15a",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.leechsilk-shroud",
+      "file": "sprites/icons/items/leechsilk_shroud.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "glossy dark red silk shroud with a wet shine, inventory icon, pixel art",
+      "placeholder": {
+        "label": "LEECH",
+        "color": "#e0566f",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.tortoiseshell-aegis",
+      "file": "sprites/icons/items/tortoiseshell_aegis.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "round breastplate made from a mossy tortoise shell, inventory icon, pixel art",
+      "placeholder": {
+        "label": "SHELL",
+        "color": "#7cc25e",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.starlit-raiment",
+      "file": "sprites/icons/items/starlit_raiment.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "midnight blue robe scattered with tiny glowing stars, inventory icon, pixel art",
+      "placeholder": {
+        "label": "STAR",
+        "color": "#b48cff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.cloak-of-the-undying",
+      "file": "sprites/icons/items/cloak_of_the_undying.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "black cloak with a teal ghost flame inside its hood, inventory icon, pixel art",
+      "placeholder": {
+        "label": "UNDYING",
+        "color": "#6fe3c1",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.dragonscale-regalia",
+      "file": "sprites/icons/items/dragonscale_regalia.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "crimson dragon-scale coat with gold shoulder pieces, inventory icon, pixel art",
+      "placeholder": {
+        "label": "DRAGON",
+        "color": "#ff7a45",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "item.manaflow-ring",
+      "file": "sprites/icons/items/manaflow_ring.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "silver ring with a band of flowing blue light, inventory icon, pixel art",
+      "placeholder": {
+        "label": "FLOW",
+        "color": "#b48cff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.kindled-signet",
+      "file": "sprites/icons/items/kindled_signet.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "bronze signet ring with a small flame on its face, inventory icon, pixel art",
+      "placeholder": {
+        "label": "KINDLE",
+        "color": "#ff7a45",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.ring-of-quick-fingers",
+      "file": "sprites/icons/items/ring_of_quick_fingers.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "thin copper ring with two tiny wings, inventory icon, pixel art",
+      "placeholder": {
+        "label": "QUICK",
+        "color": "#7fd4ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.oakheart-band",
+      "file": "sprites/icons/items/oakheart_band.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "carved oak ring with a green heart-shaped knot, inventory icon, pixel art",
+      "placeholder": {
+        "label": "OAK",
+        "color": "#7cc25e",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.echo-ring",
+      "file": "sprites/icons/items/echo_ring.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "double silver ring, the second one faint like an echo, inventory icon, pixel art",
+      "placeholder": {
+        "label": "ECHO",
+        "color": "#7fd4ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.ring-of-the-pact",
+      "file": "sprites/icons/items/ring_of_the_pact.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "bone ring of two clasped skeletal hands, inventory icon, pixel art",
+      "placeholder": {
+        "label": "PACT",
+        "color": "#6fe3c1",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.bloodstone-ring",
+      "file": "sprites/icons/items/bloodstone_ring.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dark iron ring with a round red-flecked green stone, inventory icon, pixel art",
+      "placeholder": {
+        "label": "BLOOD",
+        "color": "#e0566f",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.headsmans-loop",
+      "file": "sprites/icons/items/headsmans_loop.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "black iron ring shaped like a tiny axe blade, inventory icon, pixel art",
+      "placeholder": {
+        "label": "HEAD",
+        "color": "#a9b4c0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.winters-promise",
+      "file": "sprites/icons/items/winters_promise.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "white gold ring with a snowflake sapphire, inventory icon, pixel art",
+      "placeholder": {
+        "label": "WINTER",
+        "color": "#9fe3ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.duelists-knot",
+      "file": "sprites/icons/items/duelists_knot.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "knotted golden ring with a small crossed-swords crest, inventory icon, pixel art",
+      "placeholder": {
+        "label": "DUEL",
+        "color": "#e8c15a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.shepherds-bell",
+      "file": "sprites/icons/items/shepherds_bell.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ring with a tiny brass bell hanging from it, inventory icon, pixel art",
+      "placeholder": {
+        "label": "BELL",
+        "color": "#e8c15a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.gargoyles-eye",
+      "file": "sprites/icons/items/gargoyles_eye.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "stone ring with a staring yellow eye, inventory icon, pixel art",
+      "placeholder": {
+        "label": "GARG",
+        "color": "#a9b4c0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.band-of-the-bottomless-well",
+      "file": "sprites/icons/items/band_of_the_bottomless_well.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "deep blue ring whose centre looks like an endless well, inventory icon, pixel art",
+      "placeholder": {
+        "label": "WELL",
+        "color": "#b48cff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.widows-last-vow",
+      "file": "sprites/icons/items/widows_last_vow.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "black wedding ring with a torn veil wrapped around it, inventory icon, pixel art",
+      "placeholder": {
+        "label": "WIDOW",
+        "color": "#6fe3c1",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "item.signet-of-the-pale-king",
+      "file": "sprites/icons/items/signet_of_the_pale_king.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ivory signet ring engraved with a crowned skull, inventory icon, pixel art",
+      "placeholder": {
+        "label": "PALE",
+        "color": "#e8c15a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "spell.barkskin",
+      "file": "sprites/icons/spells/barkskin.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "thick bark growing over an arm, spell icon, pixel art",
+      "placeholder": {
+        "label": "BARK",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.barkskin",
+      "file": "sprites/vfx/barkskin.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "thick bark growing over an arm, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BARK",
+        "color": "#7cc25e",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.root-snare",
+      "file": "sprites/icons/spells/root_snare.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "thorny roots gripping an ankle, spell icon, pixel art",
+      "placeholder": {
+        "label": "SNARE",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.root-snare",
+      "file": "sprites/vfx/root_snare.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "thorny roots gripping an ankle, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SNARE",
+        "color": "#7cc25e",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.ignite",
+      "file": "sprites/icons/spells/ignite.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "small burst of orange fire, spell icon, pixel art",
+      "placeholder": {
+        "label": "IGNITE",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.ignite",
+      "file": "sprites/vfx/ignite.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "small burst of orange fire, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "IGNITE",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.combust",
+      "file": "sprites/icons/spells/combust.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "violent white-hot explosion, spell icon, pixel art",
+      "placeholder": {
+        "label": "COMBUST",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.combust",
+      "file": "sprites/vfx/combust.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "violent white-hot explosion, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "COMBUST",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.ice-shard",
+      "file": "sprites/icons/spells/ice_shard.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "sharp flying splinter of ice, spell icon, pixel art",
+      "placeholder": {
+        "label": "SHARD",
+        "color": "#9fe3ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.ice-shard",
+      "file": "sprites/vfx/ice_shard.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "sharp flying splinter of ice, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SHARD",
+        "color": "#9fe3ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.flash-freeze",
+      "file": "sprites/icons/spells/flash_freeze.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "ring of frost spreading over the ground, spell icon, pixel art",
+      "placeholder": {
+        "label": "FREEZE",
+        "color": "#9fe3ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.flash-freeze",
+      "file": "sprites/vfx/flash_freeze.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "ring of frost spreading over the ground, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "FREEZE",
+        "color": "#9fe3ff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.dirge",
+      "file": "sprites/icons/spells/dirge.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dark red wave of ghostly notes in a line, spell icon, pixel art",
+      "placeholder": {
+        "label": "DIRGE",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.dirge",
+      "file": "sprites/vfx/dirge.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "dark red wave of ghostly notes in a line, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "DIRGE",
+        "color": "#e0566f",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.final-word",
+      "file": "sprites/icons/spells/final_word.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "black skull mark with a red flash, spell icon, pixel art",
+      "placeholder": {
+        "label": "FINAL",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.final-word",
+      "file": "sprites/vfx/final_word.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "black skull mark with a red flash, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "FINAL",
+        "color": "#e0566f",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.moonbeam",
+      "file": "sprites/icons/spells/moonbeam.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "narrow column of pale moonlight, spell icon, pixel art",
+      "placeholder": {
+        "label": "BEAM",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.moonbeam",
+      "file": "sprites/vfx/moonbeam.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "narrow column of pale moonlight, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "BEAM",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.lunar-tide",
+      "file": "sprites/icons/spells/lunar_tide.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "silver wave of moonlight, spell icon, pixel art",
+      "placeholder": {
+        "label": "TIDE",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.lunar-tide",
+      "file": "sprites/vfx/lunar_tide.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "silver wave of moonlight, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "TIDE",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.miasma",
+      "file": "sprites/icons/spells/miasma.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "thick green poison cloud, spell icon, pixel art",
+      "placeholder": {
+        "label": "MIASMA",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.miasma",
+      "file": "sprites/vfx/miasma.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "thick green poison cloud, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "MIASMA",
+        "color": "#7cc25e",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.contagion",
+      "file": "sprites/icons/spells/contagion.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "two green droplets joined by a spore chain, spell icon, pixel art",
+      "placeholder": {
+        "label": "PLAGUE",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.contagion",
+      "file": "sprites/vfx/contagion.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "two green droplets joined by a spore chain, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "PLAGUE",
+        "color": "#7cc25e",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.release-the-swarm",
+      "file": "sprites/icons/spells/release_the_swarm.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "three angry bees flying out, spell icon, pixel art",
+      "placeholder": {
+        "label": "SWARM",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.release-the-swarm",
+      "file": "sprites/vfx/release_the_swarm.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "three angry bees flying out, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SWARM",
+        "color": "#e8c15a",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.queens-fury",
+      "file": "sprites/icons/spells/queens_fury.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "crowned queen bee glowing red, spell icon, pixel art",
+      "placeholder": {
+        "label": "FURY",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.queens-fury",
+      "file": "sprites/vfx/queens_fury.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "crowned queen bee glowing red, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "FURY",
+        "color": "#e8c15a",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.shovel-smack",
+      "file": "sprites/icons/spells/shovel_smack.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "spade swinging with a star of impact, spell icon, pixel art",
+      "placeholder": {
+        "label": "SMACK",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.shovel-smack",
+      "file": "sprites/vfx/shovel_smack.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "spade swinging with a star of impact, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SMACK",
+        "color": "#a9b4c0",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.unearth",
+      "file": "sprites/icons/spells/unearth.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "bony hand rising out of grave dirt, spell icon, pixel art",
+      "placeholder": {
+        "label": "UNEARTH",
+        "color": "#6fe3c1",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.unearth",
+      "file": "sprites/vfx/unearth.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "bony hand rising out of grave dirt, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "UNEARTH",
+        "color": "#6fe3c1",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.groundslam",
+      "file": "sprites/icons/spells/groundslam.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "cracked ground with flying stones, spell icon, pixel art",
+      "placeholder": {
+        "label": "SLAM",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.groundslam",
+      "file": "sprites/vfx/groundslam.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "cracked ground with flying stones, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "SLAM",
+        "color": "#a9b4c0",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.stoneform",
+      "file": "sprites/icons/spells/stoneform.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "grey stone skin spreading over a chest, spell icon, pixel art",
+      "placeholder": {
+        "label": "STONE",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.stoneform",
+      "file": "sprites/vfx/stoneform.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "grey stone skin spreading over a chest, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "STONE",
+        "color": "#a9b4c0",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.blood-lance",
+      "file": "sprites/icons/spells/blood_lance.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "long spear of bright red blood, spell icon, pixel art",
+      "placeholder": {
+        "label": "LANCE",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.blood-lance",
+      "file": "sprites/vfx/blood_lance.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "long spear of bright red blood, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "LANCE",
+        "color": "#e0566f",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.crimson-feast",
+      "file": "sprites/icons/spells/crimson_feast.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "swirl of red droplets pulled inward, spell icon, pixel art",
+      "placeholder": {
+        "label": "FEAST",
+        "color": "#e0566f",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.crimson-feast",
+      "file": "sprites/vfx/crimson_feast.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "swirl of red droplets pulled inward, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "FEAST",
+        "color": "#e0566f",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.solar-flare",
+      "file": "sprites/icons/spells/solar_flare.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "golden sun burst with flame arcs, spell icon, pixel art",
+      "placeholder": {
+        "label": "FLARE",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.solar-flare",
+      "file": "sprites/vfx/solar_flare.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "golden sun burst with flame arcs, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "FLARE",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.supernova",
+      "file": "sprites/icons/spells/supernova.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "blinding white and orange star explosion, spell icon, pixel art",
+      "placeholder": {
+        "label": "NOVA",
+        "color": "#ff7a45",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.supernova",
+      "file": "sprites/vfx/supernova.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "blinding white and orange star explosion, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "NOVA",
+        "color": "#ff7a45",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.open-the-rift",
+      "file": "sprites/icons/spells/open_the_rift.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "purple tear in the air, spell icon, pixel art",
+      "placeholder": {
+        "label": "RIFT",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.open-the-rift",
+      "file": "sprites/vfx/open_the_rift.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "purple tear in the air, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "RIFT",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "spell.devour",
+      "file": "sprites/icons/spells/devour.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "dark jaws closing around a purple light, spell icon, pixel art",
+      "placeholder": {
+        "label": "DEVOUR",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "vfx.devour",
+      "file": "sprites/vfx/devour.png",
+      "status": "placeholder",
+      "type": "effect-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "dark jaws closing around a purple light, spell effect, top-down pixel art, transparent background",
+      "placeholder": {
+        "label": "DEVOUR",
+        "color": "#b48cff",
+        "shape": "burst"
+      }
+    },
+    {
+      "id": "potion.mana-phial",
+      "file": "sprites/icons/potions/mana_phial.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "slim vial of glowing blue liquid, inventory icon, pixel art",
+      "placeholder": {
+        "label": "PHIAL",
+        "color": "#5b8dff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "potion.stoneskin-tonic",
+      "file": "sprites/icons/potions/stoneskin_tonic.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "squat stone jar of grey tonic, inventory icon, pixel art",
+      "placeholder": {
+        "label": "TONIC",
+        "color": "#a9a294",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "potion.triple-flask",
+      "file": "sprites/icons/potions/triple_flask.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "three small red flasks tied together, inventory icon, pixel art",
+      "placeholder": {
+        "label": "TRIPLE",
+        "color": "#e34f4f",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "potion.full-restore",
+      "file": "sprites/icons/potions/full_restore.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "large ornate bottle of shining pink liquid, inventory icon, pixel art",
+      "placeholder": {
+        "label": "FULL",
+        "color": "#f2a0c0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "potion.last-gasp-vial",
+      "file": "sprites/icons/potions/last_gasp_vial.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "thin cracked vial holding a white wisp, inventory icon, pixel art",
+      "placeholder": {
+        "label": "GASP",
+        "color": "#d9e6ec",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "potion.celestial-draught",
+      "file": "sprites/icons/potions/celestial_draught.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "crystal bottle of red-to-black liquid full of glints, inventory icon, pixel art",
+      "placeholder": {
+        "label": "DRAUGHT",
+        "color": "#ff2a3d",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.fire",
+      "file": "sprites/projectiles/fire.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small orange fireball with a short tail, pixel art",
+      "placeholder": {
+        "label": "FIRE",
+        "color": "#ff7a45",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.frost",
+      "file": "sprites/projectiles/frost.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small spinning shard of pale ice, pixel art",
+      "placeholder": {
+        "label": "ICE",
+        "color": "#9fe3ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.poison",
+      "file": "sprites/projectiles/poison.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small green droplet of poison, pixel art",
+      "placeholder": {
+        "label": "BUZZ",
+        "color": "#7cc25e",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "projectile.crystal",
+      "file": "sprites/projectiles/crystal.png",
+      "status": "placeholder",
+      "type": "projectile",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small spinning violet crystal shard, pixel art",
+      "placeholder": {
+        "label": "GEM",
+        "color": "#d58cff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.burn",
+      "file": "sprites/icons/status/burn.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "tiny orange flame, status icon, pixel art",
+      "placeholder": {
+        "label": "BRN",
+        "color": "#ff7a45",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.slow",
+      "file": "sprites/icons/status/slow.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "tiny blue snail shell, status icon, pixel art",
+      "placeholder": {
+        "label": "SLO",
+        "color": "#9fe3ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.freeze",
+      "file": "sprites/icons/status/freeze.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "tiny white snowflake, status icon, pixel art",
+      "placeholder": {
+        "label": "FRZ",
+        "color": "#d6f4ff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "status.root",
+      "file": "sprites/icons/status/root.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "tiny curled green root, status icon, pixel art",
+      "placeholder": {
+        "label": "ROT",
+        "color": "#7cc25e",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "summon.bee.walk",
+      "file": "sprites/summons/bee_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "single oversized honey bee with a glowing sting, walking, top-down pixel art",
+      "placeholder": {
+        "label": "BEE",
+        "color": "#e8c15a",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "summon.bee.attack",
+      "file": "sprites/summons/bee_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "single oversized honey bee with a glowing sting, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "BEE",
+        "color": "#e8c15a",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "summon.voidling.walk",
+      "file": "sprites/summons/voidling_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "hungry blob of purple void with a wide toothy mouth, walking, top-down pixel art",
+      "placeholder": {
+        "label": "VOID",
+        "color": "#b48cff",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "summon.voidling.attack",
+      "file": "sprites/summons/voidling_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "hungry blob of purple void with a wide toothy mouth, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "VOID",
+        "color": "#b48cff",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "enemy.rock-beetle.walk",
+      "file": "sprites/enemies/rock_beetle_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "stout beetle with a shell of grey rock plates, walking, top-down pixel art",
+      "placeholder": {
+        "label": "BEETLE",
+        "color": "#8b8378",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "enemy.rock-beetle.attack",
+      "file": "sprites/enemies/rock_beetle_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "stout beetle with a shell of grey rock plates, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "BEETLE",
+        "color": "#8b8378",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "enemy.tunneller.walk",
+      "file": "sprites/enemies/tunneller_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "blind mole-like digger with huge claws, dusty brown, walking, top-down pixel art",
+      "placeholder": {
+        "label": "TUNNEL",
+        "color": "#b07a4b",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "enemy.tunneller.attack",
+      "file": "sprites/enemies/tunneller_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "blind mole-like digger with huge claws, dusty brown, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "TUNNEL",
+        "color": "#b07a4b",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "enemy.crystal-shaman.walk",
+      "file": "sprites/enemies/crystal_shaman_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "hunched cave shaman with violet crystals growing from its back, walking, top-down pixel art",
+      "placeholder": {
+        "label": "SHAMAN",
+        "color": "#d58cff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "enemy.crystal-shaman.attack",
+      "file": "sprites/enemies/crystal_shaman_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "hunched cave shaman with violet crystals growing from its back, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "SHAMAN",
+        "color": "#d58cff",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "enemy.deep-golem.walk",
+      "file": "sprites/enemies/deep_golem_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "massive golem of dark stone with glowing ore veins, imposing boss, walking, top-down pixel art",
+      "placeholder": {
+        "label": "GOLEM",
+        "color": "#7f8fa6",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "enemy.deep-golem.attack",
+      "file": "sprites/enemies/deep_golem_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "massive golem of dark stone with glowing ore veins, imposing boss, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "GOLEM",
+        "color": "#7f8fa6",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "enemy.training-dummy.walk",
+      "file": "sprites/enemies/training_dummy_walk.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "straw training dummy on a wooden post with a painted target, walking, top-down pixel art",
+      "placeholder": {
+        "label": "DUMMY",
+        "color": "#c9a36a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "enemy.training-dummy.attack",
+      "file": "sprites/enemies/training_dummy_attack.png",
+      "status": "placeholder",
+      "type": "character-animation",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "prompt": "straw training dummy on a wooden post with a painted target, lunging attack, top-down pixel art",
+      "placeholder": {
+        "label": "DUMMY",
+        "color": "#c9a36a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "tile.mine-floor",
+      "file": "sprites/tiles/mine_floor.png",
+      "status": "placeholder",
+      "type": "tile",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 4,
+      "prompt": "dark cave floor with packed gravel and faint ore flecks, seamless top-down pixel art tile",
+      "placeholder": {
+        "label": "MINE",
+        "color": "#39343d",
+        "shape": "tile"
+      }
+    },
+    {
+      "id": "tile.crystal",
+      "file": "sprites/tiles/crystal.png",
+      "status": "placeholder",
+      "type": "tile-feature",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "unstable cluster of glowing violet crystals that looks ready to burst, top-down pixel art",
+      "placeholder": {
+        "label": "UNSTABLE",
+        "color": "#d58cff",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "hazard.crystal",
+      "file": "sprites/icons/hazards/crystal.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small glowing violet crystal, hazard icon, pixel art",
+      "placeholder": {
+        "label": "GEM",
+        "color": "#d58cff",
+        "shape": "spiky"
+      }
+    },
+    {
+      "id": "material.timber",
+      "file": "sprites/icons/materials/timber.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "stack of cut timber logs, small resource icon, pixel art",
+      "placeholder": {
+        "label": "WOO",
+        "color": "#b07a4b",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "material.ore",
+      "file": "sprites/icons/materials/ore.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "chunk of grey ore with metal flecks, small resource icon, pixel art",
+      "placeholder": {
+        "label": "ORE",
+        "color": "#8b97a6",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "material.crystal",
+      "file": "sprites/icons/materials/crystal.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "cluster of violet crystals, small resource icon, pixel art",
+      "placeholder": {
+        "label": "GEM",
+        "color": "#d58cff",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "material.herbs",
+      "file": "sprites/icons/materials/herbs.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "tied bundle of green herbs, small resource icon, pixel art",
+      "placeholder": {
+        "label": "HER",
+        "color": "#7cc25e",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "material.dust",
+      "file": "sprites/icons/materials/dust.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "small pile of glittering golden arcane dust, small resource icon, pixel art",
+      "placeholder": {
+        "label": "DUS",
+        "color": "#ffd27a",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "material.cores",
+      "file": "sprites/icons/materials/cores.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "prompt": "glowing red boss core in a stone shell, small resource icon, pixel art",
+      "placeholder": {
+        "label": "COR",
+        "color": "#ff5c6c",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "tab.base",
+      "file": "sprites/icons/tabs/base.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "small stone tower base, menu tab icon, pixel art",
+      "placeholder": {
+        "label": "BASE",
+        "color": "#b07a4b",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tab.loadout",
+      "file": "sprites/icons/tabs/loadout.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "wizard hat over crossed staff and sword, menu tab icon, pixel art",
+      "placeholder": {
+        "label": "KIT",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tab.stash",
+      "file": "sprites/icons/tabs/stash.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "open wooden chest, menu tab icon, pixel art",
+      "placeholder": {
+        "label": "STASH",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "tab.skills",
+      "file": "sprites/icons/tabs/skills.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "prompt": "branching glowing tree, menu tab icon, pixel art",
+      "placeholder": {
+        "label": "SKILL",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.foundry",
+      "file": "sprites/icons/buildings/foundry.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "arcane foundry with a glowing purple furnace, small building icon, pixel art",
+      "placeholder": {
+        "label": "FOUND",
+        "color": "#b48cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.forge",
+      "file": "sprites/icons/buildings/forge.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "blacksmith forge with an anvil, small building icon, pixel art",
+      "placeholder": {
+        "label": "FORGE",
+        "color": "#a9b4c0",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.gemcrafter",
+      "file": "sprites/icons/buildings/gemcrafter.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "jeweller bench with a lens and gems, small building icon, pixel art",
+      "placeholder": {
+        "label": "GEMS",
+        "color": "#d58cff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.brewery",
+      "file": "sprites/icons/buildings/brewery.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "bubbling cauldron with herbs and bottles, small building icon, pixel art",
+      "placeholder": {
+        "label": "BREW",
+        "color": "#7cc25e",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.vault",
+      "file": "sprites/icons/buildings/vault.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "heavy vault door, small building icon, pixel art",
+      "placeholder": {
+        "label": "VAULT",
+        "color": "#e8c15a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.observatory",
+      "file": "sprites/icons/buildings/observatory.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "domed observatory with a brass telescope, small building icon, pixel art",
+      "placeholder": {
+        "label": "SKY",
+        "color": "#9fe3ff",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.yard",
+      "file": "sprites/icons/buildings/yard.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "training yard with a straw dummy, small building icon, pixel art",
+      "placeholder": {
+        "label": "YARD",
+        "color": "#c9a36a",
+        "shape": "square"
+      }
+    },
+    {
+      "id": "building.grimoire",
+      "file": "sprites/icons/buildings/grimoire.png",
+      "status": "placeholder",
+      "type": "icon",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "prompt": "huge open spell book on a stand, small building icon, pixel art",
+      "placeholder": {
+        "label": "GRIM",
+        "color": "#e0566f",
+        "shape": "square"
+      }
     }
   ]
 }

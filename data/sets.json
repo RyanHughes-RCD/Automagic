@@ -1,0 +1,201 @@
+{
+  "fire": {
+    "name": "Fire",
+    "two": {
+      "text": "Burn lasts 2 s longer",
+      "perks": [
+        {
+          "type": "burn-seconds",
+          "value": 2
+        }
+      ]
+    },
+    "three": {
+      "text": "Enemies that die burning pass their stacks to adjacent enemies",
+      "perks": [
+        {
+          "type": "burn-spreads",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "frost": {
+    "name": "Frost",
+    "two": {
+      "text": "Slows are 10 percentage points stronger",
+      "perks": [
+        {
+          "type": "slow-strength",
+          "value": 10
+        }
+      ]
+    },
+    "three": {
+      "text": "Every fourth hit on a slowed enemy freezes it for 1 s",
+      "perks": [
+        {
+          "type": "freeze-slowed",
+          "every": 4,
+          "value": 1
+        }
+      ]
+    }
+  },
+  "storm": {
+    "name": "Storm",
+    "two": {
+      "text": "+8% Haste",
+      "perks": [
+        {
+          "type": "stat",
+          "stat": "haste",
+          "value": 8
+        }
+      ]
+    },
+    "three": {
+      "text": "Every fifth attack or spell also strikes a random enemy for 100% damage",
+      "perks": [
+        {
+          "type": "storm-strike",
+          "every": 5,
+          "value": 1
+        }
+      ]
+    }
+  },
+  "arcane": {
+    "name": "Arcane",
+    "two": {
+      "text": "+20 Max Mana",
+      "perks": [
+        {
+          "type": "stat",
+          "stat": "maxMana",
+          "value": 20
+        }
+      ]
+    },
+    "three": {
+      "text": "Spells deal 25% more damage while above half mana",
+      "perks": [
+        {
+          "type": "overflow",
+          "value": 0.25,
+          "above": 0.5
+        }
+      ]
+    }
+  },
+  "summon": {
+    "name": "Summon",
+    "two": {
+      "text": "+15% Summon Power",
+      "perks": [
+        {
+          "type": "stat",
+          "stat": "summonPower",
+          "value": 15
+        }
+      ]
+    },
+    "three": {
+      "text": "The first summoning spell in each room is free and summons one extra",
+      "perks": [
+        {
+          "type": "first-summon-free",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "melee": {
+    "name": "Melee",
+    "two": {
+      "text": "+10 Armour",
+      "perks": [
+        {
+          "type": "stat",
+          "stat": "armour",
+          "value": 10
+        }
+      ]
+    },
+    "three": {
+      "text": "Melee attacks also hit one other adjacent enemy for half damage",
+      "perks": [
+        {
+          "type": "melee-splash",
+          "value": 0.5
+        }
+      ]
+    }
+  },
+  "lifesteal": {
+    "name": "Lifesteal",
+    "two": {
+      "text": "+10% Healing",
+      "perks": [
+        {
+          "type": "stat",
+          "stat": "healing",
+          "value": 10
+        }
+      ]
+    },
+    "three": {
+      "text": "Once per room, falling below 30% HP heals 10 HP",
+      "perks": [
+        {
+          "type": "rescue",
+          "value": 10,
+          "below": 0.3
+        }
+      ]
+    }
+  },
+  "on-kill": {
+    "name": "On-Kill",
+    "two": {
+      "text": "Kills restore 3 mana",
+      "perks": [
+        {
+          "type": "mana-per-kill",
+          "value": 3
+        }
+      ]
+    },
+    "three": {
+      "text": "Every third kill triggers on-kill effects twice",
+      "perks": [
+        {
+          "type": "double-kill",
+          "every": 3,
+          "value": 1
+        }
+      ]
+    }
+  },
+  "ward": {
+    "name": "Ward",
+    "two": {
+      "text": "Shields are 15% stronger",
+      "perks": [
+        {
+          "type": "shield-strength",
+          "value": 0.15
+        }
+      ]
+    },
+    "three": {
+      "text": "Start each room with a shield worth 15% of Max HP",
+      "perks": [
+        {
+          "type": "room-shield-share",
+          "value": 0.15
+        }
+      ]
+    }
+  }
+}

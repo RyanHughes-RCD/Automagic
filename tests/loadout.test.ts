@@ -5,7 +5,7 @@ import { spellOrder } from '../src/sim/wizard';
 import type { ItemDef } from '../src/sim/types';
 
 const fake = (slot: 'armour' | 'ring', style: ItemDef['style']): ItemDef =>
-  ({ id: 'x', name: 'x', slot, from: 'common', style, tags: [], stats: {}, icon: 'x' });
+  ({ id: 'x', name: 'x', slot, from: 'common', style, tags: [], stats: {}, perks: [], perkText: '', icon: 'x' });
 
 describe('fighting style', () => {
   it.each([

@@ -6,24 +6,30 @@ import type { Unit, Vec } from './types';
 /** One tick of an enemy or summon. What makes each enemy special comes from its `behaviour` data. */
 export function minionAct(fight: Fight, unit: Unit) {
   if (unit.windup) {
-    if (fight.now >= unit.windup.at) charge(fight, unit);
+    if (fight.now >= unit.windup.at) (unit.behaviour!.slam ? slam : charge)(fight, unit);
     return;
   }
   if (!fight.canStep(unit)) return;
   const opponents = fight.opponentsOf(unit);
   const target = unit.behaviour?.targeting === 'wizard' && !fight.outOfPatience(unit) ? fight.wizard : fight.nearest(unit.pos, opponents);
   if (!target) return;
+  if (unit.behaviour?.burrows && unit.attacksMade === 0 && fight.gap(unit.pos, target) > 1) {
+    const at = fight.freeTileNear(target.pos);
+    if (at) fight.leap(unit, at);
+  }
   const ready = fight.canAttack(unit);
 
   if (ready && chargeDue(unit) && startCharge(fight, unit, target)) return;
+  if (ready && slamDue(unit) && fight.gap(unit.pos, target) <= unit.behaviour!.slam!.radius) { startSlam(fight, unit); return; }
+  if (ready && shieldAlly(fight, unit)) return;
   if (ready && unit.behaviour?.lunge && unit.attacksMade === 0) lunge(fight, unit, target);
 
-  if (fight.canHit(unit.pos, target.pos, unit.range)) {
+  if (fight.inReach(unit, target)) {
     if (ready) { strike(fight, unit, target); return; }
     if (unit.behaviour?.stepsBack) stepBack(fight, unit, opponents);
   } else if (!fight.stepToward(unit, target) && ready) {
     // Something is in the way. If it can be hit, hit it.
-    const blocker = fight.nearest(unit.pos, opponents.filter((o) => fight.canHit(unit.pos, o.pos, unit.range)));
+    const blocker = fight.nearest(unit.pos, opponents.filter((o) => fight.inReach(unit, o)));
     if (blocker) strike(fight, unit, blocker);
   }
 }
@@ -32,9 +38,9 @@ function strike(fight: Fight, unit: Unit, target: Unit) {
   fight.basicAttack(unit, target);
   const poison = unit.behaviour?.poisonTile;
   if (!poison || fight.outcome) return;
-  const scale = unit.elite ? tuning.elite.damage : 1;
+  const scale = (unit.elite ? tuning.elite.damage : 1) * fight.threat.damage;
   fight.poisonTiles = fight.poisonTiles.filter((p) => !same(p.at, target.pos));
-  fight.poisonTiles.push({ at: target.pos, until: fight.now + poison.seconds * 1000, damagePerSecond: poison.damagePerSecond * scale });
+  fight.poisonTiles.push({ at: target.pos, until: fight.now + poison.seconds * 1000, damagePerSecond: poison.damagePerSecond * scale, mine: false });
 }
 
 function stepBack(fight: Fight, unit: Unit, opponents: Unit[]) {
@@ -87,5 +93,45 @@ function charge(fight: Fight, unit: Unit) {
   const reachedEnd = tiles.length > 0 && same(end, tiles[tiles.length - 1]);
   const stunned = reachedEnd && fight.terrain.line(unit.pos, dir).stoppedBy === '#';
   fight.emit({ type: 'charge', unit: unit.id, tiles, stunned });
-  if (stunned) fight.stun(unit, pillarStunSeconds, true);
+  if (stunned) fight.stun(unit, pillarStunSeconds, { full: true });
+}
+
+const slamDue = (unit: Unit) => {
+  const every = unit.behaviour?.slam?.every;
+  return !!every && unit.attacksMade % every === every - 1;
+};
+
+function startSlam(fight: Fight, unit: Unit) {
+  const { radius, windupSeconds } = unit.behaviour!.slam!;
+  const tiles: Vec[] = [];
+  const { width, height } = tuning.arena;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const gap = fight.gap({ x, y }, unit);
+    if (gap > 0 && gap <= radius && fight.terrain.walkable({ x, y })) tiles.push({ x, y });
+  }
+  unit.windup = { tiles, dir: { x: 0, y: 1 }, at: fight.now + windupSeconds * 1000 };
+  fight.emit({ type: 'windup', unit: unit.id, tiles, until: unit.windup.at });
+}
+
+function slam(fight: Fight, unit: Unit) {
+  const { tiles } = unit.windup!;
+  unit.windup = null;
+  unit.attacksMade++;
+  fight.spendAttack(unit);
+  fight.emit({ type: 'charge', unit: unit.id, tiles, stunned: false });
+  for (const foe of fight.opponentsOf(unit)) {
+    if (tiles.some((t) => same(t, foe.pos))) fight.hit(unit, foe, unit.damage * unit.behaviour!.slam!.power, 'slam');
+  }
+}
+
+/** Crystal Shamans spend every third action on an ally. */
+function shieldAlly(fight: Fight, unit: Unit): boolean {
+  const rule = unit.behaviour?.shieldsAlly;
+  if (!rule || unit.attacksMade % rule.every !== rule.every - 1) return false;
+  const ally = fight.nearest(unit.pos, fight.enemies().filter((e) => e !== unit));
+  if (!ally) return false;
+  unit.attacksMade++;
+  fight.spendAttack(unit);
+  fight.addShield(ally, rule.amount * fight.threat.hp);
+  return true;
 }

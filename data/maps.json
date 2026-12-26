@@ -1,0 +1,36 @@
+[
+  {
+    "id": "forest",
+    "name": "Forest",
+    "text": "Fast swarms and poison",
+    "favours": "Area damage, on-kill effects",
+    "punishes": "Slow single-target builds",
+    "materials": [
+      "timber",
+      "herbs"
+    ],
+    "threat": {
+      "easy": 10,
+      "medium": 20,
+      "hard": 32
+    },
+    "floor": "tile.forest-floor"
+  },
+  {
+    "id": "mines",
+    "name": "Mines",
+    "text": "Few enemies, armoured and hard-hitting",
+    "favours": "Burn, shields, burst",
+    "punishes": "Weak rapid hits, on-kill effects",
+    "materials": [
+      "ore",
+      "crystal"
+    ],
+    "threat": {
+      "easy": 16,
+      "medium": 30,
+      "hard": 45
+    },
+    "floor": "tile.mine-floor"
+  }
+]
