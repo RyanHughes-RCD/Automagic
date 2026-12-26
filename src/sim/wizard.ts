@@ -37,14 +37,17 @@ export function spellOrder(spells: SpellDef[], style: StyleBehaviour): SpellDef[
   return [...spells].sort((a, b) => rank(a) - rank(b));
 }
 
+/** Whether there is mana for a spell, on top of what the style keeps back for control spells. */
+export function willPay(fight: Fight, spell: SpellDef): boolean {
+  const cost = fight.spellCost(spell);
+  const style = styles[fight.loadout.style].behaviour!;
+  const savesMana = cost > 0 && spell.role === 'damage' && fight.loadout.spells.some((s) => s.role === 'control');
+  return cost + (savesMana ? style.manaReserve * fight.loadout.stats.maxMana : 0) <= fight.mana;
+}
+
 /** Whether mana and the cast rule allow a spell right now. The screen uses this too. */
 export function spellReady(fight: Fight, spell: SpellDef): boolean {
-  const cost = fight.spellCost(spell);
-  if (cost > fight.mana || hpCost(fight, spell) >= fight.wizard.hp) return false;
-  const style = styles[fight.loadout.style].behaviour!;
-  const savesMana = spell.role === 'damage' && fight.loadout.spells.some((s) => s.role === 'control');
-  const reserve = savesMana ? style.manaReserve * fight.loadout.stats.maxMana : 0;
-  if (cost > 0 && fight.mana - cost < reserve) return false;
+  if (!willPay(fight, spell) || hpCost(fight, spell) >= fight.wizard.hp) return false;
   if (!conditionMet(fight, spell.when)) return false;
   if (spell.effects.every((e) => e.type === 'push')) return adjacentEnemies(fight, fight.wizard.pos).some((e) => !e.boss);
   return spell.target === 'none' || targetsFor(fight, spell).length > 0;

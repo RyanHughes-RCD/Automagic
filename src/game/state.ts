@@ -1,4 +1,4 @@
-import { getItem, getMap, kits, lootRules, tuning, type Difficulty } from '../sim/content';
+import { getEnemy, getItem, getMap, kits, lootRules, tuning, type Difficulty } from '../sim/content';
 import { buildLoadout, freshPotion, plainGear, type Kit } from '../sim/loadout';
 import { Rng } from '../sim/rng';
 import { Run, type Choice, type RunConfig } from '../sim/run';
@@ -29,6 +29,8 @@ export interface Save {
   unpack: { gear: Gear[]; potions: PotionStack[] } | null;
   /** Bosses beaten in a row, per map. Unlocks contracts. */
   deepest: Record<string, number>;
+  /** Enemies seen so far, for the bestiary and the training yard. */
+  met: string[];
   counts: { runs: number; extractions: number; deaths: number };
 }
 
@@ -36,7 +38,7 @@ export const newSave = (luck: number): Save => ({
   version: SAVE_VERSION, nextUid: 1, luck, gear: [], potions: [],
   worn: { weapon: null, armour: null, ring: null }, belt: [null, null],
   bank: { timber: 0, ore: 0, crystal: 0, herbs: 0, dust: 0, cores: 0 },
-  run: null, unpack: null, deepest: {}, counts: { runs: 0, extractions: 0, deaths: 0 },
+  run: null, unpack: null, deepest: {}, met: [], counts: { runs: 0, extractions: 0, deaths: 0 },
 });
 
 export interface Setup { map: string; difficulty: Difficulty; contract: number }
@@ -160,6 +162,7 @@ export class Game {
   saveRun() {
     const { run } = this;
     if (!run) return;
+    for (const u of run.fight?.units ?? []) if (u.kind === 'enemy' && !this.save.met.includes(u.defId)) this.save.met.push(u.defId);
     this.save.run = { config: run.config, choices: [...run.choices], check: { phase: run.phase, cleared: run.cleared, hp: Math.round(run.carry.hp * 100) } };
     this.commit();
   }
@@ -219,6 +222,9 @@ export class Game {
     save.belt = [null, null];
     save.counts.deaths++;
   }
+
+  /** Enemies the training yard can copy. */
+  dummies(): string[] { return this.save.met.filter((id) => !getEnemy(id).behaviour.boss); }
 
   /** Item level alone. Says nothing about synergy. */
   get kitRating() { return SLOTS.reduce((sum, slot) => sum + lootRules.itemRating[this.worn(slot).rarity], 0); }

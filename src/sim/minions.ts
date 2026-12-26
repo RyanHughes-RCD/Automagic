@@ -13,10 +13,6 @@ export function minionAct(fight: Fight, unit: Unit) {
   const opponents = fight.opponentsOf(unit);
   const target = unit.behaviour?.targeting === 'wizard' && !fight.outOfPatience(unit) ? fight.wizard : fight.nearest(unit.pos, opponents);
   if (!target) return;
-  if (unit.behaviour?.burrows && unit.attacksMade === 0 && fight.gap(unit.pos, target) > 1) {
-    const at = fight.freeTileNear(target.pos);
-    if (at) fight.leap(unit, at);
-  }
   const ready = fight.canAttack(unit);
 
   if (ready && chargeDue(unit) && startCharge(fight, unit, target)) return;
@@ -107,7 +103,7 @@ function startSlam(fight: Fight, unit: Unit) {
   const { width, height } = tuning.arena;
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const gap = fight.gap({ x, y }, unit);
-    if (gap > 0 && gap <= radius && fight.terrain.walkable({ x, y })) tiles.push({ x, y });
+    if (gap > 0 && gap <= radius && !'#O'.includes(fight.terrain.at({ x, y }))) tiles.push({ x, y });
   }
   unit.windup = { tiles, dir: { x: 0, y: 1 }, at: fight.now + windupSeconds * 1000 };
   fight.emit({ type: 'windup', unit: unit.id, tiles, until: unit.windup.at });
@@ -122,6 +118,7 @@ function slam(fight: Fight, unit: Unit) {
   for (const foe of fight.opponentsOf(unit)) {
     if (tiles.some((t) => same(t, foe.pos))) fight.hit(unit, foe, unit.damage * unit.behaviour!.slam!.power, 'slam');
   }
+  tiles.forEach((t) => fight.shatter(t));
 }
 
 /** Crystal Shamans spend every third action on an ally. */

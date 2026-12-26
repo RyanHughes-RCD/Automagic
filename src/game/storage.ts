@@ -1,4 +1,4 @@
-import { getEffect, getItem, getPotion } from '../sim/content';
+import { getEffect, getEnemy, getItem, getPotion } from '../sim/content';
 import { newSave, SAVE_VERSION, type Save } from './state';
 
 const KEY = 'automagic.save';
@@ -23,6 +23,7 @@ export function parseSave(text: string): Save {
   // Unknown IDs throw here, before the game relies on them.
   for (const g of [...save.gear, ...(save.unpack?.gear ?? [])]) { getItem(g.item); g.effects.forEach(getEffect); }
   for (const p of [...save.potions, ...(save.unpack?.potions ?? [])]) getPotion(p.potion);
+  save.met.forEach(getEnemy);
   return save;
 }
 

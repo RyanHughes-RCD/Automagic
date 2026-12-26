@@ -5,6 +5,7 @@ import { DebugApp } from './debug';
 import { h, icon } from './dom';
 import { mapScreen } from './map-screen';
 import { loadoutScreen, stashScreen, unpackScreen, type Context } from './menus';
+import { yardScreen } from './yard-screen';
 import { RunScreen } from './run-screen';
 import { closeSheets, confirm, openSheet } from './sheet';
 
@@ -51,11 +52,11 @@ export class App {
     if (game.save.unpack) { root.replaceChildren(h('main', { class: 'menu' }, ...unpackScreen(ctx))); return; }
     const tabs = TABS.filter((t) => t.unlocked(game));
     const tab = tabs.find((t) => t.id === this.screen);
-    const content = this.screen === 'map' ? mapScreen(ctx) : (tab ?? tabs[0]).draw(ctx);
+    const content = this.screen === 'map' ? mapScreen(ctx) : this.screen === 'yard' ? yardScreen(ctx) : (tab ?? tabs[0]).draw(ctx);
     root.replaceChildren(
       h('button', { class: 'gear-button', label: 'Settings', onclick: () => this.settings() }, '⚙\uFE0E'),
       h('main', { class: 'menu with-tabs' }, ...content),
-      h('nav', { class: 'tabs' }, ...tabs.map((t) => h('button', { pressed: t.id === (this.screen === 'map' ? 'loadout' : this.screen), onclick: () => ctx.go(t.id) }, icon(art, `tab.${t.id}`), t.name))));
+      h('nav', { class: 'tabs' }, ...tabs.map((t) => h('button', { pressed: t.id === (['map', 'yard'].includes(this.screen) ? 'loadout' : this.screen), onclick: () => ctx.go(t.id) }, icon(art, `tab.${t.id}`), t.name))));
     root.querySelector('.menu')!.scrollTop = scroll;
   }
 

@@ -268,7 +268,7 @@ export class Run {
 export function hazards(door: Door): string[] {
   if (!isFight(door.kind)) return [];
   const tiles = layouts.find((l) => l.id === door.layout)!.tiles.join('');
-  return ['#', '^', 'O', '~'].filter((t) => tiles.includes(t));
+  return ['#', '^', 'O', '~', '*'].filter((t) => tiles.includes(t));
 }
 
 export const contractBonus = (contract: number, bonus = lootRules.contracts.bonus, beyond = lootRules.contracts.perIterationBeyond) =>

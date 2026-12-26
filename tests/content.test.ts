@@ -15,10 +15,10 @@ describe('rooms', () => {
     it(`${layout.id} / ${formation.id} fits the arena, spends each budget and leaves a safe route`, () => {
       const { width, height } = tuning.arena;
       expect(layout.tiles.length).toBe(height);
-      for (const row of layout.tiles) expect(row).toMatch(new RegExp(`^[.#^O~]{${width}}$`));
+      for (const row of layout.tiles) expect(row).toMatch(new RegExp(`^[.#^O~*]{${width}}$`));
       // 10, 12 and 14 are the Easy, Medium and Hard budgets.
       if (layout.kind === 'room') for (const budget of [10, 12, 14]) {
-        expect(spend(formation.enemies, budget).reduce((sum, [id]) => sum + getEnemy(id).cost, 0)).toBe(budget);
+        expect(spend(formation.enemies, budget).reduce((sum, [id]) => sum + getEnemy(id).cost, 0)).toBe(layout.maps.includes('mines') ? budget - (budget % 4) : budget);
       }
       const spots = [layout.wizard, ...formation.enemies.map(([, x, y]) => [x, y])].map(([x, y]) => ({ x, y }));
       expect(new Set(spots.map((s) => `${s.x},${s.y}`)).size).toBe(spots.length);

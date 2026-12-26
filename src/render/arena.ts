@@ -10,7 +10,7 @@ const WIDTH = tuning.arena.width * TILE, HEIGHT = tuning.arena.height * TILE;
 const PROJECTILE_MS = 160, VFX_MS = 420, TEXT_MS = 800, LUNGE_MS = 180, CORPSE_MS = 250;
 const spellById = new Map(allSpells.map((s) => [s.id, s]));
 
-const FEATURES: Record<string, string> = { '#': 'tile.pillar', '^': 'tile.spikes', O: 'tile.pit', '~': 'tile.bramble' };
+const FEATURES: Record<string, string> = { '#': 'tile.pillar', '^': 'tile.spikes', O: 'tile.pit', '~': 'tile.bramble', '*': 'tile.crystal' };
 
 interface Effect { start: number; length: number; draw: (progress: number) => void }
 
@@ -18,6 +18,8 @@ interface Effect { start: number; length: number; draw: (progress: number) => vo
 export class ArenaView {
   private readonly ctx: CanvasRenderingContext2D;
   private scale = 0;
+  /** Set per map. */
+  floor = 'tile.forest-floor';
   private effects: Effect[] = [];
   private seen = 0;
   private lastHit = new Map<number, number>();
@@ -69,13 +71,13 @@ export class ArenaView {
     this.readEvents(fight);
     const { ctx, art } = this;
     for (let y = 0; y < tuning.arena.height; y++) for (let x = 0; x < tuning.arena.width; x++) {
-      art.draw(ctx, 'tile.forest-floor', x * TILE, y * TILE, (x * 7 + y * 5 + x * y) % 4);
+      art.draw(ctx, this.floor, x * TILE, y * TILE, (x * 7 + y * 5 + x * y) % 4);
       const feature = FEATURES[fight.terrain.at({ x, y })];
       if (feature) art.draw(ctx, feature, x * TILE, y * TILE, feature === 'tile.spikes' ? ['down', 'warning', 'up'].indexOf(spikes(time).state) : 0);
     }
     for (const p of fight.poisonTiles) art.draw(ctx, 'tile.poison', p.at.x * TILE, p.at.y * TILE);
     this.drawWarnings(fight, time);
-    const visible = fight.units.filter((u) => u.alive || time - (this.died.get(u.id) ?? 0) < CORPSE_MS);
+    const visible = fight.units.filter((u) => !u.buried && (u.alive || time - (this.died.get(u.id) ?? 0) < CORPSE_MS));
     for (const unit of visible) this.at.set(unit.id, this.position(unit, time));
     visible.sort((a, b) => this.at.get(a.id)!.y - this.at.get(b.id)!.y || a.id - b.id);
     for (const unit of visible) this.drawUnit(unit, time);
@@ -97,8 +99,10 @@ export class ArenaView {
   private position(unit: Unit, time: number): Vec {
     const length = unit.stepEnd - unit.stepStart;
     const p = length > 0 ? Math.min(1, Math.max(0, (time - unit.stepStart) / length)) : 1;
-    let x = (unit.from.x + (unit.pos.x - unit.from.x) * p) * TILE;
-    let y = (unit.from.y + (unit.pos.y - unit.from.y) * p) * TILE;
+    // Big units are measured from the middle, as if they stood on one tile there.
+    const middle = ((unit.size - 1) * TILE) / 2;
+    let x = (unit.from.x + (unit.pos.x - unit.from.x) * p) * TILE + middle;
+    let y = (unit.from.y + (unit.pos.y - unit.from.y) * p) * TILE + middle;
     const since = time - (this.lastAttack.get(unit.id) ?? -Infinity);
     if (since < LUNGE_MS && unit.range === 1) {
       const reach = Math.sin((since / LUNGE_MS) * Math.PI) * 10;
@@ -114,24 +118,25 @@ export class ArenaView {
     const since = time - (this.lastAttack.get(unit.id) ?? -Infinity);
     const attacking = since < 320;
     const walking = time < unit.stepEnd;
+    const middle = ((unit.size - 1) * TILE) / 2;
     const frame = attacking ? Math.floor(since / 80) : walking ? Math.floor(time / 100) : 0;
     if (unit.elite || unit.boss) {
       ctx.strokeStyle = unit.boss ? '#ff3b5c' : '#ff9b3d';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.ellipse(x + TILE / 2, y + TILE - 9, 20, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + TILE / 2, y + TILE / 2 + 15 * unit.size, 20 * unit.size, 8 * unit.size, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.save();
     if (!unit.alive) ctx.globalAlpha = Math.max(0, 1 - (time - this.died.get(unit.id)!) / CORPSE_MS);
     else if (time - (this.lastHit.get(unit.id) ?? -Infinity) < 90) ctx.globalAlpha = 0.45;
-    this.art.draw(ctx, `${unit.art}.${attacking ? 'attack' : 'walk'}`, x, y, frame, unit.facing);
+    this.art.draw(ctx, `${unit.art}.${attacking ? 'attack' : 'walk'}`, x - middle, y - middle, frame, unit.facing);
     ctx.restore();
     if (unit.alive && unit.shield > 0) {
       ctx.strokeStyle = '#8fc7ff';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(x + TILE / 2, y + TILE / 2 - 2, 21, 0, Math.PI * 2);
+      ctx.arc(x + TILE / 2, y + TILE / 2 - 2, 21 * unit.size, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
@@ -139,7 +144,7 @@ export class ArenaView {
   private drawBars(unit: Unit, fight: Fight, time: number) {
     const { ctx } = this;
     const { x, y } = this.at.get(unit.id)!;
-    const width = 32, left = x + 8, top = y + 1;
+    const width = 32 * unit.size, left = x + (TILE - width) / 2, top = y + 1 - ((unit.size - 1) * TILE) / 2;
     ctx.fillStyle = '#0c1012';
     ctx.fillRect(left - 1, top - 1, width + 2, 5);
     ctx.fillStyle = unit.kind === 'enemy' ? '#e3574f' : unit.kind === 'summon' ? '#6fe3c1' : '#7ddc6a';
@@ -151,8 +156,23 @@ export class ArenaView {
     const icons: string[] = [];
     if (unit.shield > 0) icons.push('status.shield');
     if (unit.stunnedUntil > Math.max(time, fight.now)) icons.push('status.stun');
+    if (unit.frozenUntil > fight.now) icons[icons.length - 1] = 'status.freeze';
     if (unit.poison) icons.push('status.poison');
-    icons.forEach((id, i) => this.art.draw(ctx, id, this.snap(x + TILE / 2 - icons.length * 8 + i * 16), Math.max(0, y - 16)));
+    if (unit.burn) icons.push('status.burn');
+    if (fight.isSlowed(unit)) icons.push('status.slow');
+    if (unit.rootedUntil > fight.now) icons.push('status.root');
+    const first = x + TILE / 2 - icons.length * 8, row = Math.max(0, top - 17);
+    icons.forEach((id, i) => {
+      this.art.draw(ctx, id, this.snap(first + i * 16), row);
+      if (id !== 'status.burn') return;
+      ctx.font = '700 10px ui-rounded, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#0c1012';
+      ctx.strokeText(String(unit.burn!.stacks), first + i * 16 + 17, row + 16);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(unit.burn!.stacks), first + i * 16 + 17, row + 16);
+    });
   }
 
   // --- Effects from simulation events --------------------------------------
@@ -190,9 +210,16 @@ export class ArenaView {
         break;
       case 'death': this.died.set(e.unit, e.t); break;
       case 'pit': this.text(e.t, () => ({ x: e.at.x * TILE, y: e.at.y * TILE }), 'Pit!', '#ffd23e', 0); break;
+      case 'blast':
+        this.vfx(e.t, 'vfx.solar-flare', () => ({ x: e.at.x * TILE, y: e.at.y * TILE }));
+        this.text(e.t, () => ({ x: e.at.x * TILE, y: e.at.y * TILE }), 'Crash!', '#e6b0ff', 0);
+        break;
+      case 'surface': this.text(e.t, () => this.at.get(e.unit), 'Surfaces!', '#ffd23e', -14); break;
+      case 'proc': this.text(e.t, () => this.at.get(e.unit), e.text, '#ffd23e', -28); break;
+      case 'heal': if (e.amount >= 1 && !fight.belt.some((b) => b.potion.name === e.by)) this.text(e.t, () => this.at.get(e.unit), `+${Math.round(e.amount)}`, '#7ddc6a', -6, 14); break;
       case 'charge':
         this.lastAttack.set(e.unit, e.t);
-        this.text(e.t, () => this.at.get(e.unit), e.stunned ? 'Stunned!' : 'Charge!', '#ffd23e', -14);
+        this.text(e.t, () => this.at.get(e.unit), e.stunned ? 'Stunned!' : fight.units[e.unit].behaviour?.slam ? 'Slam!' : 'Charge!', '#ffd23e', -14);
         break;
       case 'potion': this.text(e.t, () => this.at.get(wizard.id), `Potion +${Math.round(e.healed)}`, '#7ddc6a', -28); break;
       default: break;

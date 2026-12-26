@@ -95,6 +95,19 @@ With the doc's numbers, the Spellsword and Skull cleared every Easy Forest run, 
 | Unreadable saves | Set aside under a second key, never overwritten. |
 | Third slot, mid-run equipping | Ring, and not allowed. Both are the doc's defaults. |
 
+## Milestone 4: Mines and difficulties
+
+| Topic | Decision |
+| --- | --- |
+| Unstable crystal | Blocks movement, not shots. It explodes when a shot crosses it, a unit is pushed into it, or an area attack reaches it. The blast hurts everyone, sets off nearby crystals, and leaves plain floor. Its 20 damage is the same at every difficulty. |
+| Hazard kills | Spikes and crystals count as the wizard's own kills, as pits do. |
+| Mines budgets | Every Mines enemy costs 4, so budgets of 10, 12 and 14 buy two, three and three enemies. |
+| Tunneller | Can't be seen, hit or bumped into while underground. |
+| Deep Golem | Slams when the wizard is within 2 tiles on its fifth attack. Pits and pillars are safe from it, but nobody stands there. |
+| Kit rating | Common 3, Uncommon 5, Rare 8, Legendary 11, Exotic 14, Celestial 18, added over three items. The starter kit rates 9 against Easy Forest's 10. |
+| Training yard | Averages 12 practice fights of up to 30 seconds. Mana "runs out" when no damage or summoning spell can be paid for. |
+| Root Snare | Skips enemies that can already hit the wizard, because roots don't stop attacks. |
+
 ## Project
 
 - **Tools:** TypeScript, Vite, Canvas 2D and Vitest, because the repo was empty.

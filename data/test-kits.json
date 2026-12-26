@@ -1,0 +1,15 @@
+[
+  { "id": "necromancer", "name": "Necromancer", "weapon": "necromancers-skull", "armour": "gravewoven-robe", "ring": "ring-of-the-pact" },
+  { "id": "spellsword", "name": "Spellsword", "weapon": "runed-spellsword", "armour": "runeplate", "ring": "bloodstone-ring" },
+  { "id": "reaper", "name": "Reaper", "weapon": "tome-of-last-rites", "armour": "cinder-cloak", "ring": "bloodstone-ring" },
+  { "id": "storm", "name": "Storm", "weapon": "storm-rod", "armour": "stormchasers-oilskin", "ring": "echo-ring" },
+  { "id": "fire", "name": "Fire", "weapon": "ember-staff", "armour": "cinder-cloak", "ring": "kindled-signet" },
+  { "id": "frost", "name": "Frost", "weapon": "frostbitten-sceptre", "armour": "frostweave-mantle", "ring": "winters-promise" },
+  { "id": "arcane", "name": "Arcane", "weapon": "moonglass-orb", "armour": "darkmoon-mageplate", "ring": "manaflow-ring" },
+  { "id": "guardian", "name": "Guardian", "weapon": "mountainheart-maul", "armour": "tortoiseshell-aegis", "ring": "gargoyles-eye" },
+  { "id": "thornwall", "name": "Rootstaff", "weapon": "gnarled-rootstaff", "armour": "tortoiseshell-aegis", "ring": "oakheart-band" },
+  { "id": "plague", "name": "Plague", "weapon": "plaguebearers-censer", "armour": "butchers-apron", "ring": "headsmans-loop" },
+  { "id": "swarm", "name": "Swarm", "weapon": "beekeepers-crook", "armour": "gravewoven-robe", "ring": "shepherds-bell" },
+  { "id": "gravedigger", "name": "Gravedigger", "weapon": "gravediggers-spade", "armour": "wolfhide-wrap", "ring": "duelists-knot" },
+  { "id": "unmatched", "name": "Unmatched", "weapon": "ember-staff", "armour": "frostweave-mantle", "ring": "shepherds-bell" }
+]

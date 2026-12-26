@@ -384,6 +384,1095 @@
           ]
         }
       ]
+    },
+    {
+      "id": "crossroads",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        "##...##",
+        ".......",
+        "...^...",
+        ".......",
+        "##...##",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 1],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "archers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "toads",
+          "enemies": [
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "bog",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["spore-toad", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone-ring",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        "...#...",
+        ".#...#.",
+        ".......",
+        ".#...#.",
+        "...#...",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "flanks",
+          "enemies": [
+            ["thornling", 0, 1],
+            ["thornling", 6, 1],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0],
+            ["thornling", 4, 0]
+          ]
+        },
+        {
+          "id": "mixed",
+          "enemies": [
+            ["briar-archer", 1, 0],
+            ["briar-archer", 5, 0],
+            ["spore-toad", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        },
+        {
+          "id": "toads",
+          "enemies": [
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "snipers",
+          "enemies": [
+            ["briar-archer", 0, 0],
+            ["briar-archer", 6, 0],
+            ["thornling", 3, 1],
+            ["thornling", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bog-path",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        "~~~.~~~",
+        "~O~.~O~",
+        "~~~.~~~",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "bog",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["spore-toad", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        },
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 1],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "archers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "mixed",
+          "enemies": [
+            ["briar-archer", 1, 0],
+            ["briar-archer", 5, 0],
+            ["spore-toad", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narrow-pass",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        "O.....O",
+        "OO...OO",
+        "O.....O",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 1],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "flanks",
+          "enemies": [
+            ["thornling", 0, 1],
+            ["thornling", 6, 1],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0],
+            ["thornling", 4, 0]
+          ]
+        },
+        {
+          "id": "toads",
+          "enemies": [
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "archers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spike-ring",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".^^.^^.",
+        ".......",
+        ".#.O.#.",
+        ".......",
+        ".^...^.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "mixed",
+          "enemies": [
+            ["briar-archer", 1, 0],
+            ["briar-archer", 5, 0],
+            ["spore-toad", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        },
+        {
+          "id": "rush",
+          "enemies": [
+            ["thornling", 3, 1],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0],
+            ["thornling", 0, 1]
+          ]
+        },
+        {
+          "id": "snipers",
+          "enemies": [
+            ["briar-archer", 0, 0],
+            ["briar-archer", 6, 0],
+            ["thornling", 3, 1],
+            ["thornling", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        },
+        {
+          "id": "bog",
+          "enemies": [
+            ["spore-toad", 2, 0],
+            ["spore-toad", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallen-trunk",
+      "kind": "room",
+      "maps": [
+        "forest"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".####..",
+        ".......",
+        "..####.",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "archers",
+          "enemies": [
+            ["briar-archer", 2, 0],
+            ["briar-archer", 4, 0],
+            ["thornling", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "flanks",
+          "enemies": [
+            ["thornling", 0, 1],
+            ["thornling", 6, 1],
+            ["thornling", 0, 0],
+            ["thornling", 6, 0],
+            ["thornling", 3, 0],
+            ["thornling", 2, 0],
+            ["thornling", 4, 0]
+          ]
+        },
+        {
+          "id": "toads",
+          "enemies": [
+            ["spore-toad", 3, 1],
+            ["thornling", 1, 1],
+            ["thornling", 5, 1],
+            ["thornling", 1, 0],
+            ["thornling", 5, 0],
+            ["thornling", 3, 0]
+          ]
+        },
+        {
+          "id": "snipers",
+          "enemies": [
+            ["briar-archer", 0, 0],
+            ["briar-archer", 6, 0],
+            ["thornling", 3, 1],
+            ["thornling", 3, 0],
+            ["thornling", 2, 1],
+            ["thornling", 4, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-shaft",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 4,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crystal-row",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".*...*.",
+        ".......",
+        ".*...*.",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support-beams",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".#...#.",
+        ".......",
+        ".#...#.",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collapsed-floor",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".OO.OO.",
+        ".......",
+        "O.....O",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powder-keg",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        "..*.*..",
+        ".......",
+        ".*...*.",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ore-cart-track",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        "#..^..#",
+        "...^...",
+        "...^...",
+        "...^...",
+        "#.....#",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geode",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".#.*.#.",
+        ".......",
+        "*.....*",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sinkhole",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        "..O.O..",
+        ".OO.OO.",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spiked-gallery",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        "^^...^^",
+        ".......",
+        "..#.#..",
+        ".......",
+        "^.....^",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twin-veins",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".*...*.",
+        ".......",
+        "##...##",
+        ".......",
+        ".*...*.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "wall",
+          "enemies": [
+            ["rock-beetle", 1, 1],
+            ["rock-beetle", 5, 1],
+            ["crystal-shaman", 3, 0]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-bridge",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        "OOO.OOO",
+        ".......",
+        ".#...#.",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "escort",
+          "enemies": [
+            ["rock-beetle", 3, 1],
+            ["crystal-shaman", 1, 0],
+            ["rock-beetle", 5, 0]
+          ]
+        },
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broken-pillars",
+      "kind": "room",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".##.##.",
+        ".......",
+        "*..O..*",
+        ".......",
+        ".#...#.",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "ambush",
+          "enemies": [
+            ["tunneller", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        },
+        {
+          "id": "ritual",
+          "enemies": [
+            ["crystal-shaman", 3, 1],
+            ["tunneller", 1, 0],
+            ["crystal-shaman", 5, 0]
+          ]
+        },
+        {
+          "id": "undermine",
+          "enemies": [
+            ["tunneller", 1, 1],
+            ["crystal-shaman", 5, 1],
+            ["rock-beetle", 3, 0]
+          ]
+        },
+        {
+          "id": "shell-line",
+          "enemies": [
+            ["rock-beetle", 2, 0],
+            ["tunneller", 4, 0],
+            ["rock-beetle", 3, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem-hall",
+      "kind": "boss",
+      "maps": [
+        "mines"
+      ],
+      "weight": 1,
+      "wizard": [3, 8],
+      "tiles": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "#.....#",
+        ".......",
+        "*.....*",
+        ".......",
+        "......."
+      ],
+      "formations": [
+        {
+          "id": "deep-golem",
+          "enemies": [
+            ["deep-golem", 3, 1]
+          ]
+        }
+      ]
     }
   ]
 }

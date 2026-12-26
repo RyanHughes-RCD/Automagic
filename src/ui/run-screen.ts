@@ -1,4 +1,4 @@
-import { getItem, getPotion } from '../sim/content';
+import { getItem, getMap, getPotion } from '../sim/content';
 import { hazards, type Door, type DoorKind, type Run } from '../sim/run';
 import type { Art } from '../render/manifest';
 import { h, icon } from './dom';
@@ -16,7 +16,7 @@ const DOORS: Record<DoorKind | 'unknown', { name: string; text: string }> = {
   boss: { name: 'Boss', text: 'The end of this map' },
   unknown: { name: 'Unknown', text: 'Could be anything' },
 };
-const HAZARDS: Record<string, string> = { '#': 'hazard.pillar', '^': 'hazard.spikes', O: 'hazard.pit', '~': 'hazard.bramble' };
+const HAZARDS: Record<string, string> = { '#': 'hazard.pillar', '^': 'hazard.spikes', O: 'hazard.pit', '~': 'hazard.bramble', '*': 'hazard.crystal' };
 
 /** Doors, gates and the recap around each fight. `onChange` fires after every room and decision. */
 export class RunScreen {
@@ -38,7 +38,7 @@ export class RunScreen {
     this.between.hidden = fighting;
     if (fighting) {
       this.panel.start(run.fight!, {
-        caption: this.where(), buttons: [],
+        caption: this.where(), floor: getMap(run.config.map).floor, buttons: [],
         onOver: () => {
           const { won, text } = this.result();
           this.panel.overlay.replaceChildren(h('div', { class: `banner ${won ? 'won' : 'lost'}` }, h('b', null, won ? 'Room cleared' : 'You died'), h('span', null, text),

@@ -1,5 +1,6 @@
 import { kitWith, type Kit } from '../src/sim/loadout';
 import { Run, type Door } from '../src/sim/run';
+import type { Difficulty } from '../src/sim/content';
 import { Rng } from '../src/sim/rng';
 
 export type Policy = 'random' | 'careful';
@@ -12,12 +13,12 @@ function careful(run: Run): number {
   return run.doors.reduce((best, d, i) => (score(d) > score(run.doors[best]) ? i : best), 0);
 }
 
-export function playRun(kit: Kit, seed: number, policy: Policy): Run {
-  const run = new Run({ seed, kit, map: 'forest' });
+export function playRun(kit: Kit, seed: number, policy: Policy, on: { map?: string; difficulty?: Difficulty; bosses?: number } = {}): Run {
+  const run = new Run({ seed, kit, map: on.map ?? 'forest', difficulty: on.difficulty });
   const rng = new Rng(seed ^ 0x5bd1e995);
   while (run.phase !== 'dead' && run.phase !== 'extracted') {
     if (run.phase === 'fight') run.finishFight();
-    else if (run.phase === 'gate') run.choose(run.atBoss ? 'extract' : 'push');
+    else if (run.phase === 'gate') run.choose(run.atBoss && run.bossesBeaten >= (on.bosses ?? 1) ? 'extract' : 'push');
     else run.choose({ door: policy === 'careful' ? careful(run) : Math.floor(rng.next() * run.doors.length) });
   }
   return run;

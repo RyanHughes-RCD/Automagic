@@ -162,3 +162,10 @@ button[disabled] { opacity: 0.45; cursor: default; }
 .menu { gap: 8px; }
 .item { min-height: 48px; padding-block: 3px; }
 .menu > .list { gap: 5px; }
+.foot { margin-top: auto; } .foot .primary { flex: 1.6; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; }
+.numbers div { padding: 8px 4px; border-radius: 8px; background: #070b0c; }
+.numbers b { display: block; font-size: 20px; }
+.numbers small { color: var(--quiet); font-size: 12px; }
+.beast { display: flex; gap: 10px; align-items: center; }
+.portrait { width: 48px; height: 48px; overflow: hidden; flex: none; image-rendering: pixelated; background-size: auto; }

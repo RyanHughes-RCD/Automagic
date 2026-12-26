@@ -86,7 +86,8 @@
       "damage": 12
     },
     "pitShareForToughEnemies": 0.4,
-    "brambleStepMultiplier": 2
+    "brambleStepMultiplier": 2,
+    "crystalDamage": 20
   },
   "poisonLingerSeconds": 4,
   "elite": {

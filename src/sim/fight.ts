@@ -27,6 +27,8 @@ export interface FightConfig {
   carry?: Carry;
   boons?: BoonDef[];
   modifiers?: ModifierDef[];
+  /** A practice fight against copies of one enemy. */
+  yard?: { enemy: string; count: number };
   /** Damage earned earlier in the run: 0.05 is +5%. */
   runDamage?: number;
 }
@@ -128,7 +130,10 @@ export class Fight {
       const unit = s.raisedFrom ? this.addRaised(s.raisedFrom, s.hp, at) : this.addSummon(getSummon(s.defId), at);
       unit.hp = Math.min(unit.maxHp, s.hp);
     }
-    this.placeEnemies(room.kind, formation, place);
+    if (config.yard) {
+      const spots = [place(3, 3), place(1, 2), place(5, 2)];
+      for (let i = 0; i < config.yard.count; i++) this.addEnemy(getEnemy(config.yard.enemy), spots[i]);
+    } else this.placeEnemies(room.kind, formation, place);
     const shield = this.value('room-shield') + this.value('room-shield-share') * stats.maxHp;
     if (shield) this.addShield(this.wizard, shield);
     drinkAtStart(this);
@@ -165,7 +170,7 @@ export class Fight {
       attackMs: u.attackSeconds * 1000, stepMs: u.stepSeconds * 1000,
       nextAttack: this.now, nextStep: this.now, stunnedUntil: 0, stunImmuneUntil: 0, frozenUntil: 0, rootedUntil: 0, alive: true,
       elite: false, boss: false, behaviour: null, attacksMade: 0, poison: null, burn: null, slow: null, slowedHits: 0,
-      windup: null, calledHelp: false, spikedIn: -1, expires: null, raisedFrom: null,
+      windup: null, buried: false, calledHelp: false, spikedIn: -1, expires: null, raisedFrom: null,
     };
     this.units.push(unit);
     return unit;
@@ -187,6 +192,7 @@ export class Fight {
     });
     unit.elite = elite;
     unit.boss = !!def.behaviour.boss;
+    unit.buried = !!def.behaviour.burrows;
     unit.behaviour = def.behaviour;
     if (elite) unit.name = `Elite ${def.name}`;
     unit.armour += this.modifier('enemy-armour');
@@ -251,7 +257,7 @@ export class Fight {
     return unit.size === 1 ? distance(from, unit.pos) : Math.min(...this.tilesOf(unit).map((t) => distance(from, t)));
   }
   isOccupied(v: Vec, except?: Unit): boolean {
-    return this.units.some((u) => u.alive && u !== except && (u.size === 1 ? same(u.pos, v) : this.tilesOf(u).some((t) => same(t, v))));
+    return this.units.some((u) => u.alive && u !== except && !u.buried && (u.size === 1 ? same(u.pos, v) : this.tilesOf(u).some((t) => same(t, v))));
   }
   isFree(v: Vec): boolean { return this.terrain.walkable(v) && !this.isOccupied(v); }
   /** Whether a whole unit fits on a tile. */
@@ -287,7 +293,15 @@ export class Fight {
     return this.units.filter((u) => u.alive && !this.isBuried(u) && (u.kind === 'enemy') !== (unit.kind === 'enemy'));
   }
   /** Tunnellers can't be touched until they surface. */
-  isBuried(unit: Unit) { return !!unit.behaviour?.burrows && unit.attacksMade === 0 && this.now < unit.behaviour.burrows * 1000; }
+  isBuried(unit: Unit) { return unit.buried; }
+  /** The ground opens beside the wizard. */
+  private surface(unit: Unit) {
+    const at = this.freeTileNear(this.wizard.pos);
+    unit.buried = false;
+    if (at) { unit.pos = at; unit.from = at; }
+    unit.facing = directionTo(unit.pos, this.wizard.pos);
+    this.emit({ type: 'surface', unit: unit.id });
+  }
   /** Nearest by steps. Ties go to the oldest unit, so the wizard comes first. */
   nearest(from: Vec, list: Unit[]): Unit | undefined {
     let best: Unit | undefined;
@@ -359,10 +373,11 @@ export class Fight {
     this.spendAttack(unit);
     unit.attacksMade++;
     this.emit({ type: 'attack', unit: unit.id, target: target.id });
-    if (unit !== this.wizard) { this.hit(unit, target, unit.damage, 'basic'); return; }
+    if (unit !== this.wizard) { this.hit(unit, target, unit.damage, 'basic'); this.shotThrough(unit.pos, target.pos); return; }
 
     const damage = this.power * tuning.wizard.basicAttackPower;
     this.hit(unit, target, damage, 'basic');
+    this.shotThrough(unit.pos, target.pos);
     this.gainMana(tuning.wizard.manaPerBasicHit + this.value('mana-per-hit'));
     const splash = this.value('melee-splash');
     if (splash && unit.range === 1) {
@@ -375,6 +390,24 @@ export class Fight {
     const haste = this.perk('haste-per-attack');
     if (haste) this.bonusHaste = Math.min(haste.max!, this.bonusHaste + haste.value);
     this.afterAction();
+  }
+
+  /** Shots set off every unstable crystal they cross. */
+  shotThrough(from: Vec, to: Vec) { for (const at of this.terrain.crossed(from, to, '*')) this.shatter(at); }
+  /** An unstable crystal explodes, along with any others it reaches. */
+  shatter(at: Vec) {
+    if (this.outcome || this.terrain.at(at) !== '*') return;
+    this.terrain.clear(at);
+    this.emit({ type: 'blast', at });
+    const near = (v: Vec) => Math.abs(v.x - at.x) <= 1 && Math.abs(v.y - at.y) <= 1;
+    for (const unit of [...this.units]) {
+      if (unit.alive && !unit.buried && this.tilesOf(unit).some(near)) this.hit(null, unit, tuning.terrain.crystalDamage, 'Unstable crystal', { kind: 'hazard' });
+    }
+    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) this.shatter(add(at, { x, y }));
+  }
+  /** Area attacks set off crystals too. */
+  shatterWithin(at: Vec, reaches: (v: Vec) => boolean) {
+    for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) { const v = add(at, { x, y }); if (reaches(v)) this.shatter(v); }
   }
 
   /** Runs after every wizard attack or spell. */
@@ -456,7 +489,7 @@ export class Fight {
     const dealt = absorbed + hpLost;
 
     if (target === wizard) this.afterWizardHit(source, dealt, by, kind);
-    else if (target.hp <= 0) this.kill(target, mine ? by : source?.name ?? by, mine || (source?.kind === 'summon' && this.value('soul-tether') > 0));
+    else if (target.hp <= 0) this.kill(target, mine ? by : source?.name ?? by, mine || kind === 'hazard' || (source?.kind === 'summon' && this.value('soul-tether') > 0));
     else if (mine) this.afterHit(target);
     if (mine && this.value('vampiric')) this.heal(dealt * this.value('vampiric'), 'vampiric');
     if (target.alive && target.behaviour?.callsAtHalf && !target.calledHelp && target.hp <= target.maxHp / 2) this.callHelp(target);
@@ -696,6 +729,7 @@ export class Fight {
       unit.hp -= survives ? unit.maxHp * tuning.terrain.pitShareForToughEnemies : unit.hp;
       if (unit.hp <= 0) this.kill(unit, 'pit');
     } else if (collided) {
+      this.shatter(add(unit.pos, dir));
       this.hit(this.wizard, unit, this.power * tuning.push.collisionPower, 'collision', { kind: 'collision' });
     }
   }
@@ -708,7 +742,8 @@ export class Fight {
     this.now += TICK_MS;
     for (let i = 0; i < this.units.length && !this.outcome; i++) {
       const unit = this.units[i];
-      if (!unit.alive || this.isStunned(unit) || this.isBuried(unit)) continue;
+      if (unit.alive && unit.buried && this.now >= unit.behaviour!.burrows! * 1000) this.surface(unit);
+      if (!unit.alive || unit.buried || unit.behaviour?.still || this.isStunned(unit)) continue;
       if (unit === this.wizard) actWizard(this);
       else minionAct(this, unit);
     }

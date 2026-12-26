@@ -47,7 +47,7 @@ export function targetAllowed(fight: Fight, spell: SpellDef, target: Unit): bool
   switch (when?.type) {
     case 'target-burn': return (target.burn?.stacks ?? 0) >= when.min;
     case 'target-hp-below': return target.hp < target.maxHp * when.share;
-    case 'target-not-rooted': return !target.boss && target.rootedUntil <= fight.now;
+    case 'target-not-rooted': return !target.boss && target.rootedUntil <= fight.now && fight.gap(fight.wizard.pos, target) > target.range;
     case 'target-not-poisoned': return !target.poison;
     default: return true;
   }
@@ -112,6 +112,13 @@ function apply(fight: Fight, spell: SpellDef, target: Unit | null, aboveHalf: bo
   for (const effect of spell.effects) {
     if (fight.outcome) return;
     applyEffect(fight, spell, effect, target, cast, units, aboveHalf, extraSummon);
+  }
+  const { pos } = fight.wizard;
+  for (const effect of spell.effects) {
+    if (effect.type !== 'damage') continue;
+    if (effect.to === 'area' && target) fight.shatterWithin(target.pos, (v) => near(v, target.pos));
+    if (effect.to === 'within' || effect.to === 'adjacent') fight.shatterWithin(pos, (v) => distance(v, pos) <= (effect.radius ?? 1));
+    if (target && spell.target === 'enemy-in-range') fight.shotThrough(pos, target.pos);
   }
 }
 

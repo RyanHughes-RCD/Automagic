@@ -9,7 +9,7 @@ const SPEEDS = [1, 2, 4];
 /** Lets the last hit finish drawing before the result covers it. */
 const SETTLE_MS = 700;
 
-export interface FightOptions { caption: string; buttons: { text: string; onclick: () => void }[]; onOver?: () => void }
+export interface FightOptions { caption: string; floor?: string; buttons: { text: string; onclick: () => void }[]; onOver?: () => void }
 
 /** Plays one fight: HUD, arena and speed controls. Runs and test fights share it. */
 export class FightPanel {
@@ -46,6 +46,7 @@ export class FightPanel {
     this.overlay.replaceChildren();
     this.overlay.hidden = true;
     this.view.reset();
+    this.view.floor = options.floor ?? 'tile.forest-floor';
     this.drawSpeeds();
     this.buildHud(fight, options.caption);
     this.actions.replaceChildren(...options.buttons.map((b) => h('button', { onclick: b.onclick }, b.text)));
@@ -88,8 +89,8 @@ export class FightPanel {
       mana.fill.style.width = `${(100 * fight.mana) / stats.maxMana}%`;
       mana.text.textContent = `Mana ${Math.floor(fight.mana)} / ${stats.maxMana}`;
       for (const s of spellSlots) {
-        s.fill.style.height = `${100 - Math.min(100, (100 * fight.mana) / s.spell.mana)}%`;
-        s.text.textContent = String(s.spell.mana);
+        s.fill.style.height = `${100 - Math.min(100, (100 * fight.mana) / Math.max(1, fight.spellCost(s.spell)))}%`;
+        s.text.textContent = String(Math.round(fight.spellCost(s.spell)));
         s.box.classList.toggle('ready', spellReady(fight, s.spell));
       }
       for (const p of potionSlots) {

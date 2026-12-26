@@ -10,7 +10,8 @@
     "test": "vitest run",
     "sim": "tsx tools/simulate.ts",
     "art:placeholders": "tsx tools/make-placeholders.ts",
-    "art:list": "tsx tools/list-placeholders.ts"
+    "art:list": "tsx tools/list-placeholders.ts",
+    "sim:matchups": "tsx tools/matchups.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

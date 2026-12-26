@@ -82,6 +82,8 @@ export interface EnemyDef {
   id: string; name: string; map: string; hp: number; damage: number;
   attackSeconds: number; stepSeconds: number; range: number; armour: number; cost: number; art: string;
   behaviour: EnemyBehaviour;
+  /** For the bestiary. */
+  text: string;
   size?: number;
 }
 export interface EnemyBehaviour {
@@ -98,6 +100,8 @@ export interface EnemyBehaviour {
   charge?: { every: number; power: number; windupSeconds: number; pillarStunSeconds: number };
   /** Seconds spent underground before it surfaces beside the wizard. */
   burrows?: number;
+  /** Never moves or attacks. */
+  still?: boolean;
   /** Every Nth action shields an ally instead. */
   shieldsAlly?: { every: number; amount: number };
   /** Every Nth attack slams every tile within `radius`. */
@@ -160,6 +164,8 @@ export interface Unit {
   /** What a raised enemy used to be. */
   raisedFrom: string | null;
   /** A heavy attack being wound up. Stuns cancel it. */
+  /** Tunnellers start underground. */
+  buried: boolean;
   windup: { tiles: Vec[]; dir: Vec; at: number } | null;
   calledHelp: boolean;
   /** Last spike cycle that hurt this unit. */
@@ -183,6 +189,8 @@ export type FightEvent = { t: number } & (
   | { type: 'heal'; unit: number; amount: number; by: string }
   | { type: 'status'; unit: number; status: 'burn' | 'slow' | 'freeze' | 'root' | 'poison' }
   | { type: 'proc'; unit: number; text: string }
+  | { type: 'blast'; at: Vec }
+  | { type: 'surface'; unit: number }
   | { type: 'end'; won: boolean }
 );
 /** Omit that keeps each member of the union separate. */

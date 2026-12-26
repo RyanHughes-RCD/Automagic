@@ -73,7 +73,7 @@ export function loadoutScreen(ctx: Context): Node[] {
     h('div', { class: 'sets' }, ...loadout.sets.map(({ tag, count, set }) => h('p', { class: count >= 2 ? '' : 'quiet' },
       h('b', null, `${set.name} ${count}/3`), ` ${count >= 2 ? set.two.text : `One more: ${set.two.text}`}`,
       count === 2 && h('span', { class: 'quiet' }, `. One more: ${set.three.text}`), count >= 3 && `. ${sets[tag].three.text}`))),
-    h('button', { class: 'primary', onclick: () => ctx.go('map') }, 'Choose a map'),
+    h('div', { class: 'row foot' }, h('button', { onclick: () => ctx.go('yard') }, 'Test this kit'), h('button', { class: 'primary', onclick: () => ctx.go('map') }, 'Choose a map')),
   ];
 }
 

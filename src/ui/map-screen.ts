@@ -4,6 +4,7 @@ import type { Setup } from '../game/state';
 import { h } from './dom';
 import type { Context } from './menus';
 import { confirm } from './sheet';
+import { openBestiary } from './yard-screen';
 
 const setup: Setup = { map: 'forest', difficulty: 'easy', contract: 0 };
 const DIFFICULTIES = Object.keys(tuning.difficulty) as Difficulty[];
@@ -25,6 +26,7 @@ export function mapScreen(ctx: Context): Node[] {
       h('b', null, m.name), h('small', { class: 'quiet' }, `${m.materials.join(' and ')}`)))),
     h('div', { class: 'info' }, h('p', null, `${map.text}.`),
       h('p', null, h('b', { class: 'up' }, 'Favours '), map.favours.toLowerCase()), h('p', null, h('b', { class: 'down' }, 'Punishes '), map.punishes.toLowerCase())),
+    h('button', { onclick: () => openBestiary(ctx, setup.map) }, 'Enemies met here'),
     h('div', { class: 'row' }, ...DIFFICULTIES.map((d) => h('button', { pressed: d === setup.difficulty, onclick: pick({ difficulty: d }) }, tuning.difficulty[d].name))),
     h('div', { class: 'versus' }, h('div', null, h('small', null, 'Map threat'), h('b', null, String(map.threat[setup.difficulty]))),
       h('div', null, h('small', null, 'Your kit rating'), h('b', null, String(game.kitRating)))),
