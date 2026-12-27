@@ -160,6 +160,7 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Elder Stag size | Its art is 96 px tall, but it still fills one tile in the rules. It turns see-through while the wizard is behind it, and sinks a little in the top row so its head stays on screen. |
 | Forest scenery | The ground is drawn in code from noise, because PixelLab's versions came out patterned and didn't tile. It stays plain and low in contrast. Pillars, pits and spikes are neutral grey, because the Mines use them too. |
 | Pillars | Drawn 64 px tall and in depth order with the units, so whoever stands behind one is partly covered. |
+| Summons | Same grim style. The Skeleton's walk and the Grave Hound's trot are drawn, and the rest of the movement reuses poses. The Bee is drawn from above, so one picture is turned for all four directions. |
 | Other art | Still placeholders. PixelLab spending waits for the owner's go-ahead on each batch. |
 
 ## Project

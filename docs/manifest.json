@@ -1007,10 +1007,10 @@
     {
       "id": "summon.skeleton.walk",
       "file": "sprites/summons/skeleton_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1018,20 +1018,24 @@
         "north",
         "west"
       ],
-      "prompt": "small loyal skeleton servant, bone white, glowing teal eyes, tattered cloth scraps, walking, top-down pixel art",
+      "prompt": "gaunt undead skeleton servant, weathered bones, cracked skull with cold teal glowing eyes, scraps of rotten dark cloth, long clawed hands, hunched, desaturated, grim dark fantasy, moving",
       "placeholder": {
         "label": "SKEL",
         "color": "#d9d4bd",
         "shape": "square"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "summon.skeleton.attack",
       "file": "sprites/summons/skeleton_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1039,12 +1043,16 @@
         "north",
         "west"
       ],
-      "prompt": "small loyal skeleton servant, bone white, glowing teal eyes, tattered cloth scraps, lunging attack, top-down pixel art",
+      "prompt": "gaunt undead skeleton servant, weathered bones, cracked skull with cold teal glowing eyes, scraps of rotten dark cloth, long clawed hands, hunched, desaturated, grim dark fantasy, attacking",
       "placeholder": {
         "label": "SKEL",
         "color": "#d9d4bd",
         "shape": "square"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "tile.forest-floor",
@@ -3563,10 +3571,10 @@
     {
       "id": "summon.bee.walk",
       "file": "sprites/summons/bee_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -3574,20 +3582,25 @@
         "north",
         "west"
       ],
-      "prompt": "single oversized honey bee with a glowing sting, walking, top-down pixel art",
+      "prompt": "giant sinister bee, dark amber and black mangy body, ragged translucent wings, hooked legs, glowing pale sting, desaturated, grim dark fantasy, moving",
       "placeholder": {
         "label": "BEE",
         "color": "#e8c15a",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ],
+      "hovers": true
     },
     {
       "id": "summon.bee.attack",
       "file": "sprites/summons/bee_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -3595,20 +3608,24 @@
         "north",
         "west"
       ],
-      "prompt": "single oversized honey bee with a glowing sting, lunging attack, top-down pixel art",
+      "prompt": "giant sinister bee, dark amber and black mangy body, ragged translucent wings, hooked legs, glowing pale sting, desaturated, grim dark fantasy, attacking",
       "placeholder": {
         "label": "BEE",
         "color": "#e8c15a",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "summon.voidling.walk",
       "file": "sprites/summons/voidling_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -3616,20 +3633,24 @@
         "north",
         "west"
       ],
-      "prompt": "hungry blob of purple void with a wide toothy mouth, walking, top-down pixel art",
+      "prompt": "hulking blob of black and deep purple living shadow, huge mouth of jagged pale teeth, glowing violet eyes, short tendrils at the base, desaturated, grim dark fantasy, moving",
       "placeholder": {
         "label": "VOID",
         "color": "#b48cff",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "summon.voidling.attack",
       "file": "sprites/summons/voidling_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -3637,12 +3658,16 @@
         "north",
         "west"
       ],
-      "prompt": "hungry blob of purple void with a wide toothy mouth, lunging attack, top-down pixel art",
+      "prompt": "hulking blob of black and deep purple living shadow, huge mouth of jagged pale teeth, glowing violet eyes, short tendrils at the base, desaturated, grim dark fantasy, attacking",
       "placeholder": {
         "label": "VOID",
         "color": "#b48cff",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.rock-beetle.walk",
@@ -4502,10 +4527,10 @@
     {
       "id": "summon.grave-hound.walk",
       "file": "sprites/summons/grave_hound_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -4513,20 +4538,24 @@
         "north",
         "west"
       ],
-      "prompt": "lean ghostly hound of teal bone and mist, running, top-down pixel art",
+      "prompt": "lean undead skeletal hound with exposed ribs and skull head, cold teal glowing eyes, pale teal ghost flames along its back, desaturated, grim dark fantasy, moving",
       "placeholder": {
         "label": "HOUND",
         "color": "#6fe3c1",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "summon.grave-hound.attack",
       "file": "sprites/summons/grave_hound_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -4534,12 +4563,16 @@
         "north",
         "west"
       ],
-      "prompt": "lean ghostly hound of teal bone and mist, biting, top-down pixel art",
+      "prompt": "lean undead skeletal hound with exposed ribs and skull head, cold teal glowing eyes, pale teal ghost flames along its back, desaturated, grim dark fantasy, attacking",
       "placeholder": {
         "label": "HOUND",
         "color": "#6fe3c1",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "node.small",

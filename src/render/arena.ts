@@ -134,7 +134,7 @@ export class ArenaView {
     const attacking = since < 320;
     const walking = time < unit.stepEnd;
     const middle = ((unit.size - 1) * TILE) / 2;
-    const frame = attacking ? Math.floor(since / 80) : walking ? Math.floor(time / 100) : 0;
+    const frame = attacking ? Math.floor(since / 80) : walking || (unit.kind !== 'wizard' && this.art.get(`${unit.art}.walk`).entry.hovers) ? Math.floor(time / 100) : 0;
     if (unit.elite || unit.boss) {
       ctx.strokeStyle = unit.boss ? '#ff3b5c' : '#ff9b3d';
       ctx.lineWidth = 3;

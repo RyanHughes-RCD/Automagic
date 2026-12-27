@@ -6,6 +6,8 @@ export interface ArtEntry {
   prompt: string;
   /** Art bigger than its tile: where its top left corner goes, measured from the tile's. */
   offset?: [number, number];
+  /** Keeps playing its walk while standing still, like a hovering bee. */
+  hovers?: boolean;
   /** Worn armour: where the weapon hand is, per direction. */
   hands?: [number, number][];
   /** Held weapons: the pixel that sits in the hand, and how it moves. */
