@@ -11,9 +11,12 @@ import { openSheet } from './sheet';
 function portrait(art: Art, def: EnemyDef) {
   const { url, entry } = art.get(`${def.art}.walk`);
   const node = h('span', { class: 'portrait' });
-  const scale = 48 / entry.frameWidth;
+  // Frames up to 64 px have empty edges, so those are cropped instead of shrunk.
+  const scale = entry.frameWidth <= 64 ? 1 : 48 / entry.frameWidth;
+  const crop = (48 - entry.frameWidth * scale) / 2;
   node.style.backgroundImage = `url("${url}")`;
   node.style.backgroundSize = `${entry.frameWidth * entry.frames * scale}px auto`;
+  node.style.backgroundPosition = `${crop}px ${crop}px`;
   return node;
 }
 

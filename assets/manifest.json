@@ -957,10 +957,10 @@
     {
       "id": "enemy.thornling.walk",
       "file": "sprites/enemies/thornling_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -968,20 +968,24 @@
         "north",
         "west"
       ],
-      "prompt": "small angry bramble creature, thorny limbs, forest greens, walking, top-down pixel art",
+      "prompt": "horrific bramble creature, hunched body of knotted dead thorny vines and rotting roots, long clawed thorn arms, hollow sunken pale eyes, desaturated grimy colours, grim dark fantasy, walking",
       "placeholder": {
         "label": "THORN",
         "color": "#5fa845",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.thornling.attack",
       "file": "sprites/enemies/thornling_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -989,12 +993,16 @@
         "north",
         "west"
       ],
-      "prompt": "small angry bramble creature, thorny limbs, forest greens, lunging attack, top-down pixel art",
+      "prompt": "horrific bramble creature, hunched body of knotted dead thorny vines and rotting roots, long clawed thorn arms, hollow sunken pale eyes, desaturated grimy colours, grim dark fantasy, attacking",
       "placeholder": {
         "label": "THORN",
         "color": "#5fa845",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "summon.skeleton.walk",
@@ -1506,10 +1514,10 @@
     {
       "id": "enemy.spore-toad.walk",
       "file": "sprites/enemies/spore_toad_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1517,20 +1525,24 @@
         "north",
         "west"
       ],
-      "prompt": "fat warty toad covered in glowing yellow-green spores, walking, top-down pixel art",
+      "prompt": "bloated diseased giant toad with sickly fungus growing from its warty back, milky dead eyes, wide drooping mouth, desaturated grimy colours, grim dark fantasy, walking",
       "placeholder": {
         "label": "TOAD",
         "color": "#a2a83c",
         "shape": "circle"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.spore-toad.attack",
       "file": "sprites/enemies/spore_toad_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1538,20 +1550,24 @@
         "north",
         "west"
       ],
-      "prompt": "fat warty toad covered in glowing yellow-green spores, attacking, top-down pixel art",
+      "prompt": "bloated diseased giant toad with sickly fungus growing from its warty back, milky dead eyes, wide drooping mouth, desaturated grimy colours, grim dark fantasy, attacking",
       "placeholder": {
         "label": "TOAD",
         "color": "#a2a83c",
         "shape": "circle"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.briar-archer.walk",
       "file": "sprites/enemies/briar_archer_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1559,20 +1575,24 @@
         "north",
         "west"
       ],
-      "prompt": "lanky bark-skinned archer with a thorn bow, walking, top-down pixel art",
+      "prompt": "undead huntsman, tall gaunt hollow corpse, ragged hood casting the face into black shadow, tattered moss-covered leather, crooked thornwood longbow, desaturated grimy colours, grim dark fantasy, walking",
       "placeholder": {
         "label": "ARCHER",
         "color": "#c08a4a",
         "shape": "hat"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.briar-archer.attack",
       "file": "sprites/enemies/briar_archer_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1580,20 +1600,24 @@
         "north",
         "west"
       ],
-      "prompt": "lanky bark-skinned archer with a thorn bow, attacking, top-down pixel art",
+      "prompt": "undead huntsman, tall gaunt hollow corpse, ragged hood casting the face into black shadow, tattered moss-covered leather, crooked thornwood longbow, desaturated grimy colours, grim dark fantasy, attacking",
       "placeholder": {
         "label": "ARCHER",
         "color": "#c08a4a",
         "shape": "hat"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.mimic.walk",
       "file": "sprites/enemies/mimic_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1601,20 +1625,24 @@
         "north",
         "west"
       ],
-      "prompt": "wooden treasure chest with teeth and a long tongue, walking, top-down pixel art",
+      "prompt": "treasure chest monster, rotten wood and rusted iron, lid gaping open on jagged yellow teeth, long tongue, thin gaunt clawed arms, desaturated grimy colours, grim dark fantasy, walking",
       "placeholder": {
         "label": "MIMIC",
         "color": "#b5702e",
         "shape": "square"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.mimic.attack",
       "file": "sprites/enemies/mimic_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 64,
+      "frameHeight": 64,
       "frames": 4,
       "directions": [
         "south",
@@ -1622,20 +1650,24 @@
         "north",
         "west"
       ],
-      "prompt": "wooden treasure chest with teeth and a long tongue, attacking, top-down pixel art",
+      "prompt": "treasure chest monster, rotten wood and rusted iron, lid gaping open on jagged yellow teeth, long tongue, thin gaunt clawed arms, desaturated grimy colours, grim dark fantasy, attacking",
       "placeholder": {
         "label": "MIMIC",
         "color": "#b5702e",
         "shape": "square"
-      }
+      },
+      "offset": [
+        -8,
+        -8
+      ]
     },
     {
       "id": "enemy.elder-stag.walk",
       "file": "sprites/enemies/elder_stag_walk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 96,
+      "frameHeight": 96,
       "frames": 4,
       "directions": [
         "south",
@@ -1643,20 +1675,24 @@
         "north",
         "west"
       ],
-      "prompt": "ancient forest stag with huge mossy glowing antlers, imposing, walking, top-down pixel art",
+      "prompt": "colossal undead elder stag, huge twisted antlers hung with moss, exposed ribs, mangy dark fur, skull-like face with pale glowing eyes, desaturated grimy colours, grim dark fantasy, walking",
       "placeholder": {
         "label": "STAG",
         "color": "#d8b26a",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -24,
+        -46
+      ]
     },
     {
       "id": "enemy.elder-stag.attack",
       "file": "sprites/enemies/elder_stag_attack.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "character-animation",
-      "frameWidth": 48,
-      "frameHeight": 48,
+      "frameWidth": 96,
+      "frameHeight": 96,
       "frames": 4,
       "directions": [
         "south",
@@ -1664,12 +1700,16 @@
         "north",
         "west"
       ],
-      "prompt": "ancient forest stag with huge mossy glowing antlers, imposing, attacking, top-down pixel art",
+      "prompt": "colossal undead elder stag, huge twisted antlers hung with moss, exposed ribs, mangy dark fur, skull-like face with pale glowing eyes, desaturated grimy colours, grim dark fantasy, attacking",
       "placeholder": {
         "label": "STAG",
         "color": "#d8b26a",
         "shape": "spiky"
-      }
+      },
+      "offset": [
+        -24,
+        -46
+      ]
     },
     {
       "id": "projectile.thorn",

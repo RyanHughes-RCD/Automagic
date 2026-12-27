@@ -4,6 +4,8 @@ export interface ArtEntry {
   id: string; file: string; status: 'placeholder' | 'final'; type: string;
   frameWidth: number; frameHeight: number; frames: number; directions?: string[];
   prompt: string;
+  /** Art bigger than its tile: where its top left corner goes, measured from the tile's. */
+  offset?: [number, number];
   /** Worn armour: where the weapon hand is, per direction. */
   hands?: [number, number][];
   /** Held weapons: the pixel that sits in the hand, and how it moves. */
@@ -46,6 +48,9 @@ export class Art {
     const { entry, image } = this.get(id);
     const { frameWidth: w, frameHeight: h } = entry;
     const row = facing && entry.directions ? Math.max(0, entry.directions.indexOf(directionName(facing))) : 0;
-    ctx.drawImage(image, (frame % entry.frames) * w, row * h, w, h, x, y, w, h);
+    const [dx, dy] = entry.offset ?? [0, 0];
+    // Tall art sinks a little at the top of the arena, so its head stays in view.
+    const top = dy < -24 ? Math.max(y + dy, -24) : y + dy;
+    ctx.drawImage(image, (frame % entry.frames) * w, row * h, w, h, x + dx, top, w, h);
   }
 }

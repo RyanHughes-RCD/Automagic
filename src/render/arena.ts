@@ -21,6 +21,7 @@ export class ArenaView {
   private scale = 0;
   /** Set per map. */
   floor = 'tile.forest-floor';
+  private wizardId = 0;
   private outfit = { armour: '', weapon: '' };
   private effects: Effect[] = [];
   private seen = 0;
@@ -83,6 +84,7 @@ export class ArenaView {
     for (const unit of visible) this.at.set(unit.id, this.position(unit, time));
     visible.sort((a, b) => this.at.get(a.id)!.y - this.at.get(b.id)!.y || a.id - b.id);
     const { armour, weapon } = fight.loadout;
+    this.wizardId = fight.wizard.id;
     this.outfit = { armour: armour.id, weapon: weapon.id };
     for (const unit of visible) this.drawUnit(unit, time);
     for (const unit of visible) if (unit.alive) this.drawBars(unit, fight, time);
@@ -128,12 +130,14 @@ export class ArenaView {
       ctx.strokeStyle = unit.boss ? '#ff3b5c' : '#ff9b3d';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.ellipse(x + TILE / 2, y + TILE / 2 + 15 * unit.size, 20 * unit.size, 8 * unit.size, 0, 0, Math.PI * 2);
+      const wide = this.isTall(unit) ? 1.8 : unit.size;
+      ctx.ellipse(x + TILE / 2, y + TILE / 2 + 15 * unit.size, 20 * wide, 8 * wide, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.save();
     if (!unit.alive) ctx.globalAlpha = Math.max(0, 1 - (time - this.died.get(unit.id)!) / CORPSE_MS);
     else if (time - (this.lastHit.get(unit.id) ?? -Infinity) < 90) ctx.globalAlpha = 0.45;
+    else if (this.isTall(unit) && this.hides(unit)) ctx.globalAlpha = 0.5;
     if (unit.kind === 'wizard') drawWizard(ctx, this.art, this.outfit, x, y, { facing: unit.facing, walk: walking ? time : null, attack: attacking ? since / 320 : null });
     else this.art.draw(ctx, `${unit.art}.${attacking ? 'attack' : 'walk'}`, x - middle, y - middle, frame, unit.facing);
     ctx.restore();
@@ -146,10 +150,20 @@ export class ArenaView {
     }
   }
 
+  /** Drawn well above its own tile, like the Elder Stag's antlers. */
+  private isTall(unit: Unit) { return unit.kind !== 'wizard' && (this.art.get(`${unit.art}.walk`).entry.offset?.[1] ?? 0) < -24; }
+
+  /** True when the wizard stands behind this unit, so it turns see-through. */
+  private hides(unit: Unit) {
+    const me = this.at.get(unit.id)!, wizard = this.at.get(this.wizardId);
+    return !!wizard && wizard.y < me.y && me.y - wizard.y < TILE * 1.75 && Math.abs(me.x - wizard.x) < TILE;
+  }
+
   private drawBars(unit: Unit, fight: Fight, time: number) {
     const { ctx } = this;
     const { x, y } = this.at.get(unit.id)!;
-    const width = 32 * unit.size, left = x + (TILE - width) / 2, top = y + 1 - ((unit.size - 1) * TILE) / 2;
+    const width = 32 * unit.size, left = x + (TILE - width) / 2, lift = unit.kind === 'wizard' ? 0 : Math.min(0, (this.art.get(`${unit.art}.walk`).entry.offset?.[1] ?? 0) + 8);
+    const top = Math.max(1, y + 1 - ((unit.size - 1) * TILE) / 2 + lift);
     ctx.fillStyle = '#0c1012';
     ctx.fillRect(left - 1, top - 1, width + 2, 5);
     ctx.fillStyle = unit.kind === 'enemy' ? '#e3574f' : unit.kind === 'summon' ? '#6fe3c1' : '#7ddc6a';

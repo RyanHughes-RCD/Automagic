@@ -156,6 +156,8 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Art mood | Grim and weathered, inspired by Dark Souls, at the owner's request. The doc's oversized hat and bright eyes gave way to a gaunt figure with a shadowed face. |
 | Wizard sprite | Two layers, so all 256 kits need only 32 drawings. Each armour is a full outfit with an empty fist, and the weapon is placed at the hand position listed in the manifest. Rings don't show. |
 | Wizard movement | Steps bob, and attacks swing or raise the weapon, in code. The legs aren't drawn walking yet, because that needs about 48 more PixelLab generations. |
+| Forest enemies | Same grim style as the wizard, on 64 px frames so claws and bows can reach past the tile. West is east mirrored. The Mimic and Elder Stag, and the Spore Toad's attack, move in code or reuse poses, to save PixelLab generations. |
+| Elder Stag size | Its art is 96 px tall, but it still fills one tile in the rules. It turns see-through while the wizard is behind it, and sinks a little in the top row so its head stays on screen. |
 | Other art | Still placeholders. PixelLab spending waits for the owner's go-ahead on each batch. |
 
 ## Project
