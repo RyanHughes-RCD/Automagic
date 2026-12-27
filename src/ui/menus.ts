@@ -3,6 +3,7 @@ import { freshPotion, plainGear } from '../sim/loadout';
 import type { Gear, Slot, StyleId } from '../sim/types';
 import { SHELF_SLOTS, SLOTS, type Game } from '../game/state';
 import type { Art } from '../render/manifest';
+import { wizardPicture } from '../render/wizard';
 import { h, icon } from './dom';
 import { capital, compareKits, gearDetails, gearRow, potionRow, STATS, statInfo, term } from './gear';
 import { closeSheets, confirm, openSheet } from './sheet';
@@ -61,7 +62,8 @@ export function loadoutScreen(ctx: Context): Node[] {
   const points = (Object.entries(loadout.stylePoints) as [StyleId, number][]).filter(([, n]) => n > 0).map(([id, n]) => `${styles[id].name} ${n}`).join(', ');
   return [
     h('header', { class: 'slim' }, h('h1', null, 'Loadout')),
-    h('div', { class: 'list' }, ...SLOTS.map((slot) => gearRow(art, game.worn(slot), () => pick(slot)))),
+    h('div', { class: 'worn' }, h('div', { class: 'list' }, ...SLOTS.map((slot) => gearRow(art, game.worn(slot), () => pick(slot)))),
+      wizardPicture(art, { armour: game.worn('armour').item, weapon: game.worn('weapon').item })),
     h('div', { class: 'pair' }, belt(0), belt(1)),
     h('p', { class: 'style' }, h('b', null, styles[loadout.style].name), ` ${styles[loadout.style].description} `, h('span', { class: 'quiet' }, `(${points})`)),
     h('div', { class: 'stats' }, ...STATS.map((stat) => {

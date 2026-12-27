@@ -5,24 +5,44 @@
     "camera": "low top-down, characters facing the four directions",
     "light": "soft light from the top left",
     "background": "transparent, except floor tiles and app icons",
-    "layout": "PNG sheet: one column per frame, one row per direction, in the order listed. Paths are relative to assets/."
+    "layout": "PNG sheet: one column per frame, one row per direction, in the order listed. Paths are relative to assets/.",
+    "mood": "grim, weathered dark fantasy: gaunt adult figures, shadowed faces, desaturated grimy colours. Never cute or chibi",
+    "wizard": "The wizard is two layers: wizard.<armour> with an empty fist, and held.<weapon> placed at the hands listed for that armour"
   },
   "assets": [
     {
-      "id": "wizard.walk",
-      "file": "sprites/wizard/wizard_walk.png",
-      "status": "placeholder",
-      "type": "character-animation",
+      "id": "wizard.apprentice-robe",
+      "file": "sprites/wizard/apprentice-robe.png",
+      "status": "final",
+      "type": "worn-armour",
       "frameWidth": 48,
       "frameHeight": 48,
-      "frames": 4,
+      "frames": 1,
       "directions": [
         "south",
         "east",
         "north",
         "west"
       ],
-      "prompt": "young apprentice wizard, oversized pointed hat, patched violet robe, bright determined eyes, walking, top-down pixel art",
+      "hands": [
+        [
+          38,
+          29
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          10,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: patched violet apprentice robe, folded",
       "placeholder": {
         "label": "WIZ",
         "color": "#8b6ff0",
@@ -30,24 +50,908 @@
       }
     },
     {
-      "id": "wizard.attack",
-      "file": "sprites/wizard/wizard_attack.png",
-      "status": "placeholder",
-      "type": "character-animation",
+      "id": "wizard.cinder-cloak",
+      "file": "sprites/wizard/cinder-cloak.png",
+      "status": "final",
+      "type": "worn-armour",
       "frameWidth": 48,
       "frameHeight": 48,
-      "frames": 4,
+      "frames": 1,
       "directions": [
         "south",
         "east",
         "north",
         "west"
       ],
-      "prompt": "young apprentice wizard, oversized pointed hat, patched violet robe, bright determined eyes, casting a spell with raised hands, top-down pixel art",
+      "hands": [
+        [
+          41,
+          21
+        ],
+        [
+          30,
+          29
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          15,
+          28
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dark cloak with a smouldering orange hem",
       "placeholder": {
         "label": "WIZ",
         "color": "#8b6ff0",
         "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.hedge-knights-hauberk",
+      "file": "sprites/wizard/hedge-knights-hauberk.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          39,
+          29
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          8,
+          29
+        ],
+        [
+          19,
+          30
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dented chainmail with a leafy green tabard",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.stormchasers-oilskin",
+      "file": "sprites/wizard/stormchasers-oilskin.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          38,
+          34
+        ],
+        [
+          24,
+          35
+        ],
+        [
+          10,
+          33
+        ],
+        [
+          24,
+          35
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: long waxed yellow raincoat with a lightning-bolt clasp",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.frostweave-mantle",
+      "file": "sprites/wizard/frostweave-mantle.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          9,
+          30
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          38,
+          29
+        ],
+        [
+          20,
+          33
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: pale blue woven mantle edged with frost",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.gravewoven-robe",
+      "file": "sprites/wizard/gravewoven-robe.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          12,
+          34
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          35,
+          33
+        ],
+        [
+          22,
+          34
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: tattered grey-green burial robe with bone buttons",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.runeplate",
+      "file": "sprites/wizard/runeplate.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          8,
+          28
+        ],
+        [
+          31,
+          28
+        ],
+        [
+          41,
+          25
+        ],
+        [
+          14,
+          25
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: heavy steel breastplate with glowing blue runes",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.darkmoon-mageplate",
+      "file": "sprites/wizard/darkmoon-mageplate.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          9,
+          27
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          39,
+          24
+        ],
+        [
+          17,
+          22
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dark violet plate armour with a silver crescent moon",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.butchers-apron",
+      "file": "sprites/wizard/butchers-apron.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          36,
+          34
+        ],
+        [
+          22,
+          35
+        ],
+        [
+          13,
+          34
+        ],
+        [
+          26,
+          35
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: stained leather apron with a cleaver in its pocket",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.wolfhide-wrap",
+      "file": "sprites/wizard/wolfhide-wrap.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          42,
+          19
+        ],
+        [
+          22,
+          33
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          27,
+          20
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: grey wolf pelt worn as a wrap, with the hood still showing ears",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.choirmasters-vestments",
+      "file": "sprites/wizard/choirmasters-vestments.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          39,
+          20
+        ],
+        [
+          27,
+          35
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          18,
+          35
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: white and gold choir robe with a high collar",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.leechsilk-shroud",
+      "file": "sprites/wizard/leechsilk-shroud.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          38,
+          20
+        ],
+        [
+          32,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: glossy dark red silk shroud with a wet shine",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.tortoiseshell-aegis",
+      "file": "sprites/wizard/tortoiseshell-aegis.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          5,
+          36
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          42,
+          35
+        ],
+        [
+          28,
+          36
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: round breastplate made from a mossy tortoise shell",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.starlit-raiment",
+      "file": "sprites/wizard/starlit-raiment.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          9,
+          26
+        ],
+        [
+          28,
+          27
+        ],
+        [
+          40,
+          23
+        ],
+        [
+          17,
+          23
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: midnight blue robe scattered with tiny glowing stars",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.cloak-of-the-undying",
+      "file": "sprites/wizard/cloak-of-the-undying.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          42,
+          19
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          20,
+          22
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: black cloak with a teal ghost flame inside its hood",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "wizard.dragonscale-regalia",
+      "file": "sprites/wizard/dragonscale-regalia.png",
+      "status": "final",
+      "type": "worn-armour",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frames": 1,
+      "directions": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "hands": [
+        [
+          42,
+          24
+        ],
+        [
+          27,
+          34
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          22,
+          25
+        ]
+      ],
+      "prompt": "grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: crimson dragon-scale coat with gold shoulder pieces",
+      "placeholder": {
+        "label": "WIZ",
+        "color": "#8b6ff0",
+        "shape": "hat"
+      }
+    },
+    {
+      "id": "held.apprentice-wand",
+      "file": "sprites/held/apprentice-wand.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        16,
+        23
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: plain ash wand with a small violet crystal tip",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.gnarled-rootstaff",
+      "file": "sprites/held/gnarled-rootstaff.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        16,
+        20
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: twisted root staff with a few living leaves",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.ember-staff",
+      "file": "sprites/held/ember-staff.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        16,
+        22
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: charred wooden staff with a glowing ember at its tip",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.storm-rod",
+      "file": "sprites/held/storm-rod.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        17,
+        22
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: copper rod with coiled wire and a crackling blue orb",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.frostbitten-sceptre",
+      "file": "sprites/held/frostbitten-sceptre.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        15,
+        26
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: short sceptre of cracked blue ice wrapped in cloth",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.runed-spellsword",
+      "file": "sprites/held/runed-spellsword.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        15,
+        28
+      ],
+      "hold": "swing",
+      "prompt": "held in the hand, standing upright, dark fantasy: short steel sword etched with glowing amber runes",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.tome-of-last-rites",
+      "file": "sprites/held/tome-of-last-rites.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "grip": [
+        8,
+        13
+      ],
+      "hold": "palm",
+      "prompt": "held in the hand, standing upright, dark fantasy: heavy black prayer book with a red ribbon and a skull clasp",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.necromancers-skull",
+      "file": "sprites/held/necromancers-skull.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "grip": [
+        8,
+        14
+      ],
+      "hold": "palm",
+      "prompt": "held in the hand, standing upright, dark fantasy: cracked human skull with teal flame in its eyes",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.moonglass-orb",
+      "file": "sprites/held/moonglass-orb.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "grip": [
+        8,
+        13
+      ],
+      "hold": "palm",
+      "prompt": "held in the hand, standing upright, dark fantasy: pale glass orb holding a tiny crescent moon",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.plaguebearers-censer",
+      "file": "sprites/held/plaguebearers-censer.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "frames": 1,
+      "grip": [
+        9,
+        2
+      ],
+      "hold": "hang",
+      "prompt": "held in the hand, standing upright, dark fantasy: hanging brass incense burner leaking sickly green smoke",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.beekeepers-crook",
+      "file": "sprites/held/beekeepers-crook.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        15,
+        20
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: shepherd's crook with a small honeycomb and bees at its curl",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.gravediggers-spade",
+      "file": "sprites/held/gravediggers-spade.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        16,
+        24
+      ],
+      "hold": "swing",
+      "prompt": "held in the hand, standing upright, dark fantasy: worn spade with grave dirt and a rag tied to its handle",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.mountainheart-maul",
+      "file": "sprites/held/mountainheart-maul.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        15,
+        25
+      ],
+      "hold": "swing",
+      "prompt": "held in the hand, standing upright, dark fantasy: huge stone hammer with a glowing vein of ore",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.sanguine-grimoire",
+      "file": "sprites/held/sanguine-grimoire.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 1,
+      "grip": [
+        8,
+        13
+      ],
+      "hold": "palm",
+      "prompt": "held in the hand, standing upright, dark fantasy: spell book bound in dark red leather, dripping red light",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.staff-of-the-dying-sun",
+      "file": "sprites/held/staff-of-the-dying-sun.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frames": 1,
+      "grip": [
+        16,
+        22
+      ],
+      "hold": "shaft",
+      "prompt": "held in the hand, standing upright, dark fantasy: golden staff topped by a cracked, burning red sun",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "held.voidcallers-eye",
+      "file": "sprites/held/voidcallers-eye.png",
+      "status": "final",
+      "type": "held-weapon",
+      "frameWidth": 20,
+      "frameHeight": 20,
+      "frames": 1,
+      "grip": [
+        10,
+        20
+      ],
+      "hold": "palm",
+      "prompt": "held in the hand, standing upright, dark fantasy: floating purple eye in a ring of black metal",
+      "placeholder": {
+        "label": "HELD",
+        "color": "#8b6ff0",
+        "shape": "circle"
       }
     },
     {

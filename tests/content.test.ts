@@ -38,7 +38,8 @@ describe('art', () => {
   it('has a manifest entry for every ID the data uses', () => {
     const used = [
       ...items.flatMap((i) => [i.icon, i.projectile]), ...spells.flatMap((s) => [s.icon, s.vfx]), ...potions.map((p) => p.icon),
-      ...['wizard', ...enemies.map((e) => e.art), ...summons.map((s) => s.art)].flatMap((a) => [`${a}.walk`, `${a}.attack`]),
+      ...items.filter((i) => i.slot === 'armour').map((i) => `wizard.${i.id}`), ...items.filter((i) => i.slot === 'weapon').map((i) => `held.${i.id}`),
+      ...[...enemies.map((e) => e.art), ...summons.map((s) => s.art)].flatMap((a) => [`${a}.walk`, `${a}.attack`]),
       'tile.forest-floor', 'status.stun', 'status.shield',
     ].filter((id) => !!id);
     expect(used.filter((id) => !ids.has(id!))).toEqual([]);
@@ -46,6 +47,12 @@ describe('art', () => {
   it('uses each ID and file once', () => {
     expect(ids.size).toBe(manifest.assets.length);
     expect(new Set(manifest.assets.map((a) => a.file)).size).toBe(manifest.assets.length);
+  });
+  it('knows where every hand and grip is', () => {
+    for (const a of manifest.assets) {
+      if (a.type === 'worn-armour') { expect(a.hands).toHaveLength(4); for (const v of a.hands!.flat()) expect(v >= 0 && v < 48).toBe(true); }
+      if (a.type === 'held-weapon') { expect(a.grip![0]).toBeLessThan(a.frameWidth); expect(a.hold).toBeDefined(); }
+    }
   });
   it.each(manifest.assets.map((a) => [a.id, a] as const))('%s has a prompt and a sheet of the right size', (_, a) => {
     const png = readFileSync(resolve(root, a.file));

@@ -1,6 +1,6 @@
 # Automagic
 
-A pixel-art extraction auto-battler for iPhone 14. All six milestones are built except the final art: every sprite is still a labelled placeholder.
+A pixel-art extraction auto-battler for iPhone 14. All six milestones are built. The wizard's armour and weapons have final art, and every other sprite is still a labelled placeholder.
 
 ## Run it
 

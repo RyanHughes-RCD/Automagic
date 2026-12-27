@@ -4,6 +4,7 @@ import type { Fight } from '../sim/fight';
 import { spells as allSpells } from '../sim/content';
 import type { FightEvent, Unit, Vec } from '../sim/types';
 import type { Art } from './manifest';
+import { drawWizard } from './wizard';
 
 export const TILE = 48;
 const WIDTH = tuning.arena.width * TILE, HEIGHT = tuning.arena.height * TILE;
@@ -20,6 +21,7 @@ export class ArenaView {
   private scale = 0;
   /** Set per map. */
   floor = 'tile.forest-floor';
+  private outfit = { armour: '', weapon: '' };
   private effects: Effect[] = [];
   private seen = 0;
   private lastHit = new Map<number, number>();
@@ -80,6 +82,8 @@ export class ArenaView {
     const visible = fight.units.filter((u) => !u.buried && (u.alive || time - (this.died.get(u.id) ?? 0) < CORPSE_MS));
     for (const unit of visible) this.at.set(unit.id, this.position(unit, time));
     visible.sort((a, b) => this.at.get(a.id)!.y - this.at.get(b.id)!.y || a.id - b.id);
+    const { armour, weapon } = fight.loadout;
+    this.outfit = { armour: armour.id, weapon: weapon.id };
     for (const unit of visible) this.drawUnit(unit, time);
     for (const unit of visible) if (unit.alive) this.drawBars(unit, fight, time);
     this.effects = this.effects.filter((e) => time < e.start + e.length);
@@ -130,7 +134,8 @@ export class ArenaView {
     ctx.save();
     if (!unit.alive) ctx.globalAlpha = Math.max(0, 1 - (time - this.died.get(unit.id)!) / CORPSE_MS);
     else if (time - (this.lastHit.get(unit.id) ?? -Infinity) < 90) ctx.globalAlpha = 0.45;
-    this.art.draw(ctx, `${unit.art}.${attacking ? 'attack' : 'walk'}`, x - middle, y - middle, frame, unit.facing);
+    if (unit.kind === 'wizard') drawWizard(ctx, this.art, this.outfit, x, y, { facing: unit.facing, walk: walking ? time : null, attack: attacking ? since / 320 : null });
+    else this.art.draw(ctx, `${unit.art}.${attacking ? 'attack' : 'walk'}`, x - middle, y - middle, frame, unit.facing);
     ctx.restore();
     if (unit.alive && unit.shield > 0) {
       ctx.strokeStyle = '#8fc7ff';

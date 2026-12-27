@@ -4,6 +4,10 @@ export interface ArtEntry {
   id: string; file: string; status: 'placeholder' | 'final'; type: string;
   frameWidth: number; frameHeight: number; frames: number; directions?: string[];
   prompt: string;
+  /** Worn armour: where the weapon hand is, per direction. */
+  hands?: [number, number][];
+  /** Held weapons: the pixel that sits in the hand, and how it moves. */
+  grip?: [number, number]; hold?: 'shaft' | 'swing' | 'palm' | 'hang';
   /** Only used to draw the stand-in. */
   placeholder: { label: string; color: string; shape: string };
 }
@@ -11,7 +15,7 @@ export interface ArtManifest { styleNote: Record<string, string>; assets: ArtEnt
 
 export interface Sprite { entry: ArtEntry; image: HTMLImageElement; url: string }
 
-const directionName = (v: Vec) => (v.x > 0 ? 'east' : v.x < 0 ? 'west' : v.y < 0 ? 'north' : 'south');
+export const directionName = (v: Vec) => (v.x > 0 ? 'east' : v.x < 0 ? 'west' : v.y < 0 ? 'north' : 'south');
 
 /** Every sprite in the game, by ID. Nothing else knows file names or frame layouts. */
 export class Art {

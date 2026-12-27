@@ -153,7 +153,10 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Commentary | One line at a time, 2.5 seconds apart, and each kind of moment once per fight. Lines are in `data/commentary.json`. |
 | Auto-path | Off by default. Safe looks for healing, Rich looks for elites and chests. Gates always wait for the player. |
 | Run length | Three Medium iterations take a median of 13.5 minutes of fighting at 1x, plus time spent choosing. |
-| Final art | Not started. It spends the owner's PixelLab credits, so it waits for their go-ahead on style and cost. |
+| Art mood | Grim and weathered, inspired by Dark Souls, at the owner's request. The doc's oversized hat and bright eyes gave way to a gaunt figure with a shadowed face. |
+| Wizard sprite | Two layers, so all 256 kits need only 32 drawings. Each armour is a full outfit with an empty fist, and the weapon is placed at the hand position listed in the manifest. Rings don't show. |
+| Wizard movement | Steps bob, and attacks swing or raise the weapon, in code. The legs aren't drawn walking yet, because that needs about 48 more PixelLab generations. |
+| Other art | Still placeholders. PixelLab spending waits for the owner's go-ahead on each batch. |
 
 ## Project
 
