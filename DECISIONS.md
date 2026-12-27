@@ -161,6 +161,7 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Forest scenery | The ground is drawn in code from noise, because PixelLab's versions came out patterned and didn't tile. It stays plain and low in contrast. Pillars, pits and spikes are neutral grey, because the Mines use them too. |
 | Pillars | Drawn 64 px tall and in depth order with the units, so whoever stands behind one is partly covered. |
 | Summons | Same grim style. The Skeleton's walk and the Grave Hound's trot are drawn, and the rest of the movement reuses poses. The Bee is drawn from above, so one picture is turned for all four directions. |
+| Weapon and armour icons | Made from the finished sprites, so an icon always matches what the wizard wears. Armour shows him from head to waist. This cost no PixelLab generations. |
 | Other art | Still placeholders. PixelLab spending waits for the owner's go-ahead on each batch. |
 
 ## Project

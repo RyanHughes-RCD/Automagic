@@ -1357,12 +1357,12 @@
     {
       "id": "item.apprentice-wand",
       "file": "sprites/icons/items/apprentice_wand.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "plain ash wand with a small violet crystal tip, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: plain ash wand with a small violet crystal tip",
       "placeholder": {
         "label": "WAND",
         "color": "#b79bff",
@@ -1372,12 +1372,12 @@
     {
       "id": "item.runed-spellsword",
       "file": "sprites/icons/items/runed_spellsword.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "short steel sword etched with glowing amber runes, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: short steel sword etched with glowing amber runes",
       "placeholder": {
         "label": "SWORD",
         "color": "#ffb454",
@@ -1387,12 +1387,12 @@
     {
       "id": "item.storm-rod",
       "file": "sprites/icons/items/storm_rod.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "copper rod with coiled wire and a crackling blue orb, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: copper rod with coiled wire and a crackling blue orb",
       "placeholder": {
         "label": "ROD",
         "color": "#7fd4ff",
@@ -1402,12 +1402,12 @@
     {
       "id": "item.necromancers-skull",
       "file": "sprites/icons/items/necromancers_skull.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "cracked human skull with teal flame in its eyes, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: cracked human skull with teal flame in its eyes",
       "placeholder": {
         "label": "SKULL",
         "color": "#6fe3c1",
@@ -1417,12 +1417,12 @@
     {
       "id": "item.apprentice-robe",
       "file": "sprites/icons/items/apprentice_robe.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "patched violet apprentice robe, folded, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: patched violet apprentice robe, folded",
       "placeholder": {
         "label": "ROBE",
         "color": "#8b6ff0",
@@ -2011,12 +2011,12 @@
     {
       "id": "item.gnarled-rootstaff",
       "file": "sprites/icons/items/gnarled_rootstaff.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "twisted root staff with a few living leaves, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: twisted root staff with a few living leaves",
       "placeholder": {
         "label": "ROOT",
         "color": "#7cc25e",
@@ -2026,12 +2026,12 @@
     {
       "id": "item.ember-staff",
       "file": "sprites/icons/items/ember_staff.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "charred wooden staff with a glowing ember at its tip, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: charred wooden staff with a glowing ember at its tip",
       "placeholder": {
         "label": "EMBER",
         "color": "#ff7a45",
@@ -2041,12 +2041,12 @@
     {
       "id": "item.frostbitten-sceptre",
       "file": "sprites/icons/items/frostbitten_sceptre.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "short sceptre of cracked blue ice wrapped in cloth, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: short sceptre of cracked blue ice wrapped in cloth",
       "placeholder": {
         "label": "FROST",
         "color": "#9fe3ff",
@@ -2056,12 +2056,12 @@
     {
       "id": "item.tome-of-last-rites",
       "file": "sprites/icons/items/tome_of_last_rites.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "heavy black prayer book with a red ribbon and a skull clasp, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: heavy black prayer book with a red ribbon and a skull clasp",
       "placeholder": {
         "label": "TOME",
         "color": "#e0566f",
@@ -2071,12 +2071,12 @@
     {
       "id": "item.moonglass-orb",
       "file": "sprites/icons/items/moonglass_orb.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "pale glass orb holding a tiny crescent moon, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: pale glass orb holding a tiny crescent moon",
       "placeholder": {
         "label": "ORB",
         "color": "#b48cff",
@@ -2086,12 +2086,12 @@
     {
       "id": "item.plaguebearers-censer",
       "file": "sprites/icons/items/plaguebearers_censer.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "hanging brass incense burner leaking sickly green smoke, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: hanging brass incense burner leaking sickly green smoke",
       "placeholder": {
         "label": "CENSER",
         "color": "#7cc25e",
@@ -2101,12 +2101,12 @@
     {
       "id": "item.beekeepers-crook",
       "file": "sprites/icons/items/beekeepers_crook.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "shepherd's crook with a small honeycomb and bees at its curl, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: shepherd's crook with a small honeycomb and bees at its curl",
       "placeholder": {
         "label": "CROOK",
         "color": "#e8c15a",
@@ -2116,12 +2116,12 @@
     {
       "id": "item.gravediggers-spade",
       "file": "sprites/icons/items/gravediggers_spade.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "worn spade with grave dirt and a rag tied to its handle, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: worn spade with grave dirt and a rag tied to its handle",
       "placeholder": {
         "label": "SPADE",
         "color": "#a9b4c0",
@@ -2131,12 +2131,12 @@
     {
       "id": "item.mountainheart-maul",
       "file": "sprites/icons/items/mountainheart_maul.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "huge stone hammer with a glowing vein of ore, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: huge stone hammer with a glowing vein of ore",
       "placeholder": {
         "label": "MAUL",
         "color": "#a9b4c0",
@@ -2146,12 +2146,12 @@
     {
       "id": "item.sanguine-grimoire",
       "file": "sprites/icons/items/sanguine_grimoire.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "spell book bound in dark red leather, dripping red light, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: spell book bound in dark red leather, dripping red light",
       "placeholder": {
         "label": "GRIM",
         "color": "#e0566f",
@@ -2161,12 +2161,12 @@
     {
       "id": "item.staff-of-the-dying-sun",
       "file": "sprites/icons/items/staff_of_the_dying_sun.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "golden staff topped by a cracked, burning red sun, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: golden staff topped by a cracked, burning red sun",
       "placeholder": {
         "label": "SUN",
         "color": "#ff7a45",
@@ -2176,12 +2176,12 @@
     {
       "id": "item.voidcallers-eye",
       "file": "sprites/icons/items/voidcallers_eye.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "floating purple eye in a ring of black metal, inventory icon, pixel art",
+      "prompt": "same art as the held weapon: held in the hand, standing upright, dark fantasy: floating purple eye in a ring of black metal",
       "placeholder": {
         "label": "EYE",
         "color": "#b48cff",
@@ -2191,12 +2191,12 @@
     {
       "id": "item.cinder-cloak",
       "file": "sprites/icons/items/cinder_cloak.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "dark cloak with a smouldering orange hem, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dark cloak with a smouldering orange hem",
       "placeholder": {
         "label": "CINDER",
         "color": "#ff7a45",
@@ -2206,12 +2206,12 @@
     {
       "id": "item.hedge-knights-hauberk",
       "file": "sprites/icons/items/hedge_knights_hauberk.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "dented chainmail with a leafy green tabard, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dented chainmail with a leafy green tabard",
       "placeholder": {
         "label": "HEDGE",
         "color": "#a9b4c0",
@@ -2221,12 +2221,12 @@
     {
       "id": "item.stormchasers-oilskin",
       "file": "sprites/icons/items/stormchasers_oilskin.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "long waxed yellow raincoat with a lightning-bolt clasp, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: long waxed yellow raincoat with a lightning-bolt clasp",
       "placeholder": {
         "label": "OIL",
         "color": "#7fd4ff",
@@ -2236,12 +2236,12 @@
     {
       "id": "item.frostweave-mantle",
       "file": "sprites/icons/items/frostweave_mantle.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "pale blue woven mantle edged with frost, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: pale blue woven mantle edged with frost",
       "placeholder": {
         "label": "MANTLE",
         "color": "#9fe3ff",
@@ -2251,12 +2251,12 @@
     {
       "id": "item.gravewoven-robe",
       "file": "sprites/icons/items/gravewoven_robe.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "tattered grey-green burial robe with bone buttons, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: tattered grey-green burial robe with bone buttons",
       "placeholder": {
         "label": "GRAVE",
         "color": "#6fe3c1",
@@ -2266,12 +2266,12 @@
     {
       "id": "item.runeplate",
       "file": "sprites/icons/items/runeplate.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "heavy steel breastplate with glowing blue runes, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: heavy steel breastplate with glowing blue runes",
       "placeholder": {
         "label": "RUNE",
         "color": "#a9b4c0",
@@ -2281,12 +2281,12 @@
     {
       "id": "item.darkmoon-mageplate",
       "file": "sprites/icons/items/darkmoon_mageplate.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "dark violet plate armour with a silver crescent moon, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: dark violet plate armour with a silver crescent moon",
       "placeholder": {
         "label": "MOON",
         "color": "#b48cff",
@@ -2296,12 +2296,12 @@
     {
       "id": "item.butchers-apron",
       "file": "sprites/icons/items/butchers_apron.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "stained leather apron with a cleaver in its pocket, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: stained leather apron with a cleaver in its pocket",
       "placeholder": {
         "label": "APRON",
         "color": "#e0566f",
@@ -2311,12 +2311,12 @@
     {
       "id": "item.wolfhide-wrap",
       "file": "sprites/icons/items/wolfhide_wrap.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "grey wolf pelt worn as a wrap, with the hood still showing ears, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: grey wolf pelt worn as a wrap, with the hood still showing ears",
       "placeholder": {
         "label": "WOLF",
         "color": "#a9b4c0",
@@ -2326,12 +2326,12 @@
     {
       "id": "item.choirmasters-vestments",
       "file": "sprites/icons/items/choirmasters_vestments.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "white and gold choir robe with a high collar, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: white and gold choir robe with a high collar",
       "placeholder": {
         "label": "CHOIR",
         "color": "#e8c15a",
@@ -2341,12 +2341,12 @@
     {
       "id": "item.leechsilk-shroud",
       "file": "sprites/icons/items/leechsilk_shroud.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "glossy dark red silk shroud with a wet shine, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: glossy dark red silk shroud with a wet shine",
       "placeholder": {
         "label": "LEECH",
         "color": "#e0566f",
@@ -2356,12 +2356,12 @@
     {
       "id": "item.tortoiseshell-aegis",
       "file": "sprites/icons/items/tortoiseshell_aegis.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "round breastplate made from a mossy tortoise shell, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: round breastplate made from a mossy tortoise shell",
       "placeholder": {
         "label": "SHELL",
         "color": "#7cc25e",
@@ -2371,12 +2371,12 @@
     {
       "id": "item.starlit-raiment",
       "file": "sprites/icons/items/starlit_raiment.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "midnight blue robe scattered with tiny glowing stars, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: midnight blue robe scattered with tiny glowing stars",
       "placeholder": {
         "label": "STAR",
         "color": "#b48cff",
@@ -2386,12 +2386,12 @@
     {
       "id": "item.cloak-of-the-undying",
       "file": "sprites/icons/items/cloak_of_the_undying.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "black cloak with a teal ghost flame inside its hood, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: black cloak with a teal ghost flame inside its hood",
       "placeholder": {
         "label": "UNDYING",
         "color": "#6fe3c1",
@@ -2401,12 +2401,12 @@
     {
       "id": "item.dragonscale-regalia",
       "file": "sprites/icons/items/dragonscale_regalia.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "icon",
       "frameWidth": 32,
       "frameHeight": 32,
       "frames": 1,
-      "prompt": "crimson dragon-scale coat with gold shoulder pieces, inventory icon, pixel art",
+      "prompt": "head to waist of the worn armour: grim dark fantasy sorcerer, tall gaunt adult, weathered hat or hood casting the face into black shadow, one empty fist held out, desaturated grimy colours, wearing: crimson dragon-scale coat with gold shoulder pieces",
       "placeholder": {
         "label": "DRAGON",
         "color": "#ff7a45",

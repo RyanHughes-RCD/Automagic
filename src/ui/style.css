@@ -218,7 +218,7 @@ button[disabled] { opacity: 0.45; cursor: default; }
 .wizard-picture { image-rendering: pixelated; border-radius: 8px; background: radial-gradient(#26343a, #0b1012 72%); }
 .worn .item { gap: 8px; padding: 1px 8px; min-height: 46px; }
 .worn .list { gap: 5px; }
-.worn .frame { transform: scale(0.8); margin: -5px; }
+.worn .frame { padding: 0; border-width: 1px; }
 .worn + .pair .item { padding-block: 2px; min-height: 48px; }
 .foot { position: sticky; bottom: 0; z-index: 1; background: var(--bg, #10181a); box-shadow: 0 0 0 6px var(--bg, #10181a); }
 .worn .item b { font-size: 13px; line-height: 1.15; }
