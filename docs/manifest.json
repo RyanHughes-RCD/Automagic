@@ -1049,12 +1049,12 @@
     {
       "id": "tile.forest-floor",
       "file": "sprites/tiles/forest_floor.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
       "frameHeight": 48,
       "frames": 4,
-      "prompt": "forest clearing ground, moss and trodden earth, low contrast so characters stand out, seamless top-down tile, 4 variations",
+      "prompt": "dark damp trodden earth with a few pebbles and sparse dull moss, very low contrast, seamless (drawn in code)",
       "placeholder": {
         "label": "FLOOR",
         "color": "#24382c",
@@ -1729,27 +1729,31 @@
     {
       "id": "tile.pillar",
       "file": "sprites/tiles/pillar.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
-      "frameHeight": 48,
+      "frameHeight": 64,
       "frames": 1,
-      "prompt": "mossy broken stone pillar filling the tile, top-down pixel art",
+      "prompt": "front view of a thick squat broken stone pillar on a flat block, cracked weathered dark grey stone, dull moss in the cracks, desaturated, grim dark fantasy",
       "placeholder": {
         "label": "PILLAR",
         "color": "#7d8a86",
         "shape": "square"
-      }
+      },
+      "offset": [
+        0,
+        -16
+      ]
     },
     {
       "id": "tile.spikes",
       "file": "sprites/tiles/spikes.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
       "frameHeight": 48,
       "frames": 3,
-      "prompt": "floor spike trap: retracted, tips showing as a warning, fully raised, top-down pixel art",
+      "prompt": "single tall sharp rusted iron spike, dried blood at the tip, grim dark fantasy (set on a grate in code at three heights: down, warning, up)",
       "placeholder": {
         "label": "SPIKES",
         "color": "#c9d3d8",
@@ -1759,12 +1763,12 @@
     {
       "id": "tile.pit",
       "file": "sprites/tiles/pit.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
       "frameHeight": 48,
       "frames": 1,
-      "prompt": "bottomless dark pit with crumbling earth edges, top-down pixel art",
+      "prompt": "bottomless pit, square hole with rough crumbling stone edges, pure black depth, seen from directly above, desaturated, grim dark fantasy",
       "placeholder": {
         "label": "PIT",
         "color": "#05080a",
@@ -1774,12 +1778,12 @@
     {
       "id": "tile.bramble",
       "file": "sprites/tiles/bramble.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
       "frameHeight": 48,
       "frames": 1,
-      "prompt": "low tangled bramble patch that can be waded through, top-down pixel art",
+      "prompt": "low flat tangled patch of dead thorny brambles, dark twisted vines with pale thorns, withered leaves, seen from directly above, grim dark fantasy",
       "placeholder": {
         "label": "BRAMBLE",
         "color": "#4d7a35",
@@ -1789,12 +1793,12 @@
     {
       "id": "tile.poison",
       "file": "sprites/tiles/poison.png",
-      "status": "placeholder",
+      "status": "final",
       "type": "tile",
       "frameWidth": 48,
       "frameHeight": 48,
       "frames": 1,
-      "prompt": "bubbling puddle of green poison, transparent edges, top-down pixel art",
+      "prompt": "flat puddle of sickly green poison with bubbles and a dark rim, seen from directly above, dull toxic green, grim dark fantasy",
       "placeholder": {
         "label": "POISON",
         "color": "#9bc53d",

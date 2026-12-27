@@ -158,6 +158,8 @@ The doc's numbers put Necromancer, Swarm and Arcane kits far ahead of the rest. 
 | Wizard movement | Steps bob, and attacks swing or raise the weapon, in code. The legs aren't drawn walking yet, because that needs about 48 more PixelLab generations. |
 | Forest enemies | Same grim style as the wizard, on 64 px frames so claws and bows can reach past the tile. West is east mirrored. The Mimic and Elder Stag, and the Spore Toad's attack, move in code or reuse poses, to save PixelLab generations. |
 | Elder Stag size | Its art is 96 px tall, but it still fills one tile in the rules. It turns see-through while the wizard is behind it, and sinks a little in the top row so its head stays on screen. |
+| Forest scenery | The ground is drawn in code from noise, because PixelLab's versions came out patterned and didn't tile. It stays plain and low in contrast. Pillars, pits and spikes are neutral grey, because the Mines use them too. |
+| Pillars | Drawn 64 px tall and in depth order with the units, so whoever stands behind one is partly covered. |
 | Other art | Still placeholders. PixelLab spending waits for the owner's go-ahead on each batch. |
 
 ## Project

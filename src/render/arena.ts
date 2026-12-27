@@ -73,10 +73,13 @@ export class ArenaView {
     this.fitToScreen();
     this.readEvents(fight);
     const { ctx, art } = this;
+    // Pillars stand up, so they are drawn in depth order with the units.
+    const pillars: Vec[] = [];
     for (let y = 0; y < tuning.arena.height; y++) for (let x = 0; x < tuning.arena.width; x++) {
       art.draw(ctx, this.floor, x * TILE, y * TILE, (x * 7 + y * 5 + x * y) % 4);
       const feature = FEATURES[fight.terrain.at({ x, y })];
-      if (feature) art.draw(ctx, feature, x * TILE, y * TILE, feature === 'tile.spikes' ? ['down', 'warning', 'up'].indexOf(spikes(time).state) : 0);
+      if (feature === 'tile.pillar') pillars.push({ x: x * TILE, y: y * TILE });
+      else if (feature) art.draw(ctx, feature, x * TILE, y * TILE, feature === 'tile.spikes' ? ['down', 'warning', 'up'].indexOf(spikes(time).state) : 0);
     }
     for (const p of fight.poisonTiles) art.draw(ctx, 'tile.poison', p.at.x * TILE, p.at.y * TILE);
     this.drawWarnings(fight, time);
@@ -86,11 +89,17 @@ export class ArenaView {
     const { armour, weapon } = fight.loadout;
     this.wizardId = fight.wizard.id;
     this.outfit = { armour: armour.id, weapon: weapon.id };
-    for (const unit of visible) this.drawUnit(unit, time);
+    for (const unit of visible) {
+      while (pillars.length && pillars[0].y <= this.at.get(unit.id)!.y) this.drawPillar(pillars.shift()!);
+      this.drawUnit(unit, time);
+    }
+    pillars.forEach((p) => this.drawPillar(p));
     for (const unit of visible) if (unit.alive) this.drawBars(unit, fight, time);
     this.effects = this.effects.filter((e) => time < e.start + e.length);
     for (const e of this.effects) if (time >= e.start) e.draw((time - e.start) / e.length);
   }
+
+  private drawPillar(at: Vec) { this.art.draw(this.ctx, 'tile.pillar', at.x, at.y); }
 
   /** Marks the tiles a heavy attack is about to hit. */
   private drawWarnings(fight: Fight, time: number) {
